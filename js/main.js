@@ -1,0 +1,62 @@
+(() => {
+  const root = document.documentElement;
+  const stored = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = stored || (prefersDark ? "dark" : "light");
+
+  const themeBtn = document.getElementById("theme-toggle");
+  themeBtn?.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+  });
+
+  const nav = document.getElementById("site-nav");
+  document.getElementById("nav-toggle")?.addEventListener("click", () => {
+    nav.classList.toggle("is-open");
+  });
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => nav.classList.remove("is-open"));
+  });
+
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const navLinks = [...document.querySelectorAll(".nav a[href^='#']")];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 });
+  sections.forEach((section) => spy.observe(section));
+
+  document.querySelectorAll(".task-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const task = btn.closest(".task");
+      const open = !task.classList.contains("is-open");
+      task.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  const tasks = [...document.querySelectorAll(".task")];
+  const chips = [...document.querySelectorAll(".filters .chip")];
+  const applyFilter = (value) => {
+    chips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.filter === value));
+    tasks.forEach((task) => {
+      task.hidden = value !== "all" && task.dataset.category !== value;
+    });
+  };
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => applyFilter(chip.dataset.filter));
+  });
+
+  document.querySelectorAll("[data-filter-jump]").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      const value = el.dataset.filterJump;
+      applyFilter(value);
+      document.getElementById("tasks")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+})();

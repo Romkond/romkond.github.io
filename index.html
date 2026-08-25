@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman Kondrashov — Senior MarTech &amp; AI Engineer</title>
+  <meta name="description" content="Senior MarTech &amp; AI Engineer. Architecting custom AI agents for ad management, CMS content workflows, and advanced marketing analytics. Previously Senior SEO.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <meta property="og:title" content="Roman Kondrashov — Senior MarTech &amp; AI Engineer">
+  <meta property="og:description" content="Custom AI agents for ads, CMS workflows, and marketing analytics. Ex-Senior SEO.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Roman Kondrashov",
+    "jobTitle": "Senior MarTech & AI Engineer",
+    "email": "mailto:romkonster@gmail.com",
+    "url": "https://romkond.github.io/romankondrashov.github.io/",
+    "sameAs": [
+      "https://linkedin.com/in/romankondrashov",
+      "https://github.com/Romkond"
+    ],
+    "address": { "@type": "PostalAddress", "addressLocality": "Rzeszów", "addressCountry": "PL" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark">RK</span>
+        <span>Kondrashov</span>
+      </a>
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14.3A8.5 8.5 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="hero wrap">
+      <div class="hero-grid">
+        <!-- Drop a square photo at assets/roman.jpg and replace this div with:
+             <div class="avatar"><img src="assets/roman.jpg" alt="Roman Kondrashov" width="112" height="112"></div> -->
+        <div class="avatar" aria-hidden="true">RK</div>
+        <div>
+          <p class="eyebrow reveal">H1 2026 · Rzeszów, Poland</p>
+          <h1 class="reveal">Roman Kondrashov</h1>
+          <p class="role reveal">Senior MarTech &amp; AI Engineer</p>
+          <p class="lede reveal">Architecting custom AI agents for ad management, CMS content workflows, and advanced marketing analytics.</p>
+          <p class="hero-note reveal">Previously Senior SEO (10+ years) — now shipping agents, measurement, and marketing systems that sell tickets against Stripe cash, not vanity conversions.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary" href="#work">View work</a>
+            <a class="btn btn-ghost" href="mailto:romkonster@gmail.com">Email</a>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/romankondrashov" rel="noopener">LinkedIn</a>
+          </div>
+          <p class="meta-row reveal">
+            <span>Full permission for Polish umowa o pracę / zlecenie or B2B</span>
+            <a href="https://github.com/Romkond">github.com/Romkond</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="snapshot">
+        <div class="stat reveal"><b>8</b><span>live surfaces in H1 2026</span></div>
+        <div class="stat reveal"><b>4</b><span>production agents / MCP tools</span></div>
+        <div class="stat reveal"><b>2.07×</b><span>Vivid Search ROAS vs Stripe</span></div>
+        <div class="stat reveal"><b>10+</b><span>years SEO before the pivot</span></div>
+      </div>
+    </header>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">01 — Work</p>
+          <h2>Portfolio, H1 2026</h2>
+          <p class="section-lead">A working stack for Boatize: two marketing sites, self-hosted ticketing, inventory and ads agents, and a portal so business users can edit Next.js sites without opening the full repo.</p>
+        </div>
+        <div class="subnav">
+          <a href="#projects">Projects</a>
+          <a href="#tasks">Selected tasks</a>
+          <a href="#github">GitHub</a>
+        </div>
+
+        <h3 id="projects">Projects</h3>
+        <div class="cards">
+          <article class="card" id="project-constellation">
+            <div class="card-top">
+              <h3><a href="https://www.constellation.cruises" rel="noopener">constellation.cruises</a></h3>
+              <span class="badge">Live site</span>
+            </div>
+            <p class="role-line">Measurement + campaign engine</p>
+            <p>Retired Tixtree, moved checkout to self-hosted ackuire.events, and switched the brand to a GA4-first path (Ads imports purchase; Stripe is ground truth). Shipped Campaign Transition for recurring events plus 2026 event pages (Australia Day, SailGP, Vivid, Boxing Day, NYE).</p>
+            <div class="tags">
+              <span class="tag">Next.js</span><span class="tag">GA4</span><span class="tag">Stripe</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="measurement">Measurement</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-legend">
+            <div class="card-top">
+              <h3><a href="https://www.legend.cruises" rel="noopener">legend.cruises</a></h3>
+              <span class="badge">Live site</span>
+            </div>
+            <p class="role-line">Second brand from the same engine</p>
+            <p>Cloned the constellation Next.js engine, rebranded it, and launched a second live site with its own events, copy, and navigation. Same ackuire.events + GA4-first path, Campaign Transition, and performance work (WebP/srcset, lazy booking widgets).</p>
+            <div class="tags">
+              <span class="tag">Next.js</span><span class="tag">i18n</span><span class="tag">WebP</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="paid">Paid media</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-ackuire">
+            <div class="card-top">
+              <h3>ackuire.events</h3>
+              <span class="badge">Ticketing</span>
+            </div>
+            <p class="role-line">Self-hosted Hi.Events, branded and hardened</p>
+            <p>Imported Hi.Events, branded it as Ackuire, published images, and stood up QA and production on Kubernetes via Argo CD. Hardened embedded checkout: inline widget, Stripe PaymentIntent identity, iframe payment session, parent-page postMessage for GA4.</p>
+            <div class="tags">
+              <span class="tag">Hi.Events</span><span class="tag">K8s</span><span class="tag">Argo CD</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="integration">Integration</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-event-manager">
+            <div class="card-top">
+              <h3>Ackuire AI Event Manager</h3>
+              <span class="badge">Agent</span>
+            </div>
+            <p class="role-line">Dry-run-first CLI + MCP</p>
+            <p>Built from scratch for Hi.Events: events, tickets, categories, batch create/update, copy/migration, audit log, and fingerprint guardrails. Humans via CLI and agents via MCP share the same safety layer. Used in production on constellation and legend.</p>
+            <div class="tags">
+              <span class="tag">CLI</span><span class="tag">MCP</span><span class="tag">Idempotent batch</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="agents">Agents / MCP</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-webops">
+            <div class="card-top">
+              <h3>Boatize Website Manager</h3>
+              <span class="badge">Agent</span>
+            </div>
+            <p class="role-line">Constrained CMS portal for non-developers</p>
+            <p>Greenfield product: chat + isolated git sandbox + LLM, path allowlist, no Ads or Hi.Events tools. Business users edit copy, layout, and images, then Commit → QA → prod, with layered undo. Rejected a headless CMS — wrong stack for Next.js templates and locales.</p>
+            <div class="tags">
+              <span class="tag">Portal</span><span class="tag">Git sandbox</span><span class="tag">i18n</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="cms">CMS workflows</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-multi">
+            <div class="card-top">
+              <h3>Boatize Multi Agent</h3>
+              <span class="badge">Agent</span>
+            </div>
+            <p class="role-line">Coordination hub</p>
+            <p>Started the middle layer so future agents share one map of sites, events, ads, and the portal. Policy, ecosystem plan, and prompts — not a runtime orchestrator yet. WordPress stays communication; the portal stays execution.</p>
+            <div class="tags">
+              <span class="tag">Architecture</span><span class="tag">Supervisor</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="agents">Agents / MCP</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-ads">
+            <div class="card-top">
+              <h3>Google Ads Agent Platform</h3>
+              <span class="badge">Agent</span>
+            </div>
+            <p class="role-line">Ads API + MCP, Stripe as revenue truth</p>
+            <p>Built from scratch: propose → approve → apply, plus GA4 and Search Console. Operated Vivid 2026 Search for both brands and structured the account so they do not bid against each other on the same generic queries.</p>
+            <div class="tags">
+              <span class="tag">Google Ads API</span><span class="tag">MCP</span><span class="tag">Stripe</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="paid">Paid media</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-vivid">
+            <div class="card-top">
+              <h3>Vivid Sydney Advertisement Analysis</h3>
+              <span class="badge">2026.03.19</span>
+            </div>
+            <p class="role-line">Demand math before spend</p>
+            <p>Showed Vivid-intent Search could not fill 21,600 seats on its own, and that forcing the full budget was the wrong profit move. Recommended a A$30k start with a reserve — analysis that kept tens of thousands from being spent too early.</p>
+            <div class="tags">
+              <span class="tag">Demand</span><span class="tag">ROAS</span><span class="tag">Search</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="paid">Paid media</a>
+            </div>
+          </article>
+        </div>
+
+        <h3 id="tasks">Selected tasks</h3>
+        <p class="section-lead" style="margin-bottom:14px">Grouped by type of work, not by product name. Open a task for context, problem, what shipped, and outcome.</p>
+        <div class="filters" aria-label="Task type">
+          <button class="chip is-active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="measurement">Measurement</button>
+          <button class="chip" type="button" data-filter="agents">Agents / MCP</button>
+          <button class="chip" type="button" data-filter="cms">CMS workflows</button>
+          <button class="chip" type="button" data-filter="paid">Paid media</button>
+          <button class="chip" type="button" data-filter="integration">Integration</button>
+        </div>
+
+        <article class="task" data-category="measurement">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Restoring the GA4 purchase funnel for iframe checkout</span>
+            <span class="task-meta">constellation.cruises · legend.cruises · ackuire.events · GA4 / GTM · 2026</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>constellation.cruises and legend.cruises sell tickets through an ackuire.events widget in an iframe. The parent page sends ecommerce hits to GA4 from widget <code>postMessage</code> events. Google Ads imports <code>purchase</code> from GA4 as the conversion.</p>
+            <h4>Problem</h4>
+            <p>Over the audit window: 10 paid orders in Stripe / ackuire (<code>PAYMENT_RECEIVED</code>), but GA4 showed 10 <code>begin_checkout</code>, 2 <code>add_payment_info</code>, and 2 <code>purchase</code>. An Explore by page path showed NYE missing from the funnel entirely; only Boxing Day (plus some hits stuck on <code>/</code>) appeared. Checkout still looked in-iframe, so tracking seemed “fine” from the UI.</p>
+            <div class="funnel" aria-label="Funnel before the fix">
+              <div><b>10</b><span>Stripe payments</span></div>
+              <div><b>10 → 2</b><span>begin_checkout → add_payment_info</span></div>
+              <div><b>2</b><span>GA4 purchase</span></div>
+            </div>
+            <h4>Root causes</h4>
+            <ul>
+              <li>Widget defaults were <code>checkoutMode=legacy</code> and <code>trackingMode=child</code>. NYE / Australia Day / SailGP did not override them. Boxing Day and Vivid already used <code>inline</code> + <code>parent</code>.</li>
+              <li>In <code>child</code> mode ackuire does not post parent <code>purchase</code>, and its own gtag is disabled — charges exist but the brand GA4 property never sees them.</li>
+              <li><code>begin_checkout</code> was mapped from <code>checkout_ready</code> on inline checkout without checking <code>trackingMode</code>, so funnel starts and paid orders were not the same set.</li>
+              <li><code>purchase</code> fired only on the summary page; leaving before thank-you dropped the hit. The iframe lacked <code>allow="payment *"</code> and always allowed top-navigation.</li>
+            </ul>
+            <h4>What I did</h4>
+            <ul>
+              <li>Set widget defaults and event wrappers to <code>inline</code> + <code>parent</code> on constellation and legend.</li>
+              <li>On ackuire, emit parent <code>purchase</code> from PaymentReturn (parent still dedupes by <code>transaction_id</code>). Promoted the image to QA, then PROD via Argo CD.</li>
+              <li>Iframe: <code>allow="payment *"</code>; omit top-navigation in inline mode.</li>
+              <li>Verified on QA: Realtime showed <code>begin_checkout</code> → <code>add_payment_info</code> → <code>purchase</code>.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Closed the gap where Stripe had payments but GA4 (and therefore Ads import) missed conversions for events still on default widget modes.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="measurement">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">GA4-first conversion path: Ads imports purchase, Stripe is ground truth</span>
+            <span class="task-meta">constellation.cruises · legend.cruises · GA4 / Google Ads · H1 2026</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>Both brands used to fire Google Ads conversion tags from the site. Checkout lives in an iframe, paid orders live in Stripe, and campaign optimisation needs one trustworthy conversion.</p>
+            <h4>Problem</h4>
+            <p>Direct Ads tags and iframe checkout drifted apart. Funnel events could look healthy while revenue in Stripe told a different story — especially after leaving Tixtree for self-hosted ticketing.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Stopped firing Google Ads conversion tags from the parent site.</li>
+              <li>Posted the checkout funnel (<code>begin_checkout</code>, <code>add_payment_info</code>, <code>purchase</code>) from the widget to the parent; GA4 is the measurement layer.</li>
+              <li>Google Ads imports <code>purchase</code> from GA4. Stripe remains the cash ground truth for reporting and the ads agent.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>One conversion contract across site, iframe, Ads, and finance — the same model used to operate Vivid Search and to catch the later purchase-gap bug.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Dry-run-first CLI and MCP for Hi.Events inventory</span>
+            <span class="task-meta">Ackuire AI Event Manager · CLI / MCP · 2026.03</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>Event ops were clicking through Hi.Events for bulk ticket creates, renames, and category moves. Retries created duplicates; there was no preview, no operation ID, and weak “who changed what”.</p>
+            <h4>Problem</h4>
+            <p>Unsafe mutations in production, environment friction (CLI, encoding, deploy), and no shared protocol for humans and agents.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Designed a layered CLI: parse → application services → Hi.Events client → safety/audit → MCP adapter.</li>
+              <li>Mutating actions require dry-run, then apply bound to the same operation fingerprint.</li>
+              <li>Idempotent batch create skips existing tickets by title so retries do not duplicate catalog rows.</li>
+              <li>JSON contracts (status, summary, warnings, errors) for both humans and agents.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Used in production to create and update events and tickets on constellation.cruises and legend.cruises — not a unused prototype.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="cms">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">A constrained portal so business users can edit Next.js cruise sites</span>
+            <span class="task-meta">Boatize Website Manager · portal / git sandbox · 2026.06–07</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>constellation.cruises and legend.cruises are Next.js static sites with i18n JSON, Git, and CI/CD. Copy and image changes were a developer task even when the intent was “change the Vivid headline”.</p>
+            <h4>Problem</h4>
+            <p>A headless CMS / page-builder path did not fit the templates and locales. Giving everyone a laptop agent still required Git, QA, and an understanding of the repo.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Wrote the product rationale and chose a thin portal: chat, isolated git sandbox, LLM, path allowlist — no Hi.Events or Ads tools in this agent.</li>
+              <li>MVP: edit a page in English, contextual translate into other locales, show a diff, apply to <code>dev</code>, publish to QA after CI, then production.</li>
+              <li>Layered undo (local / QA / prod) plus full reset so <code>dev</code> and <code>main</code> stay aligned. Scope A: text, layout, images on event pages.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Pilot live for business users on both brands. Architecture other Boatize sites — or a similar operator — can reuse.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Three-layer architecture: WordPress, Multi Agent, execution portal</span>
+            <span class="task-meta">Boatize Multi Agent · Website Manager · 2026.06</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>The team already lives in a WordPress work blog. A suggestion was to use WordPress as the agent UI instead of building a portal.</p>
+            <h4>Problem</h4>
+            <p>Rebuilding sandbox, diffs, CI polling, and allowlists inside WordPress would duplicate the executor and widen the attack surface. “WordPress vs portal” was the wrong question.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Split ownership: WordPress = intent and visibility; Multi Agent = decompose cross-domain work; Website Manager = sandbox, allowlist, deploy buttons.</li>
+              <li>Same backend either way: isolated git, path allowlist, scoped token that cannot bypass branch protection on <code>main</code>.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A map the next agents can share. Multi Agent in H1 is policy and wiring, not a runtime orchestrator — deliberately.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="paid">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Vivid demand analysis: do not force the full budget</span>
+            <span class="task-meta">Vivid Sydney Advertisement Analysis · 2026.03.19</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>54 cruises × 400 seats = 21,600 tickets. A 2% + 5% media framework implied about A$47,880 if occupancy were 100%.</p>
+            <h4>Problem</h4>
+            <p>Vivid-intent Search demand across the season months was ~27,300 queries — not enough to fill inventory on its own. Spending the ceiling from day one would buy weaker incremental tickets.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Separated Vivid-intent vs generic cruise demand; modelled profit-first allocation (Search VVD / GEN / remarketing).</li>
+              <li>Recommended Option A at A$30,000 with A$17,880 held as reserve, scaling only if live impression-share and lost-IS (budget vs rank) confirmed efficient demand.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Analysis that allowed the team to save tens of thousands of dollars by launching later than planned, once it was clear demand was lower than expected.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="paid">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Vivid 2026 Search post-mortem against Stripe, not Ads conversions</span>
+            <span class="task-meta">Google Ads Agent Platform · constellation · legend · 2026.05–06</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>44-day Search window for both ships. The ads agent pulled Google Ads API metrics; Stripe exports were the revenue ground truth. Biddable goal in Ads was <code>begin_checkout</code>, not Purchase.</p>
+            <h4>Problem</h4>
+            <p>Smart Bidding had almost no conversion signal for the first ~2.5 weeks. Checkout-to-purchase in Ads looked ~20% on Legend and &gt;100% on Constellation — more Stripe purchases than <code>begin_checkout</code> events.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Joined campaign / ad group / keyword / search-term / auction insights with Stripe tickets and revenue.</li>
+              <li>Kept the two brands from bidding against each other on the same generic queries (Legend on generic “vivid…” volume; Constellation on brand terms by design).</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>232 transactions / 714 tickets / A$23,208 on A$11,186 spend — blended ROAS 2.07×. Legend drove volume at 1.59×; Constellation 7.77× on a small budget while held under 10% impression share. Write-up is next-season prep, not a live campaign tweak.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="paid">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Why RLSA could not launch: consent, GDPR, no cookie banner</span>
+            <span class="task-meta">legend.cruises · Google Ads · 2026.05</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>The Vivid plan wanted roughly one third of budget on Search remarketing (RLSA) for visitors who came back to Google.</p>
+            <h4>Problem</h4>
+            <p>Audience lists need GA4 / Ads tags. The site had no cookie banner — neither an Australian-style notice nor an EU opt-in — while EU visitors still use the site even if ads do not run in the EU.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Wrote a decision-maker brief: AU vs EU vs Google requirements vs our architecture, in plain language.</li>
+              <li>Blocked a “just turn on remarketing” launch until a lawful consent path existed.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>RLSA stayed off. Spend went to Search we could actually measure, instead of collecting audiences we could not defend.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="cms">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Campaign Transition for recurring cruise events</span>
+            <span class="task-meta">constellation.cruises · legend.cruises · 2026</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>Boxing Day, NYE, Australia Day, SailGP, Vivid return every year. Each cycle needed a year bump, homepage featured event, copy, and translate/deploy across locales.</p>
+            <h4>Problem</h4>
+            <p>Doing that by hand in Next.js + i18n JSON was slow and easy to desync between brands.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Built Campaign Transition: year bump, featured homepage event, translate, deploy — reused on constellation and then on legend after the clone.</li>
+              <li>Shipped the 2026 event set (including Vivid week tabs and pricing, Australia Day day + evening, SailGP as featured).</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Recurring seasons became a workflow instead of a one-off rebuild — the same workflow the Website Manager later wraps for non-developers.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Propose → approve → apply for Google Ads, with Stripe as truth</span>
+            <span class="task-meta">Google Ads Agent Platform · MCP · H1 2026</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>Campaign changes used to live in the Ads UI and in people’s heads. A previous Meta-ads-to-WordPress experiment was the wrong product; Google Search was the live channel.</p>
+            <h4>Problem</h4>
+            <p>An agent that writes bids with no human gate is unsafe. An agent that cannot see Stripe will optimise the wrong conversion.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Rebuilt as a Google Ads API + MCP platform: the agent proposes, a human approves, then apply.</li>
+              <li>Wired GA4 and Search Console; used Stripe as revenue ground truth for Vivid 2026.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The same platform that ran Vivid Search and produced the post-mortem — propose/approve/apply instead of silent mutations.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="integration">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-title">Harden iframe checkout: payment permission, parent tracking, Argo CD</span>
+            <span class="task-meta">ackuire.events · K8s / Argo CD · H1 2026</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <h4>Context</h4>
+            <p>Checkout is an embedded widget. Brands need Stripe to charge and the parent page to see the funnel.</p>
+            <h4>Problem</h4>
+            <p>Legacy/child widget modes, missing <code>allow="payment *"</code>, top-navigation from the iframe, and image drift under ads traffic (503/504) all sat between “ticket sold” and “system knows it sold”.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Inline widget, Stripe PaymentIntent session identity, iframe payment session, parent <code>postMessage</code> for GA4.</li>
+              <li>Published GHCR images; QA and production via Argo CD. Pinned known-good images when the service failed under ads load.</li>
+              <li>Recovered Stripe customer records after account migration; disabled third-party registration on production.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Self-hosted ticketing that both brands embed — and that the Event Manager and Ads stack can trust.</p>
+          </div></div>
+        </article>
+
+        <h3 id="github">GitHub</h3>
+        <p class="gh-note">Most of this stack lives in private GitHub (<code>boatize</code>) and GitLab. The public profile is not the work log — the write-ups above are. Selected systems, for orientation:</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top"><h3>Ackuire AI Event Manager</h3><span class="badge">Private</span></div>
+            <p class="role-line">boatize / ackuire-ai-event-manager</p>
+            <p>Dry-run CLI and MCP adapter used in production for Hi.Events inventory.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><h3>Boatize Website Manager</h3><span class="badge">Private</span></div>
+            <p class="role-line">boatize-website-management</p>
+            <p>Agentic portal: sandbox, allowlist, QA → prod for Next.js cruise sites.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><h3>Google Ads Agent Platform</h3><span class="badge">Private</span></div>
+            <p class="role-line">google-ads-agent-platform</p>
+            <p>Ads API + MCP, propose → approve → apply, Stripe as revenue truth.</p>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <h3><a href="https://github.com/Romkond" rel="noopener">Public profile</a></h3>
+              <span class="badge">github.com</span>
+            </div>
+            <p class="role-line">Romkond</p>
+            <p>Older public repos. Client systems stay private; this site is the public record of H1 2026.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">02 — Experience</p>
+          <h2>Where the work sat</h2>
+        </div>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="company">Aspose / Boatize</span> — Senior MarTech &amp; AI Engineer (ex SEO PM)</h3>
+            <span class="when">Jun 2023 – present · remote</span>
+          </div>
+          <ul>
+            <li>H1 2026: the eight surfaces above — sites, ticketing, agents, measurement, paid media.</li>
+            <li>Before the cruise stack: custom AI tools for content, keyword research, competitive research, and Ads automation; technical &amp; semantic audits; funnels, events, reporting.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="company">Onely Sp.</span> — Senior Tech SEO Specialist</h3>
+            <span class="when">Feb 2022 – Mar 2023 · remote, Poland</span>
+          </div>
+          <ul>
+            <li>Technical SEO for VIP clients (Ikea, Mettler Toledo, ByOwner): audits, strategy, Web Vitals at code level, SERP analysis, consultations.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="company">Bookmate Ltd.</span> — Senior SEO Specialist</h3>
+            <span class="when">Aug 2018 – Jun 2021 · Moscow</span>
+          </div>
+          <ul>
+            <li>Organic users ~8K → ~31K (<strong>+287%</strong>), peaks to 1M/month; <strong>3×</strong> website → app conversions; ~70% page-view growth; ~50% indexing improvement; ~90 technical SEO tasks; team of 3.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>SEO Specialist &amp; Webmaster</h3>
+            <span class="when">2012 – 2018</span>
+          </div>
+          <ul>
+            <li>~100 B2B/B2C projects (IT, local, e-commerce). Example: forscrap.com, ~200× traffic growth.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">03 — Stack</p>
+          <h2>How the work is done</h2>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3>Systems</h3>
+            <ul>
+              <li>GA4, GTM, GSC, Google Ads</li>
+              <li>Stripe as revenue ground truth</li>
+              <li>iframe / postMessage measurement</li>
+              <li>Kubernetes, Argo CD, GitHub Actions</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Agents / engineering</h3>
+            <ul>
+              <li>Python, Node.js, MCP, Cursor</li>
+              <li>React, Next.js, SQL, Git</li>
+              <li>Dry-run / approve / apply protocols</li>
+              <li>Scoped git sandboxes and allowlists</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Marketing domain</h3>
+            <ul>
+              <li>SEO, GEO, crawl budget, i18n</li>
+              <li>Funnels, CRO, Search / RLSA</li>
+              <li>Demand maths before spend</li>
+              <li>Explaining this to non-engineers</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Selected results</h3>
+        <div class="results">
+          <div class="result">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <span>Closed Stripe-vs-GA4 purchase gaps so Ads import could see paid orders that the iframe had dropped.</span>
+          </div>
+          <div class="result">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M3.5 18.49 9.5 12.5l4 4L22 6.92 20.59 5.51 13.5 13.48l-4-4L2 16.99z"/></svg>
+            <span>Vivid demand work that kept a large share of a ~A$48k framework unspent until auction signals justified it.</span>
+          </div>
+          <div class="result">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M16 6 8.8 18.1 4 13.4l1.4-1.4 3.4 3.4L14.6 4.6z"/></svg>
+            <span>Bookmate: organic ~8K → ~31K (+287%), up to 1M users/month, 3× web → app conversions.</span>
+          </div>
+          <div class="result">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg>
+            <span>100% Job Success on Upwork (Top Rated SEO) — still the receipts for the decade before agents.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">04 — About</p>
+          <h2>The through-line</h2>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <p>I build marketing systems at the seam of measurement, paid media, and agents. In 2026 that has meant custom AI agents for ads and CMS workflows, plus the unglamorous work that makes them trustworthy: GA4 funnels through iframe checkouts, Ads conversion import, QA → production.</p>
+            <p>Before that I spent 10+ years as a senior SEO — traffic to 1M+ users/month, technical programmes for Ikea-scale sites — so I still think in funnels, crawl paths, and revenue, not only in prompts.</p>
+            <p>I use LLMs for most of the implementation, with guardrails (dry-run, allowlists, human merge to production) because free-form agents on live commerce sites are how you get silent damage.</p>
+          </div>
+          <div class="panel">
+            <dl class="dl">
+              <div><dt>Languages</dt><dd>English — fluent · Russian — native · Polish — elementary · Spanish — beginner</dd></div>
+              <div><dt>Education</dt><dd>Engineer’s degree, MISA (Moscow Institute of Steel and Alloys), 1999–2004. Metallurgy of non-ferrous metals.</dd></div>
+              <div><dt>Also</dt><dd>Explain measurement and agents to non-technical stakeholders; ship via QA → Argo CD rather than “it worked on my laptop”.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">05 — Contact</p>
+          <h2>Open to the next system</h2>
+          <p class="section-lead">Roles and B2B where MarTech, measurement, and agents have to live in production — not in a demo.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:romkonster@gmail.com">romkonster@gmail.com</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/romankondrashov" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/Romkond" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Roman Kondrashov · Senior MarTech &amp; AI Engineer</span>
+      <span>Rzeszów, Poland</span>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
