@@ -496,15 +496,6 @@ h3 {
 .funnel span { font-size: 12px; color: var(--muted); }
 
 /* GitHub profile snapshot (rokonv, logged-in overview without GitHub chrome) */
-.gh-note {
-  background: var(--bg-elev);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 14px;
-}
 .gh-profile {
   --gh-bg: #ffffff;
   --gh-fg: #1f2328;
@@ -545,36 +536,6 @@ h3 {
   line-height: 1.25;
   margin: 16px 0 0;
   color: var(--gh-fg);
-}
-.gh-tabs {
-  display: flex;
-  gap: 8px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--gh-border);
-  overflow-x: auto;
-}
-.gh-tabs span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 8px;
-  font-size: 14px;
-  color: var(--gh-fg);
-  border-bottom: 2px solid transparent;
-  white-space: nowrap;
-}
-.gh-tabs span.is-active {
-  font-weight: 600;
-  border-bottom-color: #fd8c73;
-}
-.gh-tabs svg { width: 16px; height: 16px; }
-.gh-tabs b {
-  font-weight: 500;
-  font-size: 12px;
-  background: #eff2f5;
-  border-radius: 2em;
-  padding: 0 6px;
-  color: var(--gh-muted);
 }
 .gh-layout {
   display: grid;
@@ -644,8 +605,16 @@ h3 {
   background: #f6f8fa;
   border: 1px solid #d1d9e0;
   border-radius: 6px;
-  cursor: default;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
   box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+}
+.gh-edit:hover {
+  background: #eff2f5;
+  color: var(--gh-fg);
+  text-decoration: none;
 }
 .gh-achievements,
 .gh-orgs {
@@ -663,7 +632,7 @@ h3 {
 .gh-ach-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 4px;
+  gap: 4px;
 }
 .gh-ach {
   position: relative;
@@ -673,7 +642,7 @@ h3 {
   appearance: none;
   position: relative;
   display: block;
-  padding: 0 0 8px;
+  padding: 0;
   border: 0;
   background: none;
   cursor: default;
@@ -687,9 +656,8 @@ h3 {
 }
 .gh-ach-tier {
   position: absolute;
-  left: 50%;
-  bottom: 2px;
-  transform: translateX(-50%);
+  right: 0;
+  bottom: 0;
   min-width: 18px;
   padding: 0 5px;
   border-radius: 2em;
@@ -704,8 +672,9 @@ h3 {
 .gh-ach-card {
   position: absolute;
   left: 0;
-  bottom: calc(100% + 6px);
-  padding: 6px 10px;
+  bottom: calc(100% + 8px);
+  width: 160px;
+  padding: 12px;
   background: #fff;
   border: 1px solid var(--gh-border);
   border-radius: 6px;
@@ -713,11 +682,23 @@ h3 {
   font-size: 12px;
   font-weight: 600;
   color: var(--gh-fg);
-  white-space: nowrap;
+  text-align: center;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   z-index: 8;
+}
+.gh-ach-card img {
+  width: 120px;
+  height: 120px;
+  display: block;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 2px 6px rgba(31, 35, 40, 0.2));
+}
+.gh-ach-card strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
 }
 .gh-ach:hover .gh-ach-card,
 .gh-ach:focus-within .gh-ach-card {
@@ -1073,7 +1054,15 @@ h3 {
   background: #f6f8fa;
   border: 1px solid #d1d9e0;
   border-radius: 6px;
-  cursor: default;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.gh-more:hover {
+  background: #eff2f5;
+  color: var(--gh-fg);
+  text-decoration: none;
 }
 
 @media (max-width: 980px) {
