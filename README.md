@@ -4,16 +4,17 @@ Personal site for **Roman Kondrashov**: a one-page CV and portfolio, published a
 
 The page is static HTML/CSS/JS (`index.html`, `css/`, `js/`, `assets/`). Crawling is blocked (`robots.txt` and a `noindex` meta tag) until the content is ready to be public.
 
+There is **no Contact section and no email / LinkedIn** on the page. The live URL is meant to be used on Upwork, which does not allow linking to pages that list personal contact details. Hero buttons are in-page anchors only (`#work`, `#experience`, `#about`).
+
 ## Page structure
 
 | Section | Anchor | Purpose |
 |---|---|---|
-| **Hero** | `#top` | Name, title (Senior MarTech & AI Engineer), one-line positioning, location / work authorization, links to email, LinkedIn, GitHub. Snapshot stats for H1 2026. |
+| **Hero** | `#top` | Name, title (Senior MarTech & AI Engineer), one-line positioning, location / work authorization. CTAs: View work, Experience, About (page anchors). Snapshot stats for H1 2026. |
 | **Work** | `#work` | The portfolio. Selected 2026 work, not a dump of every ticket. |
 | **Experience** | `#experience` | Career timeline (Aspose / Boatize → Onely → Bookmate → earlier SEO). |
 | **Stack** | `#stack` | How the work is done: systems, agents/engineering, marketing domain, plus a few proof points. |
 | **About** | `#about` | Pivot narrative (SEO → MarTech / agents), languages, education. |
-| **Contact** | `#contact` | Email, LinkedIn, GitHub. |
 
 ## Work subsections
 
@@ -23,4 +24,17 @@ Work is the main block. It splits into three subsections:
 2. **Selected tasks** (`#tasks`) — concrete pieces of work, grouped by *type* (Measurement, Agents / MCP, CMS workflows, Paid media, Integration), not by product name. Each row expands to Context / Problem / What I did / Outcome.
 3. **GitHub** (`#github`) — orientation only. Most of the stack is private; this site is the public record.
 
-Nav: Work, Experience, Stack, About, Contact. Theme toggle (light/dark) sits in the header.
+Nav: Work, Experience, Stack, About. Theme toggle (light/dark) sits in the header. No Contact item — see Upwork note above.
+
+## Preview locally
+
+From this folder (not a parent directory — CSS/JS are relative):
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Then open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Stop with `Ctrl+C`.
+
+Port **8765** is intentional: on this machine **8080** is already taken by Apache (`httpd`), so `http://127.0.0.1:8080/` shows Apache’s stub instead of this site.
+
