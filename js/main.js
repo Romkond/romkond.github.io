@@ -59,4 +59,17 @@
       document.getElementById("tasks")?.scrollIntoView({ behavior: "smooth" });
     });
   });
+
+  const cal = document.getElementById("gh-cal");
+  if (cal) {
+    const levels = "00000000000000000001000000000000000010010000101100000000001000000111000410220000000000001000100100011111001000000010000000000000000000110000000010000000000000010011121000000000000000011112100102200111110021011001110200111220002221001221100021010012100001131100101020001101001111100011010012000001111200132210002214002111300413120000001001221000021120034330001030000111000";
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < levels.length; i += 1) {
+      const cell = document.createElement("i");
+      cell.dataset.level = levels[i];
+      if (i >= 368) cell.className = "is-future";
+      frag.appendChild(cell);
+    }
+    cal.appendChild(frag);
+  }
 })();

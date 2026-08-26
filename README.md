@@ -22,7 +22,7 @@ Work is the main block. It splits into three subsections:
 
 1. **Projects** (`#projects`) — high-level surfaces from H1 2026 (sites, ticketing, agents, one ads analysis). Each card is 1–2 sentences plus tags. Project tags can jump into the matching task filter.
 2. **Selected tasks** (`#tasks`) — concrete pieces of work, grouped by *type* (Measurement, Agents / MCP, CMS workflows, Paid media, Integration), not by product name. Each row expands to Context / Problem / What I did / Outcome.
-3. **GitHub** (`#github`) — orientation only. Most of the stack is private; this site is the public record.
+3. **GitHub Snapshot** (`#github`) — static snapshot of the logged-in `rokonv` profile (avatar, status, achievements, boatize org hovercard, contribution heatmap and August 2026 activity). No link to github.com/Romkond.
 
 Nav: Work, Experience, Stack, About. Theme toggle (light/dark) sits in the header. No Contact item — see Upwork note above.
 
