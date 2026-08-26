@@ -14,7 +14,7 @@ There is **no Contact section and no email / LinkedIn** on the page. The live UR
 | **Work** | `#work` | The portfolio. Selected 2026 work, not a dump of every ticket. |
 | **Experience** | `#experience` | Career timeline (Aspose / Boatize → Onely → Bookmate → earlier SEO). |
 | **Stack** | `#stack` | How the work is done: systems, agents/engineering, marketing domain, plus a few proof points. |
-| **About** | `#about` | Pivot narrative (SEO → MarTech / agents), languages, education. |
+| **About** | `#about` | Positioning pitch (AI automation + SEO/analytics background), then 2026 proof and guardrails; languages, education. |
 
 ## Work subsections
 
@@ -37,4 +37,5 @@ python -m http.server 8765 --bind 127.0.0.1
 Then open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Stop with `Ctrl+C`.
 
 Port **8765** is intentional: on this machine **8080** is already taken by Apache (`httpd`), so `http://127.0.0.1:8080/` shows Apache’s stub instead of this site.
+
 
