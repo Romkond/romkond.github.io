@@ -1,3 +1,3 @@
-# romankondrashov.github.io
+# romkond.github.io
 
 My CV and portfolio
