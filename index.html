@@ -85,7 +85,7 @@
       <div class="snapshot">
         <div class="stat reveal"><b>8</b><span>live surfaces in H1 2026</span></div>
         <div class="stat reveal"><b>4</b><span>production agents / MCP tools</span></div>
-        <div class="stat reveal"><b>2.07×</b><span>Vivid Search ROAS vs Stripe</span></div>
+        <div class="stat reveal"><b>2.07×</b><span>Vivid 2026 Search ads ROAS vs Stripe</span></div>
         <div class="stat reveal"><b>10+</b><span>years SEO before the pivot</span></div>
       </div>
     </header>
@@ -115,6 +115,7 @@
             <div class="tags">
               <span class="tag">Next.js</span><span class="tag">GA4</span><span class="tag">Stripe</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="measurement">Measurement</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="sites">Sites / content</a>
             </div>
           </article>
 
@@ -127,7 +128,7 @@
             <p>Cloned the constellation Next.js engine, rebranded it, and launched a second live site with its own events, copy, and navigation. Same ackuire.events + GA4-first path, Campaign Transition, and performance work (WebP/srcset, lazy booking widgets).</p>
             <div class="tags">
               <span class="tag">Next.js</span><span class="tag">i18n</span><span class="tag">WebP</span>
-              <a class="tag tag-link" href="#tasks" data-filter-jump="paid">Paid media</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="sites">Sites / content</a>
             </div>
           </article>
 
@@ -141,6 +142,7 @@
             <div class="tags">
               <span class="tag">Hi.Events</span><span class="tag">GHCR</span><span class="tag">Argo CD</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="integration">Integration</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="gitops">GitOps / runtime</a>
             </div>
           </article>
 
@@ -189,7 +191,7 @@
               <span class="badge">Agent</span>
             </div>
             <p class="role-line">Ads API + MCP, Stripe as revenue truth</p>
-            <p>Built from scratch: propose → approve → apply, plus GA4 and Search Console. Operated Vivid 2026 Search for both brands and structured the account so they do not bid against each other on the same generic queries.</p>
+            <p>Built from scratch: propose → approve → apply, plus GA4 and Search Console. Ran Google Search ads for Vivid Sydney 2026 on both brands and structured the account so they do not bid against each other on the same generic queries.</p>
             <div class="tags">
               <span class="tag">Google Ads API</span><span class="tag">MCP</span><span class="tag">Stripe</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="paid">Paid media</a>
@@ -219,6 +221,8 @@
           <button class="chip" type="button" data-filter="cms">CMS workflows</button>
           <button class="chip" type="button" data-filter="paid">Paid media</button>
           <button class="chip" type="button" data-filter="integration">Integration</button>
+          <button class="chip" type="button" data-filter="sites">Sites / content</button>
+          <button class="chip" type="button" data-filter="gitops">GitOps / runtime</button>
         </div>
 
         <article class="task" data-category="measurement">
@@ -274,7 +278,7 @@
               <li>Google Ads imports <code>purchase</code> from GA4. Stripe remains the cash ground truth for reporting and the ads agent.</li>
             </ul>
             <h4>Outcome</h4>
-            <p>One conversion contract across site, iframe, Ads, and finance - the same model used to operate Vivid Search and to catch the later purchase-gap bug.</p>
+            <p>One conversion contract across site, iframe, Ads, and finance - the same model used to run Google Search ads for Vivid Sydney 2026 and to catch the later purchase-gap bug.</p>
           </div></div>
         </article>
 
@@ -367,7 +371,7 @@
 
         <article class="task" data-category="paid">
           <button class="task-toggle" type="button" aria-expanded="false">
-            <span class="task-meta">Vivid 2026 Search post-mortem against Stripe, not Ads conversions</span>
+            <span class="task-meta">Vivid Sydney 2026 Google Search post-mortem against Stripe, not Ads conversions</span>
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="task-body"><div class="task-body-inner">
@@ -445,7 +449,7 @@
               <li>Wired GA4 and Search Console; used Stripe as revenue ground truth for Vivid 2026.</li>
             </ul>
             <h4>Outcome</h4>
-            <p>The same platform that ran Vivid Search and produced the post-mortem - propose/approve/apply instead of silent mutations.</p>
+            <p>The same platform that ran Google Search ads for Vivid Sydney 2026 and produced the post-mortem - propose/approve/apply instead of silent mutations.</p>
           </div></div>
         </article>
 
@@ -468,6 +472,444 @@
             </ul>
             <h4>Outcome</h4>
             <p>Self-hosted ticketing that both brands embed - and that the Event Manager and Ads stack can trust.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="integration">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Tixtree → ackuire.events cutover on both brands</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">constellation.cruises · legend.cruises · ackuire.events · H1 2026</p>
+            <h4>Context</h4>
+            <p>Event pages embedded Tixtree widgets (and sometimes opened checkout on tixtree.com). High-AOV cruises (NYE-scale) paid a heavy third-party take; failure rates and tracking were hard to own.</p>
+            <h4>Problem</h4>
+            <p>Leaving Tixtree meant more than swapping an iframe URL: real Hi.Events event IDs, widget modes, GA4 postMessage, and scrubbing leftover trackers so Ads and finance did not keep reading a dead path.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Migrated Australia Day, Boxing Day, NYE, SailGP, and Vivid on constellation, then the same path on legend after the clone.</li>
+              <li>Wired production ackuire.events event IDs; deprecated Tixtree components and conversion trackers; archived 2025 pages with CDN redirects where needed.</li>
+              <li>Kept Stripe (~1.7%) as the payment rail instead of Tixtree commission on large orders.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Both brands sell tickets on self-hosted ticketing the team controls - the same surface Event Manager mutates and Ads measures against Stripe.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="sites">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Launch legend.cruises from the constellation engine</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">legend-cruises · 2026.03-06</p>
+            <h4>Context</h4>
+            <p>Boatize needed a second live cruise brand without rebuilding Next.js, i18n, and deploy from zero - and without dragging constellation's toolkit Navigation/Footer into Legend.</p>
+            <h4>Problem</h4>
+            <p>A naive fork would leave Constellation copy, wrong tickets, and shared UI debt. Legend also had to absorb older legendcruises.com.au positioning while shipping modern event pages.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Cloned the constellation engine late March: local nav/footer, theme, assets, Plus Jakarta Sans / sky primary.</li>
+              <li>Reworked public and special-event suites (Vivid, Boxing Day, Australia Day, NYE, corporate/specials) with Legend copy and media.</li>
+              <li>Matched ackuire.events + GA4-first, Campaign Transition, and deploy parity with constellation.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A second production brand on the same stack - ready for shared agents, measurement, and later the Website Manager portal.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="gitops">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Stand up ackuire.events QA + prod via Argo CD and GHCR</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">ackuire.events · argo-cd · 2026.03-05</p>
+            <h4>Context</h4>
+            <p>Hi.Events needed to run as Boatize's own product: branded UI, Stripe, SMTP, and a path from image build to QA then production - without treating ticketing as a black-box SaaS.</p>
+            <h4>Problem</h4>
+            <p>A clean import is not enough. Image source, secrets, registration policy, and promotion cadence decide whether sites can trust the embed during ads season.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Imported Hi.Events, Ackuire branding, GHCR publish; GitOps overlays for QA and prod.</li>
+              <li>Pointed images at GHCR, disabled auto-updater for that app, promoted digests via Argo CD Sync.</li>
+              <li>Wired Stripe live keys/webhooks, SMTP TLS, Redis/Postgres, APP_URL/JWT; disabled third-party registration on prod.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Self-hosted ticketing with a repeatable QA → prod image path that sites and agents can depend on.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="integration">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Stripe account migration and stripe_customers recovery</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">ackuire.events · Stripe · Argo CD · 2026.05</p>
+            <h4>Context</h4>
+            <p>Checkout runs inside the ackuire embed with Stripe PaymentIntents. Mid-season the business moved Stripe accounts while Vivid ads were live.</p>
+            <h4>Problem</h4>
+            <p>Stale <code>stripe_customer_id</code> rows and env key drift break payment for returning buyers even when the new account is correct in the dashboard.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Rotated live keys and webhook secrets through Argo CD overlays.</li>
+              <li>Recovered stale <code>stripe_customers</code> after the account migration so intents could attach cleanly.</li>
+              <li>Hardened session identity on PaymentIntents for iframe checkout.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Checkout kept taking money on the new Stripe account without a quiet failure mode for returning customers.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="gitops">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Survive ads-season 503/504: pin known-good digests</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">ackuire.events · argo-cd · Vivid 2026</p>
+            <h4>Context</h4>
+            <p>During the Vivid Sydney 2026 Google Search campaign, paid traffic landed on pages that embed ackuire.events. Outages there are lost bookings and wasted spend.</p>
+            <h4>Problem</h4>
+            <p>The service returned 503/504 under load. Blind redeploys or letting an image updater race a bad digest made recovery slower.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Pinned known-good GHCR digests in Argo CD overlays; kept auto-updater off for this app.</li>
+              <li>Restored a clean DB cutover where needed; rolled back diagnostic changes that did not help.</li>
+              <li>Documented the GitOps promote path so the next incident is Sync-and-pin, not guesswork.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Ticketing stayed available under ads pressure - the same runtime constellation and legend depend on for checkout.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="integration">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Dual-mode widget: inline checkout + parent tracking contract</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">ackuire.events · constellation · legend · H1 2026</p>
+            <h4>Context</h4>
+            <p>Booking UI lives in an iframe. Brand GA4 (and Ads import) live on the parent. Widget <code>checkoutMode</code> / <code>trackingMode</code> decide whether the parent ever sees money events.</p>
+            <h4>Problem</h4>
+            <p>Legacy/child defaults looked fine in the iframe but left the brand property blind - the gap that later showed up as Stripe payments without GA4 <code>purchase</code>.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Standardised on <code>inline</code> checkout with <code>parent</code> tracking for event wrappers on both brands.</li>
+              <li>Implemented ackuire-side <code>postMessage</code> for checkout steps so the parent can call <code>gtag</code>.</li>
+              <li>Documented the contract so new event pages do not silently fall back to child mode.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A single embed contract both sites share - the prerequisite for the GA4-first Ads path and the later purchase-funnel audit.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="measurement">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Payment-step postMessage → add_payment_info on the parent</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">ackuire.events · GA4 · H1 2026</p>
+            <h4>Context</h4>
+            <p>The ecommerce funnel on brand sites needs <code>begin_checkout</code> → <code>add_payment_info</code> → <code>purchase</code>. Purchase alone is not enough to debug drop-off.</p>
+            <h4>Problem</h4>
+            <p>Without a payment-step signal from the iframe, GA4 showed checkout starts and (sometimes) purchases with a hollow middle - useless for Ads learning and for ops triage.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Emitted parent <code>postMessage</code> on the payment step from ackuire checkout.</li>
+              <li>Mapped it to GA4 <code>add_payment_info</code> on the parent handler with origin checks and dedupe.</li>
+              <li>Verified the three-step sequence in Realtime on QA before promoting the image.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A complete parent-side funnel that Ads can import and that Stripe reconciliations can explain when volumes diverge.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="paid">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Stop Legend and Constellation eating each other in Search auction</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Google Ads · Vivid 2026 · both brands</p>
+            <h4>Context</h4>
+            <p>Both Vivid campaigns lived in one Google Ads account. Business also capped Constellation paid-search seats far below Legend.</p>
+            <h4>Problem</h4>
+            <p>If both brands bid the same generic “vivid cruise” terms, Google serves only one ad - they cannibalise each other and Constellation cannot usefully spend inventory it does not have.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Gave Legend the generic Vivid-intent volume engine; held Constellation to brand “constellation…” terms by design.</li>
+              <li>Paused Constellation generics so the account does not enter the same auction twice.</li>
+              <li>Aligned spend ambition with seat caps (Legend as volume, Constellation as efficient brand defence).</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Clean account structure for the season: volume vs efficiency without internal bid wars - the frame used in the Stripe post-mortem.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="paid">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">In-flight Search hygiene: negatives, search terms, budget steps</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Google Ads Agent Platform · Vivid 2026 · May-Jun</p>
+            <h4>Context</h4>
+            <p>Google Search ads for Vivid Sydney 2026 ran ~44 days with rising daily caps. Early weeks had thin Stripe signal; waste shows up first in search terms.</p>
+            <h4>Problem</h4>
+            <p>Leaving Match types and budgets alone burns cash on irrelevant queries while Smart Bidding still lacks purchases to learn from.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Mined search terms; added negatives where spend would not buy tickets (including expected daily waste cuts on Legend).</li>
+              <li>Stepped budgets only when impression-share and Stripe ramp justified it - not day-one ceiling spend.</li>
+              <li>Used the Ads agent propose → approve → apply posture for changes instead of silent UI edits.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Live hygiene that kept spend tied to demand signals - complementary to the pre-flight A$30k reserve decision and the end-of-season Stripe ROAS write-up.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Bulk Vivid week inventory via Event Manager (dry-run → apply)</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Ackuire AI Event Manager · ackuire.events · Vivid 2026</p>
+            <h4>Context</h4>
+            <p>Vivid needed multi-week events, ticket prices, hide-after-sale flags, and post-checkout copy on both organisers - hundreds of catalog rows, not a handful of UI clicks.</p>
+            <h4>Problem</h4>
+            <p>Manual Hi.Events edits duplicate on retry and leave no audit trail. Ads landings need inventory to match what the site shows.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Used the dry-run-first CLI (and MCP) for batch create/update with fingerprints and operation IDs.</li>
+              <li>Idempotent skips by title so re-runs did not clone tickets; hydrated full ticket payloads for PUT updates.</li>
+              <li>Verified persistence with read-back after apply instead of trusting command status alone.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Production inventory for Vivid weeks on constellation and legend - the Event Manager used as an ops tool, not a demo.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Event settings PATCH vs core PUT; ticket-designer visibility</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Ackuire AI Event Manager · Hi.Events API · H1 2026</p>
+            <h4>Context</h4>
+            <p>Ops often need checkout messages, support email, offline payment copy, or Ticket Designer “Visibility &amp; Email” flags - not a full event rewrite.</p>
+            <h4>Problem</h4>
+            <p>PUT-ing the whole event for a settings tweak risks wiping fields and still failing to persist <code>settings.*</code>. Designer flags are a different surface again.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Split CLI actions: core <code>event update</code> only when title/dates/category change; <code>settings-update</code> PATCH for checkout/support/payment copy.</li>
+              <li>Added <code>ticket-designer-visibility</code> so print/email flags update without rewriting the rest of the design payload.</li>
+              <li>Hard-stopped when settings read-back showed a no-op instead of inventing wider payloads.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Safer day-to-day event ops - agents and humans hit the right endpoint for the change they actually want.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="cms">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Reject Elementor / headless CMS for Next.js + i18n</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Boatize Website Manager · product rationale · 2026.06</p>
+            <h4>Context</h4>
+            <p>Business users needed to edit cruise sites. The obvious suggestion was a page builder or headless CMS like the WordPress world already knows.</p>
+            <h4>Problem</h4>
+            <p>Sites are Next.js static export with React sections and locale JSON. Elementor does not map; a field-only CMS still fights fixed layouts and the existing translate pipeline.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Wrote the EN/RU decision paper: blockers are Git, i18n architecture, and LLM risk - not “missing WYSIWYG” alone.</li>
+              <li>Rejected headless CMS / Elementor as the primary path; chose a constrained portal (chat + sandbox + allowlist).</li>
+              <li>Kept WordPress as communication, not as the executor that merges to site repos.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A product direction the MVP could implement in weeks instead of a multi-month CMS migration that would fight the stack.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="cms">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Layered undo cascade (local → QA → prod) + full reset</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Boatize Website Manager · 2026.06</p>
+            <h4>Context</h4>
+            <p>Portal sessions apply to local <code>dev</code>, publish to QA, then production. Mistakes are inevitable when non-developers ship copy.</p>
+            <h4>Problem</h4>
+            <p>Undoing the wrong layer first leaves <code>dev</code> and <code>main</code> divergent. A single “revert everything” without order is how you get stuck PRs.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Built cascade undo: prod → QA → local apply, blocking unsafe order while a higher layer is still active.</li>
+              <li>Added full reset for abandoned sessions; session persistence across portal restart.</li>
+              <li>Used the same CI path for publish (PR, checks, auto-merge) so undo stays inside Git history.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Business users can try changes without a developer on call for every rollback - and WebOps can still trust branch alignment.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="cms">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Contextual translate from the portal (EN source → locales)</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Boatize Website Manager · constellation / legend i18n · 2026.06</p>
+            <h4>Context</h4>
+            <p>English is the source of truth in <code>locales/en.json</code>. Event pages also carry strings in <code>*PageClient.tsx</code>. Business edits must not leave other languages stale.</p>
+            <h4>Problem</h4>
+            <p>Dumping whole locale files or translating without page context produces wrong keys and noisy diffs. The portal needs the same discipline as site scripts.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Wired contextual translate from the portal (page-scoped keys, locale allowlist, meta merge).</li>
+              <li>Kept EN edit → translate → review diff before apply/publish.</li>
+              <li>Documented ownership so portal and site repos do not fight over who runs extract/translate.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Non-developers can change copy without breaking the i18n pipeline - a hard requirement for a multi-language cruise stack.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="sites">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">WebP/srcset and tab-lazy booking widgets for PSI</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">legend.cruises · constellation.cruises · Vivid landings · H1 2026</p>
+            <h4>Context</h4>
+            <p>Ads land on heavy event pages: hero media plus multiple week tabs each embedding a booking widget.</p>
+            <h4>Problem</h4>
+            <p>Eager widgets and uncompressed heroes crush PageSpeed and slow the path to checkout under paid traffic.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Built a responsive WebP/srcset pipeline for heroes and site-wide images (especially Legend).</li>
+              <li>Tab-lazy loaded ackuire widgets; preconnect and fetchPriority where it mattered.</li>
+              <li>Documented PSI before/after for Vivid so the next season starts with a budget for weight.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Leaner landings for Search traffic - fewer wasted clicks waiting on iframes that were not visible yet.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="gitops">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">S3 aws-chunked fix so BunnyCDN can compress HTML</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">deployment · constellation · legend · H1 2026</p>
+            <h4>Context</h4>
+            <p>Static sites deploy to S3 and sit behind BunnyCDN. HTML compression is free performance if the object metadata allows it.</p>
+            <h4>Problem</h4>
+            <p>Uploads with <code>aws-chunked</code> / wrong checksum encoding left Bunny unable to Brotli/gzip HTML - landings stayed heavy after “optimising” images.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Turned off aws-chunked for the deploy path; repaired checksum/HTML encoding so the CDN can compress.</li>
+              <li>Applied the same fix pattern to both brand deploy workflows.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>CDN-compressible HTML in production - a small deploy change with outsized impact on ads landings.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="sites">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Site-wide ElevenLabs ConvAI embed with mobile position fixes</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">constellation.cruises · legend.cruises · H1 2026</p>
+            <h4>Context</h4>
+            <p>Business wanted a voice/text assistant on the cruise sites, configured mainly from the ElevenLabs dashboard, not a custom chat stack.</p>
+            <h4>Problem</h4>
+            <p>A naive embed collides with sticky CTAs and booking UI on mobile; scroll and z-index bugs make the assistant unusable on the pages that matter.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Shipped site-wide ConvAI embed on both brands.</li>
+              <li>Fixed position/scroll behaviour so the widget does not cover primary ticket CTAs on small screens.</li>
+              <li>Left content/voice tuning to the business dashboard; kept engineering on layout and load.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A live assistant surface on production sites without breaking the checkout path.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="cms">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Campaign Transition as a GitHub Actions workflow</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">deployment · constellation · legend · H1 2026</p>
+            <h4>Context</h4>
+            <p>Recurring events need year bump, translate, and a PR - not a laptop-only script that one person remembers.</p>
+            <h4>Problem</h4>
+            <p>If transition and translate can succeed independently of a safe branch target, you get half-finished seasons on the wrong branch.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Centralised Campaign Transition in GitHub Actions: always target <code>dev</code>; open a PR only after transition + translate succeed.</li>
+              <li>Fixed translate workflow permissions, secrets caching, and locale coverage checks (including de/fr/ru).</li>
+              <li>Extended the same workflow to legend-cruises after the clone.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Season rollovers became a CI workflow both brands share - later wrapped for non-developers by the Website Manager.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="measurement">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Kill direct Ads client tags and Facebook Pixel; document GA4 import</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">constellation.cruises · legend.cruises · GA4 / Google Ads · H1 2026</p>
+            <h4>Context</h4>
+            <p>Sites historically fired Ads tags (and Facebook Pixel) from the parent while checkout lived elsewhere. AUD account and GA4 import were the intended end state.</p>
+            <h4>Problem</h4>
+            <p>Duplicate or dead client tags create phantom conversions and fight the iframe → GA4 → Ads import contract.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Disabled direct Google Ads conversion events from site code; switched to GA4-first with Ads import of <code>purchase</code>.</li>
+              <li>Disabled Facebook Pixel; moved the Google Ads account to AUD where needed.</li>
+              <li>Wrote GA4/Ads/hi.events catalogs so the next operator does not re-enable the old path.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Measurement hygiene on both brands - one conversion story for finance, Ads, and the ads agent.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="paid">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Large-order economics: offline path vs Stripe ~1.7% vs Tixtree take</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">ackuire.events · constellation · high-AOV events · H1 2026</p>
+            <h4>Context</h4>
+            <p>NYE-scale tickets can be thousands of dollars. Platform commission and card fees matter as much as CPC.</p>
+            <h4>Problem</h4>
+            <p>Staying on Tixtree meant a high third-party take on large orders. Card-only Stripe at ~1.7% is better - but still painful on the biggest invoices when bank transfer is available.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Framed the cutover economics: leave Tixtree; pay Stripe on card checkout; offer offline/bank instructions for high AOV where the business accepts it.</li>
+              <li>Supported checkout messaging / offline payment copy through event settings rather than hard-coding fees into Ads maths.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A clear fee story for expensive cruises - without inventing an “ads dollars saved” spreadsheet the data did not support.</p>
           </div></div>
         </article>
 
