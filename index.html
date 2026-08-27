@@ -95,7 +95,7 @@
         <div class="section-head">
           <p class="section-kicker">01 - Work</p>
           <h2>Portfolio, H1 2026</h2>
-          <p class="section-lead">A working stack for Boatize: two marketing sites, self-hosted ticketing, inventory and ads agents, and a portal so business users can edit Next.js sites without opening the full repo.</p>
+          <p class="section-lead">A working stack for Boatize: two marketing sites, self-hosted ticketing, inventory and Google Ads agents, and a portal so business users can edit Next.js sites without opening the full repo.</p>
         </div>
         <div class="subnav">
           <a href="#projects">Projects</a>
@@ -111,7 +111,7 @@
               <span class="badge">Live site</span>
             </div>
             <p class="role-line">Measurement + campaign engine</p>
-            <p>Retired Tixtree, moved checkout to self-hosted ackuire.events, and switched the brand to a GA4-first path (Ads imports purchase; Stripe is ground truth). Shipped Campaign Transition for recurring events plus 2026 event pages (Australia Day, SailGP, Vivid, Boxing Day, NYE).</p>
+            <p>Retired Tixtree, moved checkout to self-hosted ackuire.events, and switched the brand to a GA4-first path (Google Ads imports purchase; Stripe is ground truth). Shipped Campaign Transition for recurring events plus 2026 event pages (Australia Day, SailGP, Vivid, Boxing Day, NYE).</p>
             <div class="tags">
               <span class="tag">Next.js</span><span class="tag">GA4</span><span class="tag">Stripe</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="measurement">Measurement</a>
@@ -165,7 +165,7 @@
               <span class="badge">Agent</span>
             </div>
             <p class="role-line">Constrained CMS portal for non-developers</p>
-            <p>Greenfield product: chat + isolated git sandbox + LLM, path allowlist, no Ads or Hi.Events tools. Business users edit copy, layout, and images, then Commit → QA → prod, with layered undo. Rejected a headless CMS - wrong stack for Next.js templates and locales.</p>
+            <p>Greenfield product: chat + isolated git sandbox + LLM, path allowlist, no Google Ads or Hi.Events tools. Business users edit copy, layout, and images, then Commit → QA → prod, with layered undo. Rejected a headless CMS - wrong stack for Next.js templates and locales.</p>
             <div class="tags">
               <span class="tag">Portal</span><span class="tag">Git sandbox</span><span class="tag">i18n</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="cms">CMS workflows</a>
@@ -178,7 +178,7 @@
               <span class="badge">Agent</span>
             </div>
             <p class="role-line">Coordination hub</p>
-            <p>Started the middle layer so future agents share one map of sites, events, ads, and the portal. Policy, ecosystem plan, and prompts - not a runtime orchestrator yet. WordPress stays communication; the portal stays execution.</p>
+            <p>Started the middle layer so future agents share one map of sites, events, Google Ads, and the portal. Policy, ecosystem plan, and prompts - not a runtime orchestrator yet. WordPress stays communication; the portal stays execution.</p>
             <div class="tags">
               <span class="tag">Architecture</span><span class="tag">Supervisor</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="agents">Agents / MCP</a>
@@ -190,7 +190,7 @@
               <h3>Google Ads Agent Platform</h3>
               <span class="badge">Agent</span>
             </div>
-            <p class="role-line">Ads API + MCP, Stripe as revenue truth</p>
+            <p class="role-line">Google Ads API + MCP, Stripe as revenue truth</p>
             <p>Built from scratch: propose → approve → apply, plus GA4 and Search Console. Ran Google Search ads for Vivid Sydney 2026 on both brands and structured the account so they do not bid against each other on the same generic queries.</p>
             <div class="tags">
               <span class="tag">Google Ads API</span><span class="tag">MCP</span><span class="tag">Stripe</span>
@@ -216,7 +216,7 @@
         <p class="section-lead" style="margin-bottom:14px">Grouped by type of work, not by product name. Open a task for context, problem, what shipped, and outcome.</p><!-- Не по имени продукта: Measurement, Agents, CMS… -->
         <div class="filters" aria-label="Task type">
           <button class="chip is-active" type="button" data-filter="all">All</button>
-          <button class="chip" type="button" data-filter="measurement">Measurement</button><!-- GA4, воронка, как Ads узнаёт о покупке -->
+          <button class="chip" type="button" data-filter="measurement">Measurement</button><!-- GA4, воронка, как Google Ads узнаёт о покупке -->
           <button class="chip" type="button" data-filter="agents">Agents / MCP</button><!-- Инструменты для LLM/агентов (в т.ч. MCP) -->
           <button class="chip" type="button" data-filter="cms">CMS workflows</button><!-- Правки контента сайтов без «открой весь репо» -->
           <button class="chip" type="button" data-filter="paid">Paid media</button><!-- Реклама Google Ads: бюджет, ROAS, спрос -->
@@ -233,7 +233,7 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">constellation.cruises · legend.cruises · ackuire.events · GA4 / GTM · 2026</p>
             <h4>Context</h4>
-            <p>constellation.cruises and legend.cruises sell tickets through an ackuire.events widget in an iframe. The parent page sends ecommerce hits to GA4 from widget <code>postMessage</code> events. Google Ads imports <code>purchase</code> from GA4 as the conversion.</p><!-- Оплата идёт во вложенном окошке; «покупка» для Ads должна прийти из GA4 сайта, не из отдельной метки Ads на странице -->
+            <p>constellation.cruises and legend.cruises sell tickets through an ackuire.events widget in an iframe. The parent page sends ecommerce hits to GA4 from widget <code>postMessage</code> events. Google Ads imports <code>purchase</code> from GA4 as the conversion.</p><!-- Оплата идёт во вложенном окошке; «покупка» для Google Ads должна прийти из GA4 сайта, не из отдельной метки Google Ads на странице -->
             <h4>Problem</h4>
             <p>Over the audit window: 10 paid orders in Stripe / ackuire (<code>PAYMENT_RECEIVED</code>), but GA4 showed 10 <code>begin_checkout</code>, 2 <code>add_payment_info</code>, and 2 <code>purchase</code>. An Explore by page path showed NYE missing from the funnel entirely; only Boxing Day (plus some hits stuck on <code>/</code>) appeared. Checkout still looked in-iframe, so tracking seemed “fine” from the UI.</p><!-- В банке 10 оплат, в аналитике почти нет «покупок» — счётчики врали, хотя экран чекаута выглядел нормально -->
             <div class="funnel" aria-label="Funnel before the fix">
@@ -251,18 +251,18 @@
             <h4>What I did</h4>
             <ul>
               <li>Set widget defaults and event wrappers to <code>inline</code> + <code>parent</code> on constellation and legend.</li><!-- Чекаут остаётся на странице круиза; события учёта — на сайте бренда (не «внутри» чужого домена) -->
-              <li>On ackuire, emit parent <code>purchase</code> from PaymentReturn (parent still dedupes by <code>transaction_id</code>). Promoted the image to QA, then PROD via Argo CD.</li><!-- После оплаты виджет говорит сайту «покупка»; повтор с тем же номером заказа отбрасываем. Новый билд выкатили через Argo -->
+              <li>On ackuire.events (our ticketing portal), emit parent <code>purchase</code> from PaymentReturn (parent still dedupes by <code>transaction_id</code>).</li><!-- После оплаты наш тикетинг говорит сайту «покупка»; повтор с тем же номером заказа отбрасываем -->
               <li>Iframe: <code>allow="payment *"</code>; omit top-navigation in inline mode.</li><!-- Разрешить оплату внутри фрейма; не давать фрейму утащить весь сайт на другой URL -->
               <li>Verified on QA: Realtime showed <code>begin_checkout</code> → <code>add_payment_info</code> → <code>purchase</code>.</li><!-- На тестовом стенде в «живых» отчётах GA4 видна цепочка: начал → ввёл оплату → купил -->
             </ul>
             <h4>Outcome</h4>
-            <p>Closed the gap where Stripe had payments but GA4 (and therefore Ads import) missed conversions for events still on default widget modes.</p><!-- Дыра закрыта: деньги были, а Ads/GA4 их не видели из‑за настроек виджета по умолчанию -->
+            <p>Closed the gap where Stripe had payments but GA4 (and therefore Google Ads import) missed conversions for events still on default widget modes.</p><!-- Дыра закрыта: деньги были, а Google Ads/GA4 их не видели из‑за настроек виджета по умолчанию -->
           </div></div>
         </article>
 
         <article class="task" data-category="measurement">
           <button class="task-toggle" type="button" aria-expanded="false">
-            <span class="task-meta">GA4-first conversion path: Ads imports purchase, Stripe is ground truth</span><!-- Сначала считаем в GA4; Ads подтягивает «покупку» оттуда; «сколько денег» смотрим в Stripe -->
+            <span class="task-meta">GA4-first conversion path: Google Ads imports purchase, Stripe is ground truth</span><!-- GA4-first: события воронки идут в GA4. Google Ads не ставит свой conversion tag на сайт — import purchase из GA4. Ground truth по деньгам — Stripe -->
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="task-body"><div class="task-body-inner">
@@ -270,15 +270,15 @@
             <h4>Context</h4>
             <p>Both brands used to fire Google Ads conversion tags from the site. Checkout lives in an iframe, paid orders live in Stripe, and campaign optimisation needs one trustworthy conversion.</p><!-- Раньше сайт сам кричал в Google Ads «конверсия!». Оплата при этом в другом окошке — цифры расходились -->
             <h4>Problem</h4>
-            <p>Direct Ads tags and iframe checkout drifted apart. Funnel events could look healthy while revenue in Stripe told a different story - especially after leaving Tixtree for self-hosted ticketing.</p><!-- Метки Ads на сайте и реальная оплата жили разными жизнями -->
+            <p>Direct Google Ads tags and iframe checkout drifted apart. Funnel events could look healthy while revenue in Stripe told a different story - especially after leaving Tixtree for self-hosted ticketing.</p><!-- Метки Google Ads на сайте и реальная оплата жили разными жизнями -->
             <h4>What I did</h4>
             <ul>
-              <li>Stopped firing Google Ads conversion tags from the parent site.</li><!-- Выключили прямую метку конверсии Ads на HTML сайта. Ads больше не верит «крику» страницы — только импорту из GA4 -->
-              <li>Posted the checkout funnel (<code>begin_checkout</code>, <code>add_payment_info</code>, <code>purchase</code>) from the widget to the parent; GA4 is the measurement layer.</li><!-- Шаги «корзина/оплата/покупка» идут из виджета на сайт → в GA4. Ads смотрит на GA4, а не на свой старый тег -->
-              <li>Google Ads imports <code>purchase</code> from GA4. Stripe remains the cash ground truth for reporting and the ads agent.</li><!-- В кабинете Ads конверсия = «покупка из GA4». А сколько реально пришло денег — сверка со Stripe -->
+              <li>Stopped firing Google Ads conversion tags from the parent site.</li><!-- Выключили прямую метку конверсии Google Ads на HTML сайта. Google Ads больше не верит «крику» страницы — только импорту из GA4 -->
+              <li>Posted the checkout funnel (<code>begin_checkout</code>, <code>add_payment_info</code>, <code>purchase</code>) from the widget to the parent; GA4 is the measurement layer.</li><!-- Шаги «корзина/оплата/покупка» идут из виджета на сайт → в GA4. Google Ads смотрит на GA4, а не на свой старый тег -->
+              <li>Google Ads imports <code>purchase</code> from GA4. Stripe remains the cash ground truth for reporting and the Google Ads agent.</li><!-- В кабинете Google Ads конверсия = «покупка из GA4». А сколько реально пришло денег — сверка со Stripe -->
             </ul>
             <h4>Outcome</h4>
-            <p>One conversion contract across site, iframe, Ads, and finance - the same model used to run Google Search ads for Vivid Sydney 2026 and to catch the later purchase-gap bug.</p><!-- Одна правда для сайта, рекламы и кассы. На этой схеме крутили Search по Vivid и потом ловили пропажу «покупок» -->
+            <p>One conversion contract across site, iframe, Google Ads, and finance - the same model used to run Google Search ads for Vivid Sydney 2026 and to catch the later purchase-gap bug.</p><!-- Одна правда для сайта, рекламы и кассы. На этой схеме крутили Search по Vivid и потом ловили пропажу «покупок» -->
           </div></div>
         </article>
 
@@ -290,7 +290,7 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">Ackuire AI Event Manager · CLI / MCP · 2026.03</p>
             <h4>Context</h4>
-            <p>Event ops were clicking through Hi.Events for bulk ticket creates, renames, and category moves. Retries created duplicates; there was no preview, no operation ID, and weak “who changed what”.</p><!-- Раньше кликали в админке руками — повторы плодили двойные билеты, истории «кто что сделал» почти не было -->
+            <p>Event ops were clicking through Hi.Events' UI (ackuire.events) for bulk ticket creates, renames, and category moves. Retries created duplicates; there was no preview, no operation ID, and weak “who changed what”.</p><!-- Раньше кликали в админке руками — повторы плодили двойные билеты, истории «кто что сделал» почти не было -->
             <h4>Problem</h4>
             <p>Unsafe mutations in production, environment friction (CLI, encoding, deploy), and no shared protocol for humans and agents.</p><!-- Менять прод без страховки опасно; человеку и боту нужен один и тот же безопасный способ -->
             <h4>What I did</h4>
@@ -318,7 +318,7 @@
             <p>A headless CMS / page-builder path did not fit the templates and locales. Giving everyone a laptop agent still required Git, QA, and an understanding of the repo.</p><!-- Конструктор страниц «как у WordPress» сюда плохо ложится; просто дать Cursor на ноут тоже не снимает Git/QA -->
             <h4>What I did</h4>
             <ul>
-              <li>Wrote the product rationale and chose a thin portal: chat, isolated git sandbox, LLM, path allowlist - no Hi.Events or Ads tools in this agent.</li><!-- Чат + песочница с копией репо + ИИ, но только по разрешённым файлам. Билеты и Ads этому агенту не дают -->
+              <li>Wrote the product rationale and chose a thin portal: chat, isolated git sandbox, LLM, path allowlist - no Hi.Events or Google Ads tools in this agent.</li><!-- Чат + песочница с копией репо + ИИ, но только по разрешённым файлам. Билеты и Google Ads этому агенту не дают -->
               <li>MVP: edit a page in English, contextual translate into other locales, show a diff, apply to <code>dev</code>, publish to QA after CI, then production.</li><!-- Поменял английский → перевёл → увидел diff → в тестовую ветку → на QA после проверок → на прод -->
               <li>Layered undo (local / QA / prod) plus full reset so <code>dev</code> and <code>main</code> stay aligned. Scope A: text, layout, images on event pages.</li><!-- Откат по этажам: локально / QA / прод. В «простом» режиме — тексты, картинки, вёрстка страниц ивентов -->
             </ul>
@@ -371,15 +371,15 @@
 
         <article class="task" data-category="paid">
           <button class="task-toggle" type="button" aria-expanded="false">
-            <span class="task-meta">Vivid Sydney 2026 Google Search post-mortem against Stripe, not Ads conversions</span><!-- Разбор сезона: считаем отдачу рекламы по деньгам из Stripe, а не по колонке Conversions в Ads -->
+            <span class="task-meta">Vivid Sydney 2026 Google Search post-mortem against Stripe, not Google Ads conversions</span><!-- Разбор сезона: считаем отдачу рекламы по деньгам из Stripe, а не по колонке Conversions в Google Ads -->
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">Google Ads Agent Platform · constellation · legend · 2026.05-06</p>
             <h4>Context</h4>
-            <p>44-day Search window for both ships. The ads agent pulled Google Ads API metrics; Stripe exports were the revenue ground truth. Biddable goal in Ads was <code>begin_checkout</code>, not Purchase.</p><!-- Полтора месяца Search на оба бренда. Ставки крутились вокруг «начал чекаут», а не «купил». Деньги — из выгрузки Stripe -->
+            <p>44-day Search window for both ships. The Google Ads agent pulled Google Ads API metrics; Stripe exports were the revenue ground truth. Biddable goal in Google Ads was <code>begin_checkout</code>, not Purchase.</p><!-- Полтора месяца Search на оба бренда. Ставки крутились вокруг «начал чекаут», а не «купил». Деньги — из выгрузки Stripe -->
             <h4>Problem</h4>
-            <p>Smart Bidding had almost no conversion signal for the first ~2.5 weeks. Checkout-to-purchase in Ads looked ~20% on Legend and &gt;100% on Constellation - more Stripe purchases than <code>begin_checkout</code> events.</p><!-- Первые недели покупок мало — умным ставкам не на чем учиться. У Constellation в Stripe покупок даже больше, чем «начал чекаут» в Ads (счётчики врали) -->
+            <p>Smart Bidding had almost no conversion signal for the first ~2.5 weeks. Checkout-to-purchase in Google Ads looked ~20% on Legend and &gt;100% on Constellation - more Stripe purchases than <code>begin_checkout</code> events.</p><!-- Первые недели покупок мало — умным ставкам не на чем учиться. У Constellation в Stripe покупок даже больше, чем «начал чекаут» в Google Ads (счётчики врали) -->
             <h4>What I did</h4>
             <ul>
               <li>Joined campaign / ad group / keyword / search-term / auction insights with Stripe tickets and revenue.</li><!-- Сложил отчёты рекламы с реальными билетами и выручкой из кассы -->
@@ -400,7 +400,7 @@
             <h4>Context</h4>
             <p>The Vivid plan wanted roughly one third of budget on Search remarketing (RLSA) for visitors who came back to Google.</p><!-- Хотели треть бюджета крутить по тем, кто уже был на сайте и снова гуглит -->
             <h4>Problem</h4>
-            <p>Audience lists need GA4 / Ads tags. The site had no cookie banner - neither an Australian-style notice nor an EU opt-in - while EU visitors still use the site even if ads do not run in the EU.</p><!-- Чтобы собирать «уже был у нас», нужны метки и баннер cookies. Баннера не было, а гости из ЕС сайт всё равно открывают -->
+            <p>Audience lists need GA4 / Google Ads tags. The site had no cookie banner - neither an Australian-style notice nor an EU opt-in - while EU visitors still use the site even if Google Ads do not run in the EU.</p><!-- Чтобы собирать «уже был у нас», нужны метки и баннер cookies. Баннера не было, а гости из ЕС сайт всё равно открывают -->
             <h4>What I did</h4>
             <ul>
               <li>Wrote a decision-maker brief: AU vs EU vs Google requirements vs our architecture, in plain language.</li><!-- Написал коротко для руководства: что требуют Австралия, Европа и Google — и чего у нас нет -->
@@ -440,7 +440,7 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">Google Ads Agent Platform · MCP · H1 2026</p>
             <h4>Context</h4>
-            <p>Campaign changes used to live in the Ads UI and in people’s heads. A previous Meta-ads-to-WordPress experiment was the wrong product; Google Search was the live channel.</p><!-- Раньше крутили Ads руками в кабинете. Старый эксперимент Meta→WordPress был не про наш канал — нужен был Google Search -->
+            <p>Campaign changes used to live in the Google Ads UI and in people’s heads. A previous Meta-ads-to-WordPress experiment was the wrong product; Google Search was the live channel.</p><!-- Раньше крутили Google Ads руками в кабинете. Старый эксперимент Meta→WordPress был не про наш канал — нужен был Google Search -->
             <h4>Problem</h4>
             <p>An agent that writes bids with no human gate is unsafe. An agent that cannot see Stripe will optimise the wrong conversion.</p><!-- Бот без человека на ставках — опасно. Бот без кассы Stripe — оптимизирует «ненастоящие» конверсии -->
             <h4>What I did</h4>
@@ -463,15 +463,15 @@
             <h4>Context</h4>
             <p>Checkout is an embedded widget. Brands need Stripe to charge and the parent page to see the funnel.</p><!-- Оплата во вложенном окошке: карта должна списаться, а сайт бренда — увидеть шаги воронки -->
             <h4>Problem</h4>
-            <p>Legacy/child widget modes, missing <code>allow="payment *"</code>, top-navigation from the iframe, and image drift under ads traffic (503/504) all sat between “ticket sold” and “system knows it sold”.</p><!-- Кривые настройки виджета, запрет оплаты во фрейме, увод страницы и падения сервиса — между «купили» и «мы это записали» -->
+            <p>Legacy/child widget modes, missing <code>allow="payment *"</code>, top-navigation from the iframe, and image drift under Google Ads traffic (503/504) all sat between “ticket sold” and “system knows it sold”.</p><!-- Кривые настройки виджета, запрет оплаты во фрейме, увод страницы и падения сервиса — между «купили» и «мы это записали» -->
             <h4>What I did</h4>
             <ul>
               <li>Inline widget, Stripe PaymentIntent session identity, iframe payment session, parent <code>postMessage</code> for GA4.</li><!-- Чекаут на странице; Stripe знает сессию; сайт получает сообщения о шагах для GA4 -->
-              <li>Published GHCR images; QA and production via Argo CD. Pinned known-good images when the service failed under ads load.</li><!-- Сборки в реестре GitHub; на QA и прод — через Argo. Если сервис падает — откатываем на последний хороший билд -->
+              <li>Published GHCR images; QA and production via Argo CD. Pinned known-good images when the service failed under Google Ads load.</li><!-- Сборки в реестре GitHub; на QA и прод — через Argo. Если сервис падает — откатываем на последний хороший билд -->
               <li>Recovered Stripe customer records after account migration; disabled third-party registration on production.</li><!-- После смены Stripe-аккаунта починили старых клиентов в базе; чужую регистрацию на проде закрыли -->
             </ul>
             <h4>Outcome</h4>
-            <p>Self-hosted ticketing that both brands embed - and that the Event Manager and Ads stack can trust.</p><!-- Своя касса билетов, которой пользуются оба сайта и которой можно верить в отчётах -->
+            <p>Self-hosted ticketing that both brands embed - and that the Event Manager and Google Ads stack can trust.</p><!-- Своя касса билетов, которой пользуются оба сайта и которой можно верить в отчётах -->
           </div></div>
         </article>
 
@@ -485,7 +485,7 @@
             <h4>Context</h4>
             <p>Event pages embedded Tixtree widgets (and sometimes opened checkout on tixtree.com). High-AOV cruises (NYE-scale) paid a heavy third-party take; failure rates and tracking were hard to own.</p><!-- Раньше билеты продавал Tixtree (иногда на их сайте). С дорогих заказов брали жирную комиссию, а сбои и метрики были «не наши» -->
             <h4>Problem</h4>
-            <p>Leaving Tixtree meant more than swapping an iframe URL: real Hi.Events event IDs, widget modes, GA4 postMessage, and scrubbing leftover trackers so Ads and finance did not keep reading a dead path.</p><!-- Мало поменять адрес iframe: нужны свои ID ивентов, правильные режимы, события в GA4 и вычистить старые счётчики -->
+            <p>Leaving Tixtree meant more than swapping an iframe URL: real Hi.Events event IDs, widget modes, GA4 postMessage, and scrubbing leftover trackers so Google Ads and finance did not keep reading a dead path.</p><!-- Мало поменять адрес iframe: нужны свои ID ивентов, правильные режимы, события в GA4 и вычистить старые счётчики -->
             <h4>What I did</h4>
             <ul>
               <li>Migrated Australia Day, Boxing Day, NYE, SailGP, and Vivid on constellation, then the same path on legend after the clone.</li><!-- Перенёс круизы на constellation, потом тем же путём на legend -->
@@ -493,7 +493,7 @@
               <li>Kept Stripe (~1.7%) as the payment rail instead of Tixtree commission on large orders.</li><!-- Платим эквайринг Stripe (~1.7%), а не долю Tixtree с крупных чеков -->
             </ul>
             <h4>Outcome</h4>
-            <p>Both brands sell tickets on self-hosted ticketing the team controls - the same surface Event Manager mutates and Ads measures against Stripe.</p><!-- Оба бренда продают через наш тикетинг. Его меняет Event Manager, а рекламу сверяем с Stripe -->
+            <p>Both brands sell tickets on self-hosted ticketing the team controls - the same surface Event Manager mutates and Google Ads measures against Stripe.</p><!-- Оба бренда продают через наш тикетинг. Его меняет Event Manager, а рекламу сверяем с Stripe -->
           </div></div>
         </article>
 
@@ -529,7 +529,7 @@
             <h4>Context</h4>
             <p>Hi.Events needed to run as Boatize's own product: branded UI, Stripe, SMTP, and a path from image build to QA then production - without treating ticketing as a black-box SaaS.</p><!-- Хотели свой Hi.Events: свой логотип, Stripe, почта и понятный путь «собрали → QA → прод», не чужой SaaS -->
             <h4>Problem</h4>
-            <p>A clean import is not enough. Image source, secrets, registration policy, and promotion cadence decide whether sites can trust the embed during ads season.</p><!-- Мало «залить код»: важно откуда билд, где секреты, кто может регистрироваться — иначе в сезон рекламы сайты не доверяют виджету -->
+            <p>A clean import is not enough. Image source, secrets, registration policy, and promotion cadence decide whether sites can trust the embed during Google Ads season.</p><!-- Мало «залить код»: важно откуда билд, где секреты, кто может регистрироваться — иначе в сезон рекламы сайты не доверяют виджету -->
             <h4>What I did</h4>
             <ul>
               <li>Imported Hi.Events, Ackuire branding, GHCR publish; GitOps overlays for QA and prod.</li><!-- Завезли Hi.Events, обернули в Ackuire, публикуем образы, описали QA и prod для Argo -->
@@ -549,7 +549,7 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">ackuire.events · Stripe · Argo CD · 2026.05</p>
             <h4>Context</h4>
-            <p>Checkout runs inside the ackuire embed with Stripe PaymentIntents. Mid-season the business moved Stripe accounts while Vivid ads were live.</p><!-- Оплата шла через Stripe во виджете, а бизнес переехал на другой Stripe-аккаунт, пока крутилась реклама Vivid -->
+            <p>Checkout runs inside the ackuire embed with Stripe PaymentIntents. Mid-season the business moved Stripe accounts while Google Ads for Vivid were live.</p><!-- Оплата шла через Stripe во виджете, а бизнес переехал на другой Stripe-аккаунт, пока крутилась реклама Vivid -->
             <h4>Problem</h4>
             <p>Stale <code>stripe_customer_id</code> rows and env key drift break payment for returning buyers even when the new account is correct in the dashboard.</p><!-- В базе остались старые ID клиентов, ключи в конфиге не те — постоянные покупатели не могли оплатить -->
             <h4>What I did</h4>
@@ -571,7 +571,7 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">ackuire.events · argo-cd · Vivid 2026</p>
             <h4>Context</h4>
-            <p>During the Vivid Sydney 2026 Google Search campaign, paid traffic landed on pages that embed ackuire.events. Outages there are lost bookings and wasted spend.</p><!-- Клики из Ads ведут на страницы с виджетом. Если виджет мёртв — и бронь потеряна, и бюджет слит -->
+            <p>During the Vivid Sydney 2026 Google Search campaign, paid traffic landed on pages that embed ackuire.events. Outages there are lost bookings and wasted spend.</p><!-- Клики из Google Ads ведут на страницы с виджетом. Если виджет мёртв — и бронь потеряна, и бюджет слит -->
             <h4>Problem</h4>
             <p>The service returned 503/504 under load. Blind redeploys or letting an image updater race a bad digest made recovery slower.</p><!-- Ответы 503/504. Слепо перекатывать или давать автообновлению подтянуть битый билд — хуже -->
             <h4>What I did</h4>
@@ -581,7 +581,7 @@
               <li>Documented the GitOps promote path so the next incident is Sync-and-pin, not guesswork.</li><!-- Записали рецепт на следующий раз: Sync + pin, не шаманство -->
             </ul>
             <h4>Outcome</h4>
-            <p>Ticketing stayed available under ads pressure - the same runtime constellation and legend depend on for checkout.</p><!-- Касса билетов выдержала сезон рекламы — оба сайта на ней сидят -->
+            <p>Ticketing stayed available under Google Ads pressure - the same runtime constellation and legend depend on for checkout.</p><!-- Касса билетов выдержала сезон рекламы — оба сайта на ней сидят -->
           </div></div>
         </article>
 
@@ -593,7 +593,7 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">ackuire.events · constellation · legend · H1 2026</p>
             <h4>Context</h4>
-            <p>Booking UI lives in an iframe. Brand GA4 (and Ads import) live on the parent. Widget <code>checkoutMode</code> / <code>trackingMode</code> decide whether the parent ever sees money events.</p><!-- Окно оплаты встроено; GA4 живёт на сайте. От настроек виджета зависит, узнает ли сайт о деньгах -->
+            <p>Booking UI lives in an iframe. Brand GA4 (and Google Ads import) live on the parent. Widget <code>checkoutMode</code> / <code>trackingMode</code> decide whether the parent ever sees money events.</p><!-- Окно оплаты встроено; GA4 живёт на сайте. От настроек виджета зависит, узнает ли сайт о деньгах -->
             <h4>Problem</h4>
             <p>Legacy/child defaults looked fine in the iframe but left the brand property blind - the gap that later showed up as Stripe payments without GA4 <code>purchase</code>.</p><!-- Внутри окошка всё красиво, а GA4 бренда пустой — потом в Stripe оплаты есть, а «покупок» в аналитике нет -->
             <h4>What I did</h4>
@@ -603,7 +603,7 @@
               <li>Documented the contract so new event pages do not silently fall back to child mode.</li><!-- Записали правило, чтобы новая страница ивента случайно не включила «молчаливый» режим -->
             </ul>
             <h4>Outcome</h4>
-            <p>A single embed contract both sites share - the prerequisite for the GA4-first Ads path and the later purchase-funnel audit.</p><!-- Один контракт для обоих сайтов — без него не работает ни GA4-first, ни поиск дыр в воронке -->
+            <p>A single embed contract both sites share - the prerequisite for the GA4-first Google Ads path and the later purchase-funnel audit.</p><!-- Один контракт для обоих сайтов — без него не работает ни GA4-first, ни поиск дыр в воронке -->
           </div></div>
         </article>
 
@@ -617,7 +617,7 @@
             <h4>Context</h4>
             <p>The ecommerce funnel on brand sites needs <code>begin_checkout</code> → <code>add_payment_info</code> → <code>purchase</code>. Purchase alone is not enough to debug drop-off.</p><!-- Нужны три ступени: начал чекаут → ввёл оплату → купил. Одного «купил» мало, чтобы понять, где отваливаются -->
             <h4>Problem</h4>
-            <p>Without a payment-step signal from the iframe, GA4 showed checkout starts and (sometimes) purchases with a hollow middle - useless for Ads learning and for ops triage.</p><!-- Без середины воронки Ads и поддержка слепы: видят только старт и иногда финиш -->
+            <p>Without a payment-step signal from the iframe, GA4 showed checkout starts and (sometimes) purchases with a hollow middle - useless for Google Ads learning and for ops triage.</p><!-- Без середины воронки Google Ads и поддержка слепы: видят только старт и иногда финиш -->
             <h4>What I did</h4>
             <ul>
               <li>Emitted parent <code>postMessage</code> on the payment step from ackuire checkout.</li><!-- В момент шага оплаты виджет пишет сообщение на сайт -->
@@ -625,13 +625,13 @@
               <li>Verified the three-step sequence in Realtime on QA before promoting the image.</li><!-- На QA в «живых» отчётах GA4 прогнали всю цепочку, только потом выкатили на прод -->
             </ul>
             <h4>Outcome</h4>
-            <p>A complete parent-side funnel that Ads can import and that Stripe reconciliations can explain when volumes diverge.</p><!-- Теперь воронка целая — и для Ads, и чтобы сверять с кассой -->
+            <p>A complete parent-side funnel that Google Ads can import and that Stripe reconciliations can explain when volumes diverge.</p><!-- Теперь воронка целая — и для Google Ads, и чтобы сверять с кассой -->
           </div></div>
         </article>
 
         <article class="task" data-category="paid">
           <button class="task-toggle" type="button" aria-expanded="false">
-            <span class="task-meta">Stop Legend and Constellation eating each other in Search auction</span><!-- Два бренда в одном кабинете Ads не должны покупать один и тот же поисковый аукцион -->
+            <span class="task-meta">Stop Legend and Constellation eating each other in Search auction</span><!-- Два бренда в одном кабинете Google Ads не должны покупать один и тот же поисковый аукцион -->
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="task-body"><div class="task-body-inner">
@@ -666,7 +666,7 @@
             <ul>
               <li>Mined search terms; added negatives where spend would not buy tickets (including expected daily waste cuts on Legend).</li><!-- Смотрел, что реально гуглят; минусовал то, с чего билеты не покупают -->
               <li>Stepped budgets only when impression-share and Stripe ramp justified it - not day-one ceiling spend.</li><!-- Дневной бюджет поднимал, когда доля показов и оплаты в Stripe росли — не «с первого дня на максимум» -->
-              <li>Used the Ads agent propose → approve → apply posture for changes instead of silent UI edits.</li><!-- Меняли кампании через «предложил → одобрил → применил», а не молча в кабинете -->
+              <li>Used the Google Ads agent propose → approve → apply posture for changes instead of silent UI edits.</li><!-- Меняли кампании через «предложил → одобрил → применил», а не молча в кабинете -->
             </ul>
             <h4>Outcome</h4>
             <p>Live hygiene that kept spend tied to demand signals - complementary to the pre-flight A$30k reserve decision and the end-of-season Stripe ROAS write-up.</p><!-- Это живая чистка вдобавок к резерву A$30k до старта и финальному ROAS по Stripe -->
@@ -683,7 +683,7 @@
             <h4>Context</h4>
             <p>Vivid needed multi-week events, ticket prices, hide-after-sale flags, and post-checkout copy on both organisers - hundreds of catalog rows, not a handful of UI clicks.</p><!-- Много дат, цен, «спрятать после продажи», тексты после оплаты — руками это ад -->
             <h4>Problem</h4>
-            <p>Manual Hi.Events edits duplicate on retry and leave no audit trail. Ads landings need inventory to match what the site shows.</p><!-- В админке легко наплодить дублей и не понять, кто что сделал. На рекламе цены должны совпадать с кассой -->
+            <p>Manual Hi.Events edits duplicate on retry and leave no audit trail. Google Ads landings need inventory to match what the site shows.</p><!-- В админке легко наплодить дублей и не понять, кто что сделал. На рекламе цены должны совпадать с кассой -->
             <h4>What I did</h4>
             <ul>
               <li>Used the dry-run-first CLI (and MCP) for batch create/update with fingerprints and operation IDs.</li><!-- Пачками: сначала план (dry-run), потом apply; у каждой операции свой ID и отпечаток -->
@@ -791,7 +791,7 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">legend.cruises · constellation.cruises · Vivid landings · H1 2026</p>
             <h4>Context</h4>
-            <p>Ads land on heavy event pages: hero media plus multiple week tabs each embedding a booking widget.</p><!-- С рекламы люди попадают на тяжёлую страницу: большая картинка + несколько вкладок с оплатой -->
+            <p>Google Ads land on heavy event pages: hero media plus multiple week tabs each embedding a booking widget.</p><!-- С рекламы люди попадают на тяжёлую страницу: большая картинка + несколько вкладок с оплатой -->
             <h4>Problem</h4>
             <p>Eager widgets and uncompressed heroes crush PageSpeed and slow the path to checkout under paid traffic.</p><!-- Если сразу грузить все виджеты и тяжёлые фото — страница тормозит, до оплаты не доходят -->
             <h4>What I did</h4>
@@ -822,7 +822,7 @@
               <li>Applied the same fix pattern to both brand deploy workflows.</li><!-- То же самое в пайплайне обоих брендов -->
             </ul>
             <h4>Outcome</h4>
-            <p>CDN-compressible HTML in production - a small deploy change with outsized impact on ads landings.</p><!-- Маленький фикс деплоя — заметно легче HTML на рекламных лендингах -->
+            <p>CDN-compressible HTML in production - a small deploy change with outsized impact on Google Ads landings.</p><!-- Маленький фикс деплоя — заметно легче HTML на рекламных лендингах -->
           </div></div>
         </article>
 
@@ -872,23 +872,23 @@
 
         <article class="task" data-category="measurement">
           <button class="task-toggle" type="button" aria-expanded="false">
-            <span class="task-meta">Kill direct Ads client tags and Facebook Pixel; document GA4 import</span><!-- Выключили старые метки Ads и Facebook на сайте; описали, как теперь идёт учёт через GA4 -->
+            <span class="task-meta">Kill direct Google Ads client tags and Facebook Pixel; document GA4 import</span><!-- Выключили старые метки Google Ads и Facebook на сайте; описали, как теперь идёт учёт через GA4 -->
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">constellation.cruises · legend.cruises · GA4 / Google Ads · H1 2026</p>
             <h4>Context</h4>
-            <p>Sites historically fired Ads tags (and Facebook Pixel) from the parent while checkout lived elsewhere. AUD account and GA4 import were the intended end state.</p><!-- Раньше страница сама слала конверсии в Ads и пиксель Facebook, хотя оплата была отдельно -->
+            <p>Sites historically fired Google Ads tags (and Facebook Pixel) from the parent while checkout lived elsewhere. AUD account and GA4 import were the intended end state.</p><!-- Раньше страница сама слала конверсии в Google Ads и пиксель Facebook, хотя оплата была отдельно -->
             <h4>Problem</h4>
-            <p>Duplicate or dead client tags create phantom conversions and fight the iframe → GA4 → Ads import contract.</p><!-- Лишние/мёртвые метки рисуют фантомные конверсии и ломают схему «iframe → GA4 → Ads» -->
+            <p>Duplicate or dead client tags create phantom conversions and fight the iframe → GA4 → Google Ads import contract.</p><!-- Лишние/мёртвые метки рисуют фантомные конверсии и ломают схему «iframe → GA4 → Google Ads» -->
             <h4>What I did</h4>
             <ul>
-              <li>Disabled direct Google Ads conversion events from site code; switched to GA4-first with Ads import of <code>purchase</code>.</li><!-- Прямые «конверсии Ads» из кода сайта выключили; Ads берёт покупку из GA4 -->
-              <li>Disabled Facebook Pixel; moved the Google Ads account to AUD where needed.</li><!-- Facebook Pixel выключили; кабинет Ads перевели в AUD, где нужно -->
-              <li>Wrote GA4/Ads/hi.events catalogs so the next operator does not re-enable the old path.</li><!-- Написали инструкции, чтобы следующий человек не включил старый путь обратно -->
+              <li>Disabled direct Google Ads conversion events from site code; switched to GA4-first with Google Ads import of <code>purchase</code>.</li><!-- Прямые «конверсии Google Ads» из кода сайта выключили; Google Ads берёт покупку из GA4 -->
+              <li>Disabled Facebook Pixel; moved the Google Ads account to AUD where needed.</li><!-- Facebook Pixel выключили; кабинет Google Ads перевели в AUD, где нужно -->
+              <li>Wrote GA4/Google Ads/hi.events catalogs so the next operator does not re-enable the old path.</li><!-- Написали инструкции, чтобы следующий человек не включил старый путь обратно -->
             </ul>
             <h4>Outcome</h4>
-            <p>Measurement hygiene on both brands - one conversion story for finance, Ads, and the ads agent.</p><!-- Одна понятная история конверсии для кассы, рекламы и агента на обоих брендах -->
+            <p>Measurement hygiene on both brands - one conversion story for finance, Google Ads, and the Google Ads agent.</p><!-- Одна понятная история конверсии для кассы, рекламы и агента на обоих брендах -->
           </div></div>
         </article>
 
@@ -906,7 +906,7 @@
             <h4>What I did</h4>
             <ul>
               <li>Framed the cutover economics: leave Tixtree; pay Stripe on card checkout; offer offline/bank instructions for high AOV where the business accepts it.</li><!-- Решили: с Tixtree уходим; обычная карта — через Stripe; очень крупные — можно банк/счёт, если бизнес согласен -->
-              <li>Supported checkout messaging / offline payment copy through event settings rather than hard-coding fees into Ads maths.</li><!-- Тексты «как оплатить переводом» лежат в настройках ивента, а не зашиты в формулы рекламы -->
+              <li>Supported checkout messaging / offline payment copy through event settings rather than hard-coding fees into Google Ads maths.</li><!-- Тексты «как оплатить переводом» лежат в настройках ивента, а не зашиты в формулы рекламы -->
             </ul>
             <h4>Outcome</h4>
             <p>High-AOV buyers got a bank/offline path instead of only card - fewer abandoned checkouts on expensive cruises, and on those paid offline the business skipped Stripe’s ~1.7% fee (on top of leaving Tixtree’s higher take).</p><!-- Появился банк/offline на крупных круизах → меньше брошенных чекаутов; с оплаченных так — экономия ~1.7% Stripe (и больше не кормим Tixtree) -->
@@ -1076,7 +1076,7 @@
           </div>
           <ul>
             <li>H1 2026: the eight surfaces above - sites, ticketing, agents, measurement, paid media.</li>
-            <li>Before the cruise stack: custom AI tools for content, keyword research, competitive research, and Ads automation; technical &amp; semantic audits; funnels, events, reporting.</li>
+            <li>Before the cruise stack: custom AI tools for content, keyword research, competitive research, and Google Ads automation; technical &amp; semantic audits; funnels, events, reporting.</li>
           </ul>
         </article>
         <article class="job">
@@ -1149,7 +1149,7 @@
         <div class="results">
           <div class="result">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-            <span>Closed Stripe-vs-GA4 purchase gaps so Ads import could see paid orders that the iframe had dropped.</span>
+            <span>Closed Stripe-vs-GA4 purchase gaps so Google Ads import could see paid orders that the iframe had dropped.</span>
           </div>
           <div class="result">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M3.5 18.49 9.5 12.5l4 4L22 6.92 20.59 5.51 13.5 13.48l-4-4L2 16.99z"/></svg>
@@ -1176,7 +1176,7 @@
         <div class="split">
           <div class="panel">
             <p>I’m a <strong>pragmatic AI automation developer</strong> with a deep <em>Technical SEO and analytics</em> background. My focus is <strong>applied business automation</strong>: I build <em>autonomous AI agents</em>, wire them to APIs (Google Ads, CMS, GitHub), and get routine work running without a human in the loop.</p>
-            <p>In 2026 that has meant custom agents for <strong>ads</strong> and <strong>CMS workflows</strong>, plus the unglamorous work that makes them trustworthy: <em>GA4 funnels through iframe checkouts</em>, Ads conversion import, <strong>QA → production</strong>.</p>
+            <p>In 2026 that has meant custom agents for <strong>ads</strong> and <strong>CMS workflows</strong>, plus the unglamorous work that makes them trustworthy: <em>GA4 funnels through iframe checkouts</em>, Google Ads conversion import, <strong>QA → production</strong>.</p>
             <p>I use LLMs for most of the implementation, with guardrails (<code>dry-run</code>, allowlists, <em>human merge to production</em>) because free-form agents on live commerce sites are how you get silent damage.</p>
           </div>
           <div class="panel">
