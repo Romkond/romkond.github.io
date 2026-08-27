@@ -900,16 +900,16 @@
           <div class="task-body"><div class="task-body-inner">
             <p class="task-source">ackuire.events · constellation · high-AOV events · H1 2026</p>
             <h4>Context</h4>
-            <p>NYE-scale tickets can be thousands of dollars. Platform commission and card fees matter as much as CPC.</p><!-- Билеты NYE-масштаба — тысячи AUD; комиссия платформы и карты важны не меньше CPC. -->
+            <p>NYE-scale tickets can be thousands of dollars. On those orders, Tixtree’s platform take and Stripe’s ~1.7% card fee were real margin - and card-only checkout pushed some high-AOV buyers to abandon before paying.</p><!-- На NYE-масштабе комиссия платформы и ~1.7% Stripe съедают маржу; только карта → часть дорогих заказов бросают чекаут (abandoned checkout). -->
             <h4>Problem</h4>
             <p>Staying on Tixtree meant a high third-party take on large orders. Card-only Stripe at ~1.7% is better - but still painful on the biggest invoices when bank transfer is available.</p><!-- Tixtree — жирная доля с крупных заказов; Stripe ~1.7% лучше, но на самых больших счетах больнее, если есть банк. -->
             <h4>What I did</h4>
             <ul>
               <li>Framed the cutover economics: leave Tixtree; pay Stripe on card checkout; offer offline/bank instructions for high AOV where the business accepts it.</li><!-- Экономика cutover: уйти с Tixtree; карта → Stripe; high AOV → offline/банк, если бизнес ок. -->
-              <li>Supported checkout messaging / offline payment copy through event settings rather than hard-coding fees into Ads maths.</li><!-- Тексты offline/чекаута через settings ивента, а не зашить комиссии в модель Ads. -->
+              <li>Supported checkout messaging / offline payment copy through event settings rather than hard-coding fees into Ads maths.</li><!-- Тексты offline/чекаута через settings ивента (инструкции банка), не зашивать комиссии в модель Ads. -->
             </ul>
             <h4>Outcome</h4>
-            <p>A clear fee story for expensive cruises - without inventing an “ads dollars saved” spreadsheet the data did not support.</p><!-- Понятная история комиссий на дорогих круизах; без выдуманного «сэкономили $X на Ads». -->
+            <p>High-AOV buyers got a bank/offline path instead of only card - fewer abandoned checkouts on expensive cruises, and on those paid offline the business skipped Stripe’s ~1.7% fee (on top of leaving Tixtree’s higher take).</p><!-- Offline/банк для крупных заказов: меньше abandoned checkout на дорогих круизах; на оплаченных офлайном — экономия ~1.7% Stripe плюс уход с более высокой комиссии Tixtree. -->
           </div></div>
         </article>
 
