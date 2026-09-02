@@ -111,7 +111,7 @@
               <span class="badge">Live site</span>
             </div>
             <p class="role-line">Measurement + campaign engine</p>
-            <p>Retired Tixtree, moved checkout to self-hosted ackuire.events, and switched the brand to a GA4-first path (Google Ads imports purchase; Stripe is ground truth). Shipped Campaign Transition for recurring events plus 2026 event pages (Australia Day, SailGP, Vivid, Boxing Day, NYE).</p>
+            <p>For a newly created site, retired Tixtree, moved checkout to self-hosted ackuire.events, and switched the brand to a GA4-first path (Google Ads imports purchase; Stripe is ground truth). Shipped Campaign Transition for recurring events plus 2026 event pages (Australia Day, SailGP, Vivid, Boxing Day, NYE) and more. A fully functional website that receives some organic traffic (successfully converts into ticket sales) and Google Ads traffic.</p>
             <div class="tags">
               <span class="tag">Next.js</span><span class="tag">GA4</span><span class="tag">Stripe</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="measurement">Measurement</a>
@@ -125,7 +125,7 @@
               <span class="badge">Live site</span>
             </div>
             <p class="role-line">Second brand from the same engine</p>
-            <p>Cloned the constellation Next.js engine, rebranded it, and launched a second live site with its own events, copy, and navigation. Same ackuire.events + GA4-first path, Campaign Transition, and performance work (WebP/srcset, lazy booking widgets).</p>
+            <p>Cloned the constellation.cruises Next.js engine, rebranded it, and launched a second live site with its own events, copy, and navigation. Same ackuire.events + GA4-first path, Campaign Transition, and performance work (WebP/srcset, lazy booking widgets).</p>
             <div class="tags">
               <span class="tag">Next.js</span><span class="tag">i18n</span><span class="tag">WebP</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="sites">Sites / content</a>
@@ -152,7 +152,16 @@
               <span class="badge">Agent</span>
             </div>
             <p class="role-line">Dry-run-first CLI + MCP</p>
-            <p>Built from scratch for Hi.Events: events, tickets, categories, batch create/update, copy/migration, audit log, and fingerprint guardrails. Humans via CLI and agents via MCP share the same safety layer. Used in production on constellation and legend.</p>
+            <!-- fingerprint guardrails: ограничение apply по отпечатку payload. Fingerprint guardrails — это страховочный слой: apply разрешён только если тело запроса совпадает с тем, что уже прошло dry-run.
+                 Dry-run пишет SHA-256 канонического {action, payload} в audit log.
+                 Apply обязан ссылаться на тот operation_id; ensure_guardrails()
+                 сверяет, что действие и тело запроса не изменились с момента
+                 прогона. Иначе apply блокируется - нельзя «посмотреть одно,
+                 а выполнить другое». Плюс: destructive требует --confirm,
+                 мутации - dry-run-first (или явный --allow-without-dry-run).
+                 Один safety-слой для CLI и MCP. Код: ackuire-ai-event-manager
+                 (safety.py payload_fingerprint / ensure_guardrails). -->
+            <p>Built from scratch for Hi.Events (ackuire.events): events, tickets, categories, batch create/update, copy/migration, audit log, and fingerprint guardrails. Humans via CLI and agents via MCP share the same safety layer. Used in production on constellation.cruises and legend.cruises.</p>
             <div class="tags">
               <span class="tag">CLI</span><span class="tag">MCP</span><span class="tag">Idempotent batch</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="agents">Agents / MCP</a>
@@ -315,7 +324,7 @@
             <h4>Context</h4>
             <p>constellation.cruises and legend.cruises are Next.js static sites with i18n JSON, Git, and CI/CD. Copy and image changes were a developer task even when the intent was “change the Vivid headline”.</p><!-- Сайт — код + переводы + Git. Даже «поменяй заголовок» требовало разработчика -->
             <h4>Problem</h4>
-            <p>A headless CMS / page-builder path did not fit the templates and locales. Giving everyone a laptop agent still required Git, QA, and an understanding of the repo.</p><!-- Конструктор страниц «как у WordPress» сюда плохо ложится; просто дать Cursor на ноут тоже не снимает Git/QA -->
+            <p>A headless CMS / page-builder path did not fit the templates and locales. Giving everyone a laptop agent still required Git, QA, and an understanding of the repo.</p><!-- Рассматривался конструктор страниц «как у WordPress», но он сюда плохо ложится; можно было бы юзеру из бизнес-тим просто установить Cursor на ноут, но это уже проблема сама по себе, к тому же тоже не снимает Git/QA -->
             <h4>What I did</h4>
             <ul>
               <li>Wrote the product rationale and chose a thin portal: chat, isolated git sandbox, LLM, path allowlist - no Hi.Events or Google Ads tools in this agent.</li><!-- Чат + песочница с копией репо + ИИ, но только по разрешённым файлам. Билеты и Google Ads этому агенту не дают -->
@@ -687,7 +696,7 @@
             <h4>What I did</h4>
             <ul>
               <li>Used the dry-run-first CLI (and MCP) for batch create/update with fingerprints and operation IDs.</li><!-- Пачками: сначала план (dry-run), потом apply; у каждой операции свой ID и отпечаток -->
-              <li>Idempotent skips by title so re-runs did not clone tickets; hydrated full ticket payloads for PUT updates.</li><!-- Повтор с тем же названием билета не создаёт клон; обновление шлёт полный объект, как требует API -->
+              <li>Idempotent skips by title so re-runs did not clone tickets; hydrated full ticket payloads for PUT updates.</li><!-- Повтор с тем же названием билета не создаёт клон; обновление шлёт полный объект, как требует API. Идемпотентный батч (Idempotent batch) — это пакет данных (или группа операций), повторное выполнение которого дает точно такой же результат, как и однократное, не вызывая побочных эффектов, дубликатов или ошибок -->
               <li>Verified persistence with read-back after apply instead of trusting command status alone.</li><!-- После применения перечитали данные с сервера — не верили одной зелёной строке в терминале -->
             </ul>
             <h4>Outcome</h4>
