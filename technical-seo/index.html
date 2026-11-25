@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman Kondrashov - Senior Technical SEO Specialist</title>
+  <meta name="description" content="Senior Technical SEO Specialist. Large template-driven sites: crawl/index, JS rendering, Core Web Vitals, hreflang, server logs. Onely, Bookmate, Aspose.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="canonical" href="https://romkond.github.io/technical-seo/">
+  <meta property="og:title" content="Roman Kondrashov - Senior Technical SEO Specialist">
+  <meta property="og:description" content="Technical SEO for large multilingual sites. Crawl, index, JS rendering, CWV, hreflang.">
+  <meta property="og:url" content="https://romkond.github.io/technical-seo/">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <a class="skip" href="#cases">Skip to cases</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark">RK</span>
+        <span>Kondrashov</span>
+      </a>
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <a href="#cases">Cases</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14.3A8.5 8.5 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="hero wrap">
+      <div class="hero-grid">
+        <div class="avatar" aria-hidden="true">RK</div>
+        <div>
+          <p class="eyebrow reveal">Technical SEO track · Rzeszów, Poland</p>
+          <h1 class="reveal">Roman Kondrashov</h1>
+          <p class="role reveal">Senior Technical SEO Specialist</p>
+          <p class="lede reveal">Hands-on technical SEO for large template-driven sites: crawl and index, JS rendering, site architecture, internal linking, Core Web Vitals, hreflang, structured data, and server log analysis — with requirements that DEV and QA can actually ship.</p>
+          <p class="hero-note reveal">15 years in SEO (tech SEO from freelancing day one). Bookmate · Onely · Aspose. Recent year also includes shipping Next.js sites through QA → production — useful when SEO has to survive real releases.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary" href="#cases"><span class="btn-num">01</span> Cases</a>
+            <a class="btn btn-ghost" href="#experience"><span class="btn-num">02</span> Experience</a>
+            <a class="btn btn-ghost" href="#stack"><span class="btn-num">03</span> Stack</a>
+            <a class="btn btn-ghost" href="#about"><span class="btn-num">04</span> About</a>
+          </div>
+          <p class="meta-row reveal">
+            <span>Long-term EU resident · no work permit required</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="snapshot">
+        <div class="stat reveal"><b>15y</b><span>SEO · tech from day one</span></div>
+        <div class="stat reveal"><b>2–4M</b><span>URLs at Bookmate (~15 locales)</span></div>
+        <div class="stat reveal"><b>~50%</b><span>better indexing of money pages</span></div>
+        <div class="stat reveal"><b>VIP</b><span>Onely: Ikea, MT, ByOwner…</span></div>
+      </div>
+    </header>
+
+    <section id="cases">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">01 - Cases</p>
+          <h2>Technical SEO that ships</h2>
+          <p class="section-lead">Detail belongs here — the PDF stays short. Sources: Bookmate / Onely interview notes and prior CVs.</p>
+        </div>
+
+        <h3 id="bookmate">Bookmate — multilingual React catalog</h3>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3>hreflang &amp; cross-domain canonicals</h3>
+              <span class="badge">International</span>
+            </div>
+            <p class="role-line">~15 locales · wrong-language URLs in SERP</p>
+            <p>Language switch kept book content the same while only the UI template changed — Google surfaced Azerbaijani / Dutch URLs for English queries. Defined canonical locales, added cross-subdomain canonicals, removed broken hreflang links, later changed the switcher so non-canonical locales stopped getting pushed into the index.</p>
+            <div class="tags"><span class="tag">hreflang</span><span class="tag">canonical</span><span class="tag">i18n</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Crawl budget &amp; UGC noise</h3>
+              <span class="badge">Indexation</span>
+            </div>
+            <p class="role-line">2–4M URLs · discovered but not indexed</p>
+            <p>Stripped garbage UGC from sitemaps; hid social quotes/reviews behind a reg-wall and JS (no crawlable href) so Googlebot spent less time on dead ends. Indexing of important pages improved by ~50%. Same class of problem as large e-commerce catalogs with thin templates.</p>
+            <div class="tags"><span class="tag">crawl budget</span><span class="tag">sitemaps</span><span class="tag">UGC</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>JS rendering &amp; internal links</h3>
+              <span class="badge">Rendering</span>
+            </div>
+            <p class="role-line">React SPA / hybrid SSR+CSR</p>
+            <p>Infinite scroll and “load more” buttons were not crawlable links — replaced with offset pagination where it mattered. Mobile menus built in JS hid internal links from bots. Verified that accordion/tab content often never made it into the index despite Google’s “we handle JS” messaging. Coordinated with front-end on meta tooling that classic CMSs get for free.</p>
+            <div class="tags"><span class="tag">JS rendering</span><span class="tag">pagination</span><span class="tag">internal linking</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Release checks + email alerts</h3>
+              <span class="badge">Regression</span>
+            </div>
+            <p class="role-line">Template samples · pattern checks</p>
+            <p>Specified post-release checks on URL samples per page type: robots.txt / meta robots, canonical generation, HTTP status codes (no soft-404 tours of the catalog). DEV built the crawler; failures emailed the team. Staging pre-check was the missing piece — what I would add with a dedicated QA partner.</p>
+            <div class="tags"><span class="tag">monitoring</span><span class="tag">alerts</span><span class="tag">QA</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Outcomes</h3>
+              <span class="badge">Results</span>
+            </div>
+            <p class="role-line">Organic · conversions · UX</p>
+            <p>Daily organic users ~8K → ~31K (+287%), peaks near 1M/month; 3× website → app conversions; ~70% page-view growth after book-page UI tabs. ~90 technical SEO tasks with front/back-end (speed, canonicals, robots, pagination).</p>
+            <div class="tags"><span class="tag">traffic</span><span class="tag">CWV</span><span class="tag">requirements</span></div>
+          </article>
+        </div>
+
+        <h3 id="onely">Onely — VIP technical consulting</h3>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3>Audits that include the fix</h3>
+              <span class="badge">Agency</span>
+            </div>
+            <p class="role-line">Ikea · Mettler Toledo / Troemner · ByOwner · TravelCorp</p>
+            <p>~70% of the work was Core Web Vitals with code-level guidance and snippets for client DEV. The rest: duplicates, international SEO / hreflang issues, GSC errors, robots.txt, traffic-drop diagnosis, indexing of JS-rendered content, URL problems. Deliverables were reports, Jira tasks, and concrete code — not “please improve performance” slides.</p>
+            <div class="tags"><span class="tag">Web Vitals</span><span class="tag">Jira</span><span class="tag">snippets</span></div>
+          </article>
+        </div>
+
+        <h3 id="aspose-sites">Aspose / Boatize — scale without fake charts</h3>
+        <p class="section-lead" style="margin-bottom:14px">Product network (tens of thousands of URLs per brand) and vintnerize.com (~200–250K). Growth charts are weak here by design of the role (many teams, thin ownership, zero link budget, AI Overviews). What still counts: template hygiene, crawl/index, and later release-safe shipping.</p>
+        <div class="cards">
+          <article class="card" id="project-legend">
+            <div class="card-top">
+              <h3>legend.cruises from a shared engine</h3>
+              <span class="badge">Multi-brand</span>
+            </div>
+            <p class="role-line">Second live brand · Next.js static export</p>
+            <p>Cloned the constellation.cruises engine, own nav/theme/copy, same ticketing + measurement path. Multi-brand / multi-locale pattern — closer to CEE travel platforms than a single brochure site.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">i18n</span><span class="tag">SSG</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>WebP / srcset &amp; lazy booking widgets</h3>
+              <span class="badge">CWV</span>
+            </div>
+            <p class="role-line">PSI on paid + organic landings</p>
+            <p>Responsive image pipeline; tab-lazy ackuire widgets so hidden iframes do not crush LCP. Documented before/after for the next season’s weight budget.</p>
+            <div class="tags"><span class="tag">Core Web Vitals</span><span class="tag">LCP</span><span class="tag">images</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>CDN-compressible HTML</h3>
+              <span class="badge">Perf</span>
+            </div>
+            <p class="role-line">S3 → BunnyCDN</p>
+            <p>Fixed aws-chunked uploads so Bunny could Brotli/gzip HTML — small deploy change, large win on landing weight after image work alone was not enough.</p>
+            <div class="tags"><span class="tag">CDN</span><span class="tag">HTML</span><span class="tag">deploy</span></div>
+          </article>
+        </div>
+
+        <h3 id="later-work">Lower on the page — agents &amp; paid (supporting)</h3>
+        <p class="section-lead" style="margin-bottom:14px">Useful for “can talk to DEV and measurement,” not the core Tech SEO pitch. Ordered below the SEO cases on purpose.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3>Ackuire AI Event Manager</h3>
+              <span class="badge">Agent</span>
+            </div>
+            <p>Dry-run → apply inventory tooling on Hi.Events (ackuire.events). Shows API discipline and guardrails — same habits you want for SEO automation later.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Hi.Events</span></div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <h3>Boatize Website Manager</h3>
+              <span class="badge">CMS</span>
+            </div>
+            <p>Constrained portal so business users edit Next.js + locale JSON without opening the full repo — Commit → QA → prod.</p>
+            <div class="tags"><span class="tag">git sandbox</span><span class="tag">i18n</span></div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <h3>Google Ads + GA4 path</h3>
+              <span class="badge">Measurement</span>
+            </div>
+            <p>Seasonal Search campaigns and a purchase funnel through iframe checkout (Stripe as cash truth). Domain familiarity with travel-like inventory; not a substitute for crawl/index cases.</p>
+            <div class="tags"><span class="tag">GA4</span><span class="tag">Google Ads API</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">02 - Experience</p>
+          <h2>Where the work sat</h2>
+        </div>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="company">Aspose</span> - Senior SEO / SEO Project Manager</h3>
+            <span class="when">Jun 2023 - present · remote</span>
+          </div>
+          <ul>
+            <li>Product sites at tens of thousands of URLs; vintnerize.com ~200–250K; tech &amp; semantic audits across brands.</li>
+            <li>From Oct 2025: mostly engineering on cruise Next.js sites + agents (CWV, locales, release pipeline) — SEO lighter; details in interview Q&amp;A.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="company">Onely Sp.</span> - Senior Tech SEO Specialist</h3>
+            <span class="when">Feb 2022 - Mar 2023 · remote, Poland</span>
+          </div>
+          <ul>
+            <li>VIP tech SEO (Ikea, Mettler Toledo, ByOwner, TravelCorp): audits, CWV snippets, international SEO, JS indexing, GSC.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3><span class="company">Bookmate Ltd.</span> - Senior SEO Specialist</h3>
+            <span class="when">Aug 2018 - Jun 2021 · Moscow</span>
+          </div>
+          <ul>
+            <li>2–4M URLs, ~15 languages; organic growth to ~1M users/month; crawl budget, hreflang/canonicals, JS rendering, release checks.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>SEO Specialist &amp; Webmaster</h3>
+            <span class="when">2012 - 2018</span>
+          </div>
+          <ul>
+            <li>~100 projects. Technical SEO from the start of the freelance career (not a late add-on).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">03 - Stack</p>
+          <h2>How the work is done</h2>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3>Technical SEO</h3>
+            <ul>
+              <li>Screaming Frog, Netpeak Spider</li>
+              <li>GSC, Ahrefs, SEMrush</li>
+              <li>Lighthouse, WebPageTest, CrUX</li>
+              <li>Server log analysis</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>With DEV / QA</h3>
+            <ul>
+              <li>HTML, CSS, JS, HTTP</li>
+              <li>React · Next.js (prod: SSG / static export)</li>
+              <li>SSR / hydration at audit level</li>
+              <li>Jira, ClickUp, Redmine</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Automation</h3>
+            <ul>
+              <li>Python, Node.js, SQL</li>
+              <li>OpenAI API, Cursor, Claude Code</li>
+              <li>Template monitoring &amp; alerts</li>
+              <li>Adapt open-source before greenfield</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">04 - About</p>
+          <h2>The through-line</h2>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <p>I’m a <strong>Senior Technical SEO</strong> who has shipped on large multilingual catalogs and VIP agency clients. The last year added production experience on <em>Next.js static sites</em> and API tooling — not a replacement for the SEO track record, but a clearer view of where regression checks belong in QA → production.</p>
+            <p>I write requirements developers can implement, validate what landed, and measure impact. I prefer adapting a solid open-source base over rewriting the world from scratch.</p>
+          </div>
+          <div class="panel">
+            <dl class="dl">
+              <div><dt>Work authorization</dt><dd>Long-term EU resident · no work permit required</dd></div>
+              <div><dt>Languages</dt><dd>English - fluent · Russian - native · Polish - B1 (police school diploma) · Spanish - beginner</dd></div>
+              <div><dt>Education</dt><dd>Engineer’s degree, MISA (Moscow Institute of Steel and Alloys), 1999-2004</dd></div>
+              <div><dt>Also</dt><dd>MarTech / agents portfolio (separate page): <a href="/">romkond.github.io</a></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Roman Kondrashov · Senior Technical SEO Specialist</span>
+      <span>Rzeszów, Poland</span>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>
