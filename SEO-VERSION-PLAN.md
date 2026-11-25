@@ -39,7 +39,7 @@ Goal: a separate page for Tech SEO applications (e.g. Invia / Travelplanet / Wak
 ### Aspose (three projects; honest, no fake growth charts)
 
 1. **Product network** (Jun 2023 – mid-2024): products.aspose.* / groupdocs.* / fileformat.* / conholdate.* — tens of thousands of URLs each; audits, templates, crawl/index; weak DEV ownership across many teams.
-2. **Vintnerize** (mid-2024 – Oct 2025, ex-Winedata): ~200–250K+ URLs (~271K 2xx in SF). Source folder: Downloads `…/Vintnerize`. Cases shipped on `/technical-seo/#vintnerize`:
+2. **Vintnerize** (mid-2024 – Oct 2025, ex-Winedata): ~270K URLs. Source folder: Downloads `…/Vintnerize`. Cases shipped on `/technical-seo/#vintnerize`:
    - Template IA (PLP/PDP/hub/wiki; commercial vs info intents)
    - Crawl budget (vintages ~28% pages / ~26% outlinks; pagination robots.txt experiments; VINT-1394)
    - Fast filters as crawlable internal links
