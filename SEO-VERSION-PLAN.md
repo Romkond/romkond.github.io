@@ -36,11 +36,16 @@ Goal: a separate page for Tech SEO applications (e.g. Invia / Travelplanet / Wak
 2. ~70% Web Vitals with code snippets; also duplicates, international SEO, GSC, robots.txt, traffic-drop diagnosis, JS-rendered indexing.
 3. Deliverables: reports + Jira + snippets for client DEV (not advice-only).
 
-### Aspose (honest, no fake growth charts)
+### Aspose (three projects; honest, no fake growth charts)
 
-1. Product network (tens of thousands of URLs): audits, templates, crawl/index hygiene — weak DEV ownership, zero link budget (explain in interview Q&A, not as a chart).
-2. vintnerize.com ~200–250K pages — same constraints.
-3. H1 2026 cruise sites: CWV (WebP/srcset, lazy widgets), BunnyCDN HTML compression, i18n/locales, second brand from shared Next.js engine — **secondary** to classic SEO cases; place lower on the page.
+1. **Product network** (Jun 2023 – mid-2024): products.aspose.* / groupdocs.* / fileformat.* / conholdate.* — tens of thousands of URLs each; audits, templates, crawl/index; weak DEV ownership across many teams.
+2. **Vintnerize** (mid-2024 – Oct 2025, ex-Winedata): ~200–250K+ URLs (~271K 2xx in SF). Source folder: Downloads `…/Vintnerize`. Cases shipped on `/technical-seo/#vintnerize`:
+   - Template IA (PLP/PDP/hub/wiki; commercial vs info intents)
+   - Crawl budget (vintages ~28% pages / ~26% outlinks; pagination robots.txt experiments; VINT-1394)
+   - Fast filters as crawlable internal links
+   - LCP / oversized images; pre-prod canonical + SF hygiene; winedata→vintnerize migration
+   - Zero backlink budget — explain in Q&A, not as a growth chart
+3. **Cruise / Boatize** (Oct 2025 – Dec 2026): CWV (WebP/srcset, lazy widgets), BunnyCDN HTML compression, i18n/locales, second brand from shared Next.js engine — **secondary** to classic SEO cases; place under Vintnerize.
 
 ### Freelancer era
 

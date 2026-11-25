@@ -83,7 +83,7 @@
         <div class="section-head">
           <p class="section-kicker">01 - Cases</p>
           <h2>Technical SEO that ships</h2>
-          <p class="section-lead">Detail belongs here — the PDF stays short. Sources: Bookmate / Onely interview notes and prior CVs.</p>
+          <p class="section-lead">Detail belongs here — the PDF stays short. Sources: Bookmate / Onely interview notes, prior CVs, and the Vintnerize SEO drive (master doc, crawl-budget ticket, template specs).</p>
         </div>
 
         <h3 id="bookmate">Bookmate — multilingual React catalog</h3>
@@ -152,8 +152,78 @@
           </article>
         </div>
 
-        <h3 id="aspose-sites">Aspose / Boatize — scale without fake charts</h3>
-        <p class="section-lead" style="margin-bottom:14px">Product network (tens of thousands of URLs per brand) and vintnerize.com (~200–250K). Growth charts are weak here by design of the role (many teams, thin ownership, zero link budget, AI Overviews). What still counts: template hygiene, crawl/index, and later release-safe shipping.</p>
+        <h3 id="aspose-sites">Aspose — three projects</h3>
+        <p class="section-lead" style="margin-bottom:14px">Same employer, three surfaces. Growth charts are weak by design of the role (many teams, thin DEV ownership early on, zero backlink budget, AI Overviews). What still counts: template IA, crawl/index maths, and release-safe shipping.</p>
+
+        <h3 id="aspose-products">1) Product sites network <span class="badge" style="font-size:0.75rem;vertical-align:middle">Jun 2023 – mid-2024</span></h3>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3>Multi-brand conversion templates</h3>
+              <span class="badge">Scale</span>
+            </div>
+            <p class="role-line">products.aspose.* · groupdocs.* · fileformat.* · conholdate.* (.app / .com)</p>
+            <p>Tens of thousands of URLs per brand. Technical &amp; semantic audits, crawl/index hygiene, SERP/competitor work across many product teams — ownership of implementation was thin because there were more teams than SEO seats.</p>
+            <div class="tags"><span class="tag">templates</span><span class="tag">crawl/index</span><span class="tag">multi-brand</span></div>
+          </article>
+        </div>
+
+        <h3 id="vintnerize">2) Vintnerize <span class="badge" style="font-size:0.75rem;vertical-align:middle">mid-2024 – Oct 2025</span></h3>
+        <p class="section-lead" style="margin-bottom:14px">Ex-Winedata wine catalog on <code>products.vintnerize.com</code>. ~200–250K+ URLs (Screaming Frog snapshot ~271K 2xx HTML pages). Competitive niche, no backlink budget — the work is architecture, crawl budget, and template quality.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3>Information architecture &amp; templates</h3>
+              <span class="badge">IA</span>
+            </div>
+            <p class="role-line">PLP · PDP · hub · wiki · article</p>
+            <p>Defined which template owns which intent: commercial PLPs (filter catalogs) vs informational wiki/hub pages (grapes, countries, regions, pairings) so “italian wine” and “buy italian wine” do not fight on one URL. Wrote DEV-ready requirements for hubs, grape/region wikis, PLP/PDP, nav menu, breadcrumbs, and catalog UI. Separated commercial listing URLs under <code>/wines/…</code> from info URLs outside that tree.</p>
+            <div class="tags"><span class="tag">templates</span><span class="tag">intent mapping</span><span class="tag">requirements</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Crawl budget experiments</h3>
+              <span class="badge">Indexation</span>
+            </div>
+            <p class="role-line">~271K 2xx pages · vintages · pagination</p>
+            <p>Measured page types with Screaming Frog (pages / unique inlinks / outlinks). Vintages were ~28% of page types and ~26% of outlinks with zero HTML inlinks after an Angular move — candidate to drop from XML sitemaps first. Pagination of 1d/2d PLPs was ~39% of pages and ~42% of outlinks; proposed robots.txt Disallow only on <code>?page</code> for thin facets (price / year / pairing) while keeping PLP page&nbsp;1 crawlable — no blanket noindex. Combined cuts targeted removing ~54% of pages and &gt;50% of outlinks from the crawl path. Ticketed as crawl-budget experiments (VINT-1394).</p>
+            <div class="tags"><span class="tag">crawl budget</span><span class="tag">robots.txt</span><span class="tag">sitemaps</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Fast filters as internal links</h3>
+              <span class="badge">Internal linking</span>
+            </div>
+            <p class="role-line">PLP deepening without empty categories</p>
+            <p>Designed “fast filters” (quick chips) that are real <code>a href</code> links on 1d catalogs — not JS-only — so PageRank and discovery reach related PLPs. Rules: only facets with products; on 2d+ catalogs chips stay filters, not crawlable links (3d+ facets were non-canonical). Competitor research (WineStyle, wine.com, etc.) informed what to copy and what to avoid.</p>
+            <div class="tags"><span class="tag">internal linking</span><span class="tag">PLP</span><span class="tag">UX + SEO</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>CWV / LCP &amp; image weight</h3>
+              <span class="badge">Performance</span>
+            </div>
+            <p class="role-line">CrUX origin dip · field vs lab</p>
+            <p>Investigated a mid-2025 LCP regression on the origin. Lab looked mostly fine; field pointed at oversized product/category images (e.g. 160&nbsp;KB WebP that compresses to ~16&nbsp;KB). Documented cold-load LCP ~5s vs ~1s on lean images; flagged thousands of images &gt;100&nbsp;KB in audits. Chrome Lighthouse often missed what PSI/CrUX showed.</p>
+            <div class="tags"><span class="tag">LCP</span><span class="tag">CrUX</span><span class="tag">images</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Pre-prod audits &amp; migration hygiene</h3>
+              <span class="badge">QA</span>
+            </div>
+            <p class="role-line">winedata → vintnerize · PDP relaunch</p>
+            <p>Caught broken <code>rel=canonical</code> before ship (fixed). Ongoing SF passes: 4xx after slug merges, non-ASCII URLs, duplicate titles (same winery / different URLs), URLs missing from sitemaps, Macedonia vs North Macedonia redirect oddities. Answered stakeholder review on sitemap placement (root vs path, robots.txt vs GSC-only) with Google docs + AI-crawler context. LLM prompts for product/vintage descriptions; fact-check workflow for body copy.</p>
+            <div class="tags"><span class="tag">canonical</span><span class="tag">Screaming Frog</span><span class="tag">GSC</span></div>
+          </article>
+        </div>
+
+        <h3 id="cruise-sites">3) Cruise / Boatize sites <span class="badge" style="font-size:0.75rem;vertical-align:middle">Oct 2025 – Dec 2026</span></h3>
+        <p class="section-lead" style="margin-bottom:14px">Mostly engineering; SEO lighter (CWV, locales). Useful for release-pipeline literacy next to Tech SEO.</p>
         <div class="cards">
           <article class="card" id="project-legend">
             <div class="card-top">
@@ -226,16 +296,17 @@
         <article class="job">
           <div class="job-head">
             <h3><span class="company">Aspose</span> - Senior SEO / SEO Project Manager</h3>
-            <span class="when">Jun 2023 - present · remote</span>
+            <span class="when">Jun 2023 - Dec 2026 · remote</span>
           </div>
           <ul>
-            <li>Product sites at tens of thousands of URLs; vintnerize.com ~200–250K; tech &amp; semantic audits across brands.</li>
-            <li>From Oct 2025: mostly engineering on cruise Next.js sites + agents (CWV, locales, release pipeline) — SEO lighter; details in interview Q&amp;A.</li>
+            <li>1) Product network (aspose / groupdocs / fileformat / conholdate) — mid-2024.</li>
+            <li>2) Vintnerize (ex-Winedata) ~200–250K+ URLs — IA, crawl budget, fast filters, CWV, pre-prod audits.</li>
+            <li>3) Oct 2025–: cruise Next.js sites + agents (CWV, locales, release pipeline) — SEO lighter.</li>
           </ul>
         </article>
         <article class="job">
           <div class="job-head">
-            <h3><span class="company">Onely Sp.</span> - Senior Tech SEO Specialist</h3>
+            <h3><span class="company">Onely Sp.</span> - Tech SEO Specialist</h3>
             <span class="when">Feb 2022 - Mar 2023 · remote, Poland</span>
           </div>
           <ul>
