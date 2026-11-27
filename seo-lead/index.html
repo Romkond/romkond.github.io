@@ -12,6 +12,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .src-tip { position: relative; cursor: help; }
+    .src-tip-box {
+      display: none;
+      position: absolute;
+      z-index: 30;
+      left: 0;
+      top: calc(100% + 6px);
+      width: max-content;
+      max-width: min(460px, 72vw);
+      padding: 8px 10px;
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      font: 500 12px/1.45 var(--mono, ui-monospace, monospace);
+      white-space: normal;
+    }
+    .src-tip:hover .src-tip-box,
+    .src-tip:focus .src-tip-box { display: block; }
+    .case-shot { display: block; width: 100%; height: auto; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; }
+    .jira-block { margin: 4px 0 28px; }
+    .jira-block h3 { margin: 0 0 10px; }
+    .jira-list { margin: 0; padding-left: 18px; }
+    .jira-list li { margin: 0 0 6px; }
+    .jira-more { margin-top: 12px; }
+    .filter-label {
+      margin: 14px 0 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #cases .task { overflow: visible; }
+    #tasks-empty { margin: 8px 0 18px; color: var(--muted); }
+  </style>
   <script>
     document.documentElement.dataset.theme = localStorage.getItem("theme")
       || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -86,145 +124,545 @@
           <h2>Search programs, not audit slides</h2>
         </div>
 
-        <h3 id="bookmate">Bookmate — international catalog</h3>
-        <p class="section-lead" style="margin-bottom:14px">Reading service on a React SPA / hybrid stack. About 2-4M URLs and ~15 locales. The program started from a full audit of tech, content, and links, then became the ongoing search plan.</p>
+        <div class="subnav">
+          <a href="#projects">Projects</a>
+          <a href="#tasks">Selected tasks</a>
+        </div>
+
+        <h3 id="projects">Projects</h3>
         <div class="cards">
-          <article class="card">
+          <article class="card" id="project-bookmate">
             <div class="card-top">
-              <h3>Strategy from the audit</h3>
-              <span class="badge">International</span>
+              <h3>Bookmate</h3>
+              <span class="badge">Aug 2018 - Jun 2021</span>
             </div>
+            <!--
+              День и месяц здесь одна динамика, не два спора. Канон резюме: дневная органика ~8K → ~31K (+287%). Интервью 2025 говорит о месячных посетителях из поиска: старт около 250К в августе 2018, на уходе около 700К, пик под миллион. 3× в приложение и ~70% page views относятся к тому же периоду. ~50% индексации money pages в интервью процентом не названы. Цифра 50% остаётся из канона.
+              Команда: на уходе Head of SEO, half-time. Один SEO, один линк-билдер (в тексте интервью: в Дании), редакция, фронт и бэкенд. «Около 90 задач» из канона SOURCES.md. В прочитанном Interview 2025 отдельной цифры 90 нет.
+            -->
             <p class="role-line">~15 locales · one catalog</p>
-            <p>The language switch kept the book the same and only changed the interface, so the wrong locale kept taking the SERP. The plan covered hreflang, cross-subdomain canonicals, and a later change to the switcher so non-canonical locales stopped being pushed into the index. Meta templates had to be invented with the backend: the SPA had none of the fields a classic CMS gives you, and those templates were localized with the editors.</p>
-            <div class="tags"><span class="tag">hreflang</span><span class="tag">canonical</span><span class="tag">i18n</span></div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <h3>Semantics onto landings</h3>
-              <span class="badge">Keywords</span>
+            <p>Reading service on a React SPA / hybrid stack, about 2-4M URLs. Daily organic users went from ~8K to ~31K (+287%). The same growth shows up monthly as peaks near 1M users. Website to app conversions grew 3×, book-page views about 70%, and indexing of money pages about 50% after low-value UGC left the sitemaps. Closed as Head of SEO, half-time: one SEO specialist, one link-builder, editors, and about 90 tasks for engineering.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="semantics" data-project-jump="bookmate">Semantics</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="bookmate">Technical</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="bookmate">Specs</a>
             </div>
-            <p class="role-line">Research · mapping · editors</p>
-            <p>Keyword research was mapped onto real landings, then into titles and descriptions. That ordinary step took real effort because meta generation was custom, and the same templates had to be translated for the other locales. Editors got briefs for the copy. The catalog entry points were also rebuilt: one hub became several, so both users and internal links had more than a single door.</p>
-            <div class="tags"><span class="tag">keyword research</span><span class="tag">landings</span><span class="tag">editors</span></div>
           </article>
 
-          <article class="card">
+          <article class="card" id="project-onely">
             <div class="card-top">
-              <h3>What the numbers were</h3>
-              <span class="badge">Results</span>
-            </div>
-            <p class="role-line">Organic · conversions · money pages</p>
-            <p>Daily organic users ~8K to ~31K (+287%), peaks near 1M a month. Website to app conversions grew 3×. Page views on the book page grew about 70% after tabs agreed with product, then design, then front-end. Indexing of money pages improved about 50% once crawl waste on low-value UGC was cut out of sitemaps and off the crawl path.</p>
-            <div class="tags"><span class="tag">GSC</span><span class="tag">GA</span><span class="tag">conversions</span></div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <h3>A small team, still hands-on</h3>
-              <span class="badge">Lead</span>
-            </div>
-            <p class="role-line">SEO · link-building · editors · engineering</p>
-            <p>Closed the role as Head of SEO, half-time: set work for one SEO specialist, one link-builder, and the editors, and kept writing the tasks. About 90 of those went to front-end and back-end, including donor checks on the link side and the book-page UI on the product side. Specs named what to change. Implementation stayed with the people who owned the code.</p>
-            <div class="tags"><span class="tag">specs</span><span class="tag">link-building</span><span class="tag">product</span></div>
-          </article>
-        </div>
-
-        <h3 id="vintnerize">Vintnerize <span class="badge" style="font-size:0.75rem;vertical-align:middle">mid-2024 - Oct 2025</span></h3>
-        <p class="section-lead" style="margin-bottom:14px">Ex-Winedata catalog on <code>products.vintnerize.com</code>, about 270K URLs. The search plan separated commercial listings from informational pages, then tied templates, semantics, and crawl priority to that split.</p>
-        <div class="cards">
-          <article class="card">
-            <div class="card-top">
-              <h3>Commercial pages vs guides</h3>
-              <span class="badge">Architecture</span>
-            </div>
-            <p class="role-line">PLP · PDP · hub · wiki</p>
-            <p>Each intent got its own template. Commercial product lists stayed under the catalog. Grapes, countries, regions, and pairings lived on wiki and hub URLs, so "italian wine" and "buy italian wine" were not fighting on one address. Navigation, breadcrumbs, and fast filters were part of that plan: on first-level catalogs the filter chips are real links, and only for facets that actually have products.</p>
-            <div class="tags"><span class="tag">information architecture</span><span class="tag">internal linking</span></div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <h3>Semantic core, then priority</h3>
-              <span class="badge">Keywords</span>
-            </div>
-            <p class="role-line">Key Collector · SERP · demand</p>
-            <p>The core lived in Key Collector. SERP and competitor reviews decided which queries the templates should own. A URL earned crawl priority only after a demand check, so deep catalog pages in new locales were not treated as equal to the head terms. Screaming Frog counts (pages, inlinks, outlinks) were the other half of that decision.</p>
-            <div class="tags"><span class="tag">Key Collector</span><span class="tag">SERP</span><span class="tag">Ahrefs</span></div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <h3>Specs, then LLM copy</h3>
-              <span class="badge">Content</span>
-            </div>
-            <p class="role-line">Hub · wiki · PLP · PDP</p>
-            <p>Developers got requirements for hub, wiki, product-list, and product templates: what the page is for, which links stay crawlable, and how commercial and guide URLs stay apart. Product and vintage descriptions were written by an LLM from catalog fields, then fact-checked against those fields before publish. The same work included a note on what gets a page mentioned in an LLM answer: mentions, content quality, and whether the page is technically reachable.</p>
-            <div class="tags"><span class="tag">specs</span><span class="tag">LLM</span><span class="tag">fact-check</span></div>
-          </article>
-
-          <article class="card">
-            <div class="card-top">
-              <h3>Crawl budget, one experiment</h3>
-              <span class="badge">Indexation</span>
-            </div>
-            <p class="role-line">~270K URLs · vintages · pagination</p>
-            <p>Vintages were a large share of page types and outlinks and had no HTML inlinks after the move to Angular, so they came out of the XML sitemaps first. Thin filter pagination (price, year, pairing) was limited in robots.txt. Page 1 of each product list stayed crawlable. The combined cut was aimed at about half the pages and more than half the outlinks.</p>
-            <div class="tags"><span class="tag">sitemaps</span><span class="tag">robots.txt</span><span class="tag">Screaming Frog</span></div>
-          </article>
-        </div>
-
-        <h3 id="aspose-products">Product sites network <span class="badge" style="font-size:0.75rem;vertical-align:middle">Jun 2023 - mid-2024</span></h3>
-        <div class="cards">
-          <article class="card">
-            <div class="card-top">
-              <h3>Multi-brand conversion templates</h3>
-              <span class="badge">Scale</span>
-            </div>
-            <p class="role-line">products.aspose.* · groupdocs.* · fileformat.* · conholdate.*</p>
-            <p>Semantic and technical audits, keyword and competitor work, and crawl/index hygiene on conversion templates shared across brands. Tens of thousands of URLs on each site, on both .app and .com. The useful unit of work was the template: one rule for titles, indexation, or internal links applied across a brand instead of page by page.</p>
-            <div class="tags"><span class="tag">templates</span><span class="tag">audits</span><span class="tag">keywords</span></div>
-          </article>
-        </div>
-
-        <h3 id="cruise-sites">Cruise landings <span class="badge" style="font-size:0.75rem;vertical-align:middle">Oct 2025 - Dec 2026</span></h3>
-        <div class="cards">
-          <article class="card">
-            <div class="card-top">
-              <h3>Event landings and measurement</h3>
-              <span class="badge">Landings</span>
-            </div>
-            <p class="role-line">constellation.cruises · legend.cruises</p>
-            <p>Seasonal event pages on two brands from one engine: locale copy in German, French, and Russian, Core Web Vitals on the landings, and GA4 as the readout. Google Search campaigns for those events were planned, keyed, and read against the same measurement. Catalog SEO was lighter here. The relevant piece is landings, locale briefs, and whether paid and organic were looking at the same conversions.</p>
-            <div class="tags"><span class="tag">GA4</span><span class="tag">Google Ads</span><span class="tag">i18n</span></div>
-          </article>
-        </div>
-
-        <h3 id="onely">Onely <span class="badge" style="font-size:0.75rem;vertical-align:middle">Feb 2022 - Mar 2023</span></h3>
-        <div class="cards">
-          <article class="card">
-            <div class="card-top">
-              <h3>Audits that became a backlog</h3>
-              <span class="badge">Agency</span>
+              <h3>Onely</h3>
+              <span class="badge">Feb 2022 - Mar 2023</span>
             </div>
             <p class="role-line">Ikea · Mettler Toledo / Troemner · ByOwner · TravelCorp</p>
-            <p>VIP audits were turned into a backlog the client team could ship: indexation, hreflang, Search Console errors, traffic-drop diagnosis, and JS-rendered content. Deliverables were reports, Jira tasks, and snippets, including the performance fixes.</p>
-            <div class="tags"><span class="tag">GSC</span><span class="tag">hreflang</span><span class="tag">Jira</span></div>
+            <p>VIP technical audits turned into a backlog the client team could ship: indexation, hreflang, Search Console errors, traffic-drop diagnosis, and JS-rendered content. Deliverables were reports, Jira tasks, and snippets.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="onely">Technical</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-aspose-multi-brand">
+            <div class="card-top">
+              <h3>Aspose multi-brand</h3>
+              <span class="badge">Jun 2023 - mid-2024</span>
+            </div>
+            <p class="role-line">products.aspose.* · groupdocs.* · fileformat.* · conholdate.*</p>
+            <p>Semantic and technical audits, keyword and competitor work, and crawl/index hygiene on conversion templates shared across brands. Tens of thousands of URLs on each site, on both .app and .com. The useful unit of work was the template.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-multi-brand">Technical</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-aspose-vintnerize">
+            <div class="card-top">
+              <h3>Vintnerize</h3>
+              <span class="badge">mid-2024 - Oct 2025</span>
+            </div>
+            <p class="role-line">products.vintnerize.com · ~270K URLs</p>
+            <p>Ex-Winedata catalog. The search plan separated commercial listings from informational pages, then tied templates, semantics, and crawl priority to that split.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="semantics" data-project-jump="aspose-vintnerize">Semantics</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-vintnerize">Technical</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="aspose-vintnerize">Specs</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-aspose-cruises">
+            <div class="card-top">
+              <h3>Cruise landings</h3>
+              <span class="badge">Oct 2025 - Dec 2026</span>
+            </div>
+            <p class="role-line">constellation.cruises · legend.cruises</p>
+            <p>Seasonal event pages on two brands from one engine: locale copy, Core Web Vitals on the landings, and GA4 as the readout. Google Search campaigns for those events were planned against the same measurement. Catalog SEO was lighter here.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="measurement" data-project-jump="aspose-cruises">Measurement</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-earlier">
+            <div class="card-top">
+              <h3>Earlier sites</h3>
+              <span class="badge">2012 - 2022</span>
+            </div>
+            <p class="role-line">~100 B2B/B2C projects · US, Europe, local</p>
+            <p>Keyword research, on-page work, and off-page work, including briefs for an external copywriter. forscrap.com is the clear example: a rebuild, new landings, and links, and about 200× traffic.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="links" data-project-jump="earlier">Links</a>
+            </div>
           </article>
         </div>
 
-        <h3 id="freelance">Earlier sites <span class="badge" style="font-size:0.75rem;vertical-align:middle">2012 - 2022</span></h3>
-        <div class="cards">
-          <article class="card">
-            <div class="card-top">
-              <h3>Full programs, small budgets</h3>
-              <span class="badge">Hands-on</span>
-            </div>
-            <p class="role-line">~100 B2B/B2C projects · US, Europe, local</p>
-            <p>Keyword research, on-page work, and off-page work, including briefs for an external copywriter. forscrap.com is the clear example: a rebuild, new landings, and links, and about 200× traffic. The same pattern as the later in-house roles, on sites small enough that one person could hold the whole program.</p>
-            <div class="tags"><span class="tag">on-page</span><span class="tag">off-page</span><span class="tag">copy briefs</span></div>
-          </article>
+        <h3 id="tasks">Selected tasks</h3>
+        <p class="section-lead" style="margin-bottom:0">The pieces of work inside those projects. Filter by the kind of task, by the project, or by both.</p>
+        <p class="filter-label">Type</p>
+        <div class="filters" data-axis="type" aria-label="Task type">
+          <button class="chip is-active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="semantics">Semantics</button>
+          <button class="chip" type="button" data-filter="technical">Technical</button>
+          <button class="chip" type="button" data-filter="specs">Specs</button>
+          <button class="chip" type="button" data-filter="measurement">Measurement</button>
+          <button class="chip" type="button" data-filter="links">Links</button>
         </div>
+        <p class="filter-label">Project</p>
+        <div class="filters" data-axis="project" aria-label="Project">
+          <button class="chip is-active" type="button" data-project="all">All</button>
+          <button class="chip" type="button" data-project="bookmate">Bookmate</button>
+          <button class="chip" type="button" data-project="onely">Onely</button>
+          <button class="chip" type="button" data-project="aspose-multi-brand">Aspose multi-brand</button>
+          <button class="chip" type="button" data-project="aspose-vintnerize">Vintnerize</button>
+          <button class="chip" type="button" data-project="aspose-cruises">Cruises</button>
+          <button class="chip" type="button" data-project="earlier">Earlier sites</button>
+        </div>
+        <p id="tasks-empty" hidden>No tasks for this combination.</p>
+
+        <article class="task" data-category="technical" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Strategy from the audit<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Источник: Interview 2025 русский.docx. Начинал с технического аудита, анализа семантики и конкуренции, потом стратегия.
+              Переключатель языка оставлял ту же книгу и менял только интерфейс, поэтому в выдаче был не тот язык. Поставили кросс-доменные canonical, убрали ссылки с hreflang. Позже сменили сам переключатель.
+              Мета: React-легаси не даёт обычного управления мета-тегами. Шаблоны изобретали вместе с бэкендом и переводили на другие языки.
+            -->
+            <p class="task-source">Bookmate · hreflang · canonical</p>
+            <p>The language switch kept the book the same and only changed the interface, so the wrong locale kept taking the SERP. The plan covered hreflang, cross-subdomain canonicals, and a later change to the switcher so non-canonical locales stopped being pushed into the index. Meta templates had to be invented with the backend: the SPA had none of the fields a classic CMS gives you, and those templates were localized with the editors.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="semantics" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Semantics onto landings<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Keyword research и посадочные под найденные ключи, затем правки title и description. Шаблоны меты нужно было переводить. Брифы копирайтерам. Реорганизация меню: одна разводящая страница каталога стала несколькими точками входа.
+            -->
+            <p class="task-source">Bookmate · keyword research · editors</p>
+            <p>Keyword research was mapped onto real landings, then into titles and descriptions. That ordinary step took real effort because meta generation was custom, and the same templates had to be translated for the other locales. Editors got briefs for the copy. The catalog entry points were also rebuilt: one hub became several, so both users and internal links had more than a single door.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="specs" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Titles that survive translation<span class="src-tip-box">C:\Users\aaa\Downloads\bookmate\bookmate.com\Confluence\Meta+Tags+Tips+for+Translators.doc</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Meta Tags Tips for Translators. Памятка локализаторам. Прямой перевод, ближе к оригиналу. Ориентир до 60 символов, потолок выдачи около 600 пикселей.
+              Русский title библиотеки в сербском и немецком почти удвоился, потому что английский перевод уже раздул смысл. Написание ebook, не e-book.
+            -->
+            <p class="task-source">Bookmate · localizers</p>
+            <p>Localizers got a written rule for meta, not a tone of voice. Stay close to the source. A short Russian library title nearly doubled in Serbian and German once the English version added a sentence, so those titles no longer fit the snippet. The same note fixed the spelling the templates should use: ebook, not e-book.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="semantics" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Quotes as extra landings<span class="src-tip-box">C:\Users\aaa\Downloads\bookmate\bookmate.com\Confluence\Цитаты+—+возможности+для+покрытия+новой+семантики.doc</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              28.04.2020-28.04.2021: на URL с /quotes пришло 2 033 623 пользователя из поиска, 21,5% органики за год. Уже закрыты «автор + книга + цитаты». Не закрыты «автор + цитаты», рубрики и «цитаты из книг». Трафик низкоконверсионный.
+            -->
+            <p class="task-source">Bookmate · /quotes · 21.5% of a year's organic users</p>
+            <img class="case-shot" src="../assets/seo-lead/quotes-keywords.png" alt="Keyword Planner demand for quote queries such as quotes about meaning, life, and love">
+            <p>Pages with /quotes already took 2,033,623 search users in a year, 21.5% of organic. They only matched "author + book + quotes". Wider demand had no URL: an author's quotes, a topic such as love, and quotes from books in general. The spec was those landings, ranked by likes. The traffic converts poorly. The point was coverage and mentions.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Why topic pages missed the SERP<span class="src-tip-box">C:\Users\aaa\Downloads\bookmate\bookmate.com\Confluence\Причины+неудовлетворительного+ранжирования+топиков+в+ПС.doc</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Витрины и каталоги почти не в топе: около 28 пользователей в день, примерно 0,07% трафика. Два типа посадочных под похожие ключи. Теги на книгах вели на каталог. ТЗ: витрина у каждого топика, ссылки из книг только на витрины, часть полного списка книг в конце витрины.
+            -->
+            <p class="task-source">Bookmate · topics · ~28 users a day</p>
+            <img class="case-shot" src="../assets/seo-lead/topic-breadcrumb.png" alt="A topic page whose breadcrumb links back to itself instead of to the showcase">
+            <p>Topic showcases and topic catalogs were two landings for the same keywords, and neither reached the top. Book-page tags pointed at the thin catalog. The showcase that was supposed to rank had a handful of books and no text. The spec was one showcase per topic, in-book links only to that showcase, and a real list of the topic's books under the curated rows.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="semantics" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Spanish audiobooks, not the head term<span class="src-tip-box">C:\Users\aaa\Downloads\bookmate\bookmate.com\Confluence\Current+Spanish+SEO+(Off-page+in+Tandem+with+On-page)+Apr+2021+_+Audiolibros.doc</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Current Spanish SEO, Apr 2021, Audiolibros. «Leer libros» закрыт бесплатными страницами с большим ссылочным профилем. Рабочий короткий ключ: audiolibros. В Испании доступно 12734 из 15011 аудиокниг испанской карты. Недоступные предлагалось убрать из HTML и XML. BMO-503.
+            -->
+            <p class="task-source">Bookmate · es.bookmate.com/audiobooks</p>
+            <img class="case-shot" src="../assets/seo-lead/leer-libros-serp.png" alt="SERP for leer libros, dominated by free-download pages with large link profiles">
+            <p>"Leer libros" was a SERP of free-download sites with far more referring domains than es.bookmate.com, so that head term was left alone. Audiobooks was the short keyword that could move. Before any push, the landing was checked for real supply: 12,734 of 15,011 Spanish audiobooks were available in Spain. Titles that were not available were a crawl cut, not a page to promote.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Moving the Russian catalog to bookmate.ru<span class="src-tip-box">C:\Users\aaa\Downloads\bookmate\bookmate.com\Confluence\Настройка+переезда+с+ru.bookmate.com+на+bookmate.ru.doc</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Настройка переезда с ru.bookmate.com на bookmate.ru. Задача FRNT-964. 301 на тот же объект, canonical со старого на новый, смена адреса в GSC и Яндексе. Просадка 1-2 месяца, до полугода. ИКС 2730, в поиске Яндекса около 2,8 млн страниц.
+            -->
+            <p class="task-source">Bookmate · ru.bookmate.com to bookmate.ru</p>
+            <p>Every old URL had to 301 to the same book, shelf, author, or topic on the new host, with canonicals pointing forward and the change of address filed in Search Console and Yandex Webmaster. A dip of one to six months was part of the plan. The move also pulled against gathering every language as folders on one domain, and the spec said so.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="specs" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Tasks written for the product</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Bookmate · Jira export · 196 titles</p>
+            <p>Titles from the Jira export, one line per ticket. The five below are the ones a search lead would still recognize: book meta, locale titles, the catalog menu, and book-page tabs.</p>
+            <ul class="jira-list">
+<li>[#BMO-1301] Мета-информация книги на вебе</li>
+          <li>[#BMO-1127] Перевод мета-тегов топиков и субтопиков RU &gt; UZ</li>
+          <li>[#BMO-549] Сделать новое навигационное меню в вебе</li>
+          <li>[#FRNT-1080] Починить URLы табов книжки</li>
+          <li>Контент в табах</li>
+            </ul>
+            <ul class="jira-list" id="jira-rest" hidden>
+<li>[#BMC-16130] Макет страницы книги, недоступной для прочтения</li>
+          <li>[#BMC-16131] Потерялась кнопка аплоуда на таблетках</li>
+          <li>[#BMC-16800] Изменение URL&#x27;ов success-pages и им предшествующих URLов</li>
+          <li>[#BMC-16974] Не работает фича с выпиливанием js со страницы</li>
+          <li>[#FRNT-673] В мета-дескрипшене похожих книг пропало название</li>
+          <li>[#BMA-140] Статистика по переходам из веба в сторы</li>
+          <li>[#BMA-193] Sitemap.xml - оставить только избранные полки</li>
+          <li>[#BMA-227] Список доступных книг на датском</li>
+          <li>[#BMA-361] Добавить серии на вебе в xml-карты</li>
+          <li>[#BMA-912] Починить Google Analytics</li>
+          <li>[#BMC-11044] Добавить canonical и убрать hreflang для страниц для языковых поддоменов - книги</li>
+          <li>[#BMC-11045] Добавить canonical и убрать hreflang для страниц языковых поддоменов - Impressions, Quotes, Posts etc.</li>
+          <li>[#BMC-11055] Добавить меню - на Главную на Десктопе</li>
+          <li>[#BMC-11084] Добавить верхнее Меню на дочерние страницы Книг + кнопку Читать</li>
+          <li>[#BMC-11319] HTML Streaming для сайта BM</li>
+          <li>[#BMC-11456] Добавить в мобильное меню ссылку на подкасты и иконку поиска</li>
+          <li>[#BMC-11542] Включить cross subdomain tracking в Google Tag Manager</li>
+          <li>[#BMC-11668] Пользователь не может залогиниться через соц. сети в веб-ридере</li>
+          <li>[#BMC-11720] Добавить ссылки на авторов в элементах книг/аудиокниг/комиксов</li>
+          <li>[#BMC-11783] Убрать страницу /gettheapp</li>
+          <li>[#BMC-11784] Добавить элемент &amp;quot;Удобнее в приложении&amp;quot; на страницы авторов</li>
+          <li>[#BMC-11850] Запретить индексацию bookmate.com (английской версии) в Яндексе</li>
+          <li>[#BMC-11880] Allow 3 книги в robots.txt</li>
+          <li>[#BMC-11882] Удалить английскую версию из индекса Яндекс</li>
+          <li>[#BMC-11888] Убрать ссылки на &amp;quot;социальный&amp;quot; контент</li>
+          <li>[#BMC-11960] Добавить canonical и убрать hreflang для страниц языковых поддоменов - полки</li>
+          <li>[#BMC-11967] Убрать ссылки на полки и контакты на странице юзера</li>
+          <li>[#BMC-12033] Добавить canonical и удалить hreflang для страниц языковых поддоменов - авторы</li>
+          <li>[#BMC-12046] Определить и добавить языки всем полкам, чей язык в данный момент не определен</li>
+          <li>[#BMC-12085] Удалить из Поиска Яндекса страницы цитат и впечатлений</li>
+          <li>[#BMC-12086] Добавить запрет на обход /quotes и /impressions для нерусских поддоменов. Запретить vi и pt.</li>
+          <li>[#BMC-12091] Поместить тег robots-noindex на страницы типа &amp;quot;Indexed, though blocked&amp;quot;</li>
+          <li>[#BMC-12198] Сменить h2 на h1 в заголовке полки</li>
+          <li>[#BMC-12330] Добавить кнопку &amp;quot;Читать в браузере&amp;quot; в мобильном браузере для неавторизованных юзеров</li>
+          <li>[#BMC-12351] Добавить баннер с CTA на мобильную версию сайта</li>
+          <li>[#BMC-12606] Неправильный возврат из веб-ридера</li>
+          <li>[#BMC-12658] Изменить мета-теги страниц Home и Library</li>
+          <li>[#BMC-12677] Исправить мета-теги страниц</li>
+          <li>[#BMC-12682] Правка футера</li>
+          <li>[#BMC-12971] Скрыть списки читателей и авторов в robots.txt для Яндекса</li>
+          <li>[#BMC-12992] Изменить мета-тайтл Главной страницы сайтов на id, es, de и nl</li>
+          <li>[#BMC-13014] Disallow for VI and PT versions of the website</li>
+          <li>[#BMC-13042] Исключить bookmate.com из спам-листа Википедии</li>
+          <li>[#BMC-13128] Отбор авторов для начального размещения уникальных текстов для избранных авторов (русский)</li>
+          <li>[#BMC-13136] Написать и разместить уникальные тексты для избранных авторов (русский)</li>
+          <li>[#BMC-13169] Robots noindex для az.bookmate.com</li>
+          <li>[#BMC-13254] Edit Spanish Meta Titles&#x27; Templates for Books</li>
+          <li>[#BMC-13408] Правки в макете по новым страницам Книги</li>
+          <li>[#BMC-13492] Audiobook related pages&#x27; meta tags issue</li>
+          <li>[#BMC-13528] Edit Meta Titles&#x27; Templates for Audiobooks (all langs)</li>
+          <li>[#BMC-13567] Добавить id в HTML кнопок перехода в сторы и ридер (веб)</li>
+          <li>[#BMC-13677] Сделать ссылку на страницу топиков через HTML, а не JS + metas</li>
+          <li>[#BMC-13679] Добавить мета-теги странице &amp;quot;Топики&amp;quot;</li>
+          <li>[#BMC-13694] Пагинация топиков</li>
+          <li>[#BMC-13719] Включить Вебвизор Яндекса</li>
+          <li>[#BMC-13780] Неправильные языковые rel-canonical и отсутствие yandex-noindex</li>
+          <li>[#BMC-13781] Деиндексировать страницы *followers</li>
+          <li>[#BMC-13783] Robots-Noindex-Nofollow для страниц /readers и /listeners</li>
+          <li>[#BMC-13828] Определить &amp;quot;Списки книг полки&amp;quot; и &amp;quot;Список постов полки&amp;quot;, которые являются секциями витрины</li>
+          <li>[#BMC-14070] Rel-canonical и yandex-noindex для новых страниц топиков/субтопиков &amp;quot;all&amp;quot;</li>
+          <li>[#BMC-14092] Website indexation</li>
+          <li>[#BMC-14117] Ошибки в GSC типа Submitted URL has crawl issue</li>
+          <li>[#BMC-14145] Отредактировать meta title топиков / субтопиков</li>
+          <li>[#BMC-14148] Настроить редирект 301 для старых адресов топиков</li>
+          <li>[#BMC-14168] Вернуть в индекс Яндекса английскую версию сайта</li>
+          <li>[#BMC-14194] Сделать карту сайта в HTML</li>
+          <li>[#BMC-14237] SEO для Дании</li>
+          <li>[#BMC-14249] Ссылки на авторов из списков книг топика</li>
+          <li>[#BMC-14281] BMJ: отслеживать переходы по внешним ссылкам в ГА</li>
+          <li>[#BMC-14383] Отдавать 404 на страницах /related</li>
+          <li>[#BMC-14428] Включить отправку события Authentication Successful в GTM</li>
+          <li>[#BMC-14496] Отредактировать мета-теги страниц Related комиксов с сериями</li>
+          <li>[#BMC-14571] Добавить id смс-форме</li>
+          <li>[#BMC-14610] Добавить в GA отслеживание события Subscription Successful для /code/success</li>
+          <li>[#BMC-14626] Отобрать книги для Google Ads Denmark</li>
+          <li>[#BMC-14645] Изменить способ получения ссылки на приложение в вебе</li>
+          <li>[#BMC-14715] Edit Danish meta-titles</li>
+          <li>[#BMC-14852] Добавить ссылку на страницу подписок</li>
+          <li>[#BMC-14853] Сделать HTML-шаблон для HTML-карты</li>
+          <li>[#BMC-14976] Добавить новые субтопики с Fantlab и проставить их соответствующим книгам</li>
+          <li>[#BMC-14979] Правки robots.txt (не сканировать мусор)</li>
+          <li>[#BMC-15042] Сделать эксперимент с новым триальным баннером в вебе</li>
+          <li>[#BMC-15123] Off-page - подбор площадок и способов размещения SEO-ссылок</li>
+          <li>[#BMC-15140] Добавить сборок книг</li>
+          <li>[#BMC-15154] AB-тест для нового баннера</li>
+          <li>[#BMC-15155] Вернуть бейдж Unavailable для недоступных аудиокниг</li>
+          <li>[#BMC-15338] Дизайн оффсетной пагинации</li>
+          <li>[#BMC-15714] Задвоение языка аудиокниги</li>
+          <li>[#BMC-15899] У субтопиков пропали языковые слаги в УРЛах</li>
+          <li>[#BMC-16320] Добавить позиции попапов для эксперимента в веб-ридере</li>
+          <li>[#BMC-16731] Повысить конверсию в подписку (web)</li>
+          <li>[#BMC-16856] Циклическая ссылка в пагинации</li>
+          <li>[#BMC-17102] Измерить изменение скорости загрузки страниц сайта после HTML-стриминга</li>
+          <li>[#BMM-199] Воткнуть счетчики на сайт</li>
+          <li>[#BMO-110] Friendly URLs (ЧПУ)</li>
+          <li>[#BMO-111] Новая страница для презентации приложения (/app)</li>
+          <li>[#BMO-133] Эксперимент с более длинным бесплатным отрывком</li>
+          <li>[#BMO-166] Выяснить причину несоответствия количества целей в GA и на бэке</li>
+          <li>[#BMO-190] Склеить дубли страниц по списку дублей из Я.Вебмастера</li>
+          <li>[#BMO-20] Ускорение загрузки сайта</li>
+          <li>[#BMO-222] Перевод статьи про Букмейт из Википедии</li>
+          <li>[#BMO-227] Актуализировать статью про БМ в Википедии</li>
+          <li>[#BMO-24] Языковые поддомены сайта (research)</li>
+          <li>[#BMO-250] Проверить, находит ли ПС тексты в toggle home-page</li>
+          <li>[#BMO-252] Слайдер похожих авторов на странице автора</li>
+          <li>[#BMO-26] Добавление Целей и Событий в Google Analytics (через Tag Manager)</li>
+          <li>[#BMO-261] Пингануть топики в GSC</li>
+          <li>[#BMO-27] Новая Главная страница (Landing, Home-page)</li>
+          <li>[#BMO-283] Создать дополнительные сайтмапы и директорию для их аплоуда</li>
+          <li>[#BMO-288] Create a referral program in Denmark</li>
+          <li>[#BMO-297] Breadcrumbs (хлебные крошки)</li>
+          <li>[#BMO-34] Various SEO and web (МЕТА ЭПИК)</li>
+          <li>[#BMO-39] Новый пейвол в ридере (web)</li>
+          <li>[#BMO-46] Rel-canonical и robots-noindex для страниц, дочерних bookshelves</li>
+          <li>[#BMO-49] Новые тексты авторам</li>
+          <li>[#BMO-52] Показывать контентент в табах на странице книги(аудио комиксов)</li>
+          <li>[#BMO-68] Новая страница Приложения</li>
+          <li>[#BMO-69] Meta-tags correction</li>
+          <li>[#BMO-85] Расширение субтопиков / топиков</li>
+          <li>[#BMO-99] БМ в Википедии</li>
+          <li>[#BMO-1025] Перевод мета-тегов топиков и субтопиков EN &gt; DA</li>
+          <li>[#BMO-1027] Перевод мета-тегов топиков и субтопиков RU &gt; UK</li>
+          <li>[#BMO-1032] Перевод мета-тегов топиков и субтопиков EN &gt; TR</li>
+          <li>[#BMO-1077] Переместить веб-ридер с reader.bookmate.com на bookmate.com</li>
+          <li>[#BMO-1083] Перевод мета-тегов топиков и субтопиков EN &gt; NL</li>
+          <li>[#BMO-1120] Перевод мета-тегов топиков и субтопиков EN &gt; SV</li>
+          <li>[#BMO-1122] Перевод мета-тегов топиков и субтопиков EN &gt; ID</li>
+          <li>[#BMO-1123] Перевод мета-тегов топиков и субтопиков RU &gt; AZ</li>
+          <li>[#BMO-1124] Перевод мета-тегов топиков и субтопиков RU &gt; KK</li>
+          <li>[#BMO-1125] Перевод мета-тегов топиков и субтопиков EN &gt; SR</li>
+          <li>[#BMO-1126] Перевод мета-тегов топиков и субтопиков EN &gt; BG</li>
+          <li>[#BMO-1436] Исправить нестабильность макета при загрузке веб-страницы</li>
+          <li>[#BMO-1447] Добавить ссылки на витрины в футер</li>
+          <li>[#BMO-314] Тестирование: Теги GTM и Цели + Воронки GA</li>
+          <li>[#BMO-330] Сматчить наши книги по несуществующим пока субтопикам/тегам со спаршенными данными</li>
+          <li>[#BMO-340] Добавить секции витрин для топиков</li>
+          <li>[#BMO-341] Сортировка книг в списках</li>
+          <li>[#BMO-360] Составить ТЗ по измерению скорости сайта для тестировщиков</li>
+          <li>[#BMO-405] Устранить масштабирование изображений на витрине</li>
+          <li>[#BMO-483] Пагинация на вебе</li>
+          <li>[#BMO-496] Изменение сущности impressions (частичный переход на reviews), редактирование мета-тегов</li>
+          <li>[#BMO-498] Устранить масштабирование аватаров юзеров</li>
+          <li>[#BMO-499] Убрать из списков книг селф-аплоад</li>
+          <li>[#BMO-500] Пагинация и скроллинг для книг, авторов, полок и т.д.</li>
+          <li>[#BMO-501] Сделать видимой иконку загрузки на страницах с пагинацией</li>
+          <li>[#BMO-503] Почистить карты сайта</li>
+          <li>[#BMO-511] Мета-теги в админке для витрин и каталогов</li>
+          <li>[#BMO-523] Убрать селф-аплоуд из sitemap.xml</li>
+          <li>[#BMO-524] Расставить акценты для ускорения сайта</li>
+          <li>[#BMO-529] RUM и метрики скорости загрузки страниц</li>
+          <li>[#BMO-530] Изменить редирект топиков и витрин с 302 на 301</li>
+          <li>[#BMO-540] Новые мета-теги для витрин высокого уровня на русском</li>
+          <li>[#BMO-581] Изменение иерархической схемы топиков и субтопиков (подгон под BISAC)</li>
+          <li>[#BMO-661] Правильные картинки в выдаче Яндекс Поиска</li>
+          <li>[#BMO-662] Выводить ссылки на &amp;quot;социальный&amp;quot; контент через JS</li>
+          <li>[#BMO-669] Убрать задвоенные топики комиксов на вебе</li>
+          <li>[#BMO-682] Переработка дизайна секции витрины топиков</li>
+          <li>[#BMO-696] Оптимизация изображений на вебе</li>
+          <li>[#BMO-779] Сделать новый лендинг на вебе</li>
+          <li>[#BMO-834] Использование форматирования и ссылок (HTML) в аннотации к автору</li>
+          <li>[#BMO-922] Перевод мета-тегов топиков и субтопиков (каталогов, витрин и секций)</li>
+          <li>[#BMO-923] Перевод мета-тегов топиков и субтопиков EN &gt; ES</li>
+          <li>[#FRNT-1020] Пропадает изображение в футере аудиокниг</li>
+          <li>[#FRNT-105] Добавить в meta title цитат идентификатор</li>
+          <li>[#FRNT-1081] Вернуть в SSR секции страницы книги</li>
+          <li>[#FRNT-1085] Убрать HTML-streaming</li>
+          <li>[#FRNT-111] Несоответствие кликов и Users/Sessions в кампании Google Ads</li>
+          <li>[#FRNT-1134] Заменить div&#x27;ы на маркированные списки</li>
+          <li>[#FRNT-1207] Отклеить баннер на мобильных страницах в вебе</li>
+          <li>[#FRNT-157] Проверить наличие внешних ссылок на URL&#x27;ы с редиректами</li>
+          <li>[#FRNT-173] Удалить неиспользуемые скрипты Branch&#x27;а</li>
+          <li>[#FRNT-182] Долго грузится Page Source в браузере</li>
+          <li>[#FRNT-19] Не загружается картинка при вырезанном JS</li>
+          <li>[#FRNT-240] Создать корневые витрины</li>
+          <li>[#FRNT-29] Отступы на страницах авторов и Главной</li>
+          <li>[#FRNT-309] Неверные редиректы со старых топиков и /library</li>
+          <li>[#FRNT-330] Rel-canonical для страниц серий</li>
+          <li>[#FRNT-494] Убрать страницы типа /authors/id/languages</li>
+          <li>[#FRNT-561] Удалить оставшиеся запросы бранча</li>
+          <li>[#FRNT-578] Не меняются мета-теги при смене локали</li>
+          <li>[#FRNT-581] Добавить номера страниц в HTML meta title страниц пагинации</li>
+          <li>[#FRNT-61] Страницы Bigbook - пересохранить в статике и вернуть на сайт</li>
+          <li>[#FRNT-683] Убрать страницу Читатели (Слушатели) под регвол</li>
+          <li>[#FRNT-716] Офсетная пагинация витрины со сменой URLов</li>
+          <li>[#FRNT-741] Пустая страница подкастов</li>
+          <li>[#FRNT-86] Запретить Яндексу индексацию всех поддоменов, кроме ru, uk, kk, az</li>
+          <li>[#FRNT-907] Закрыть от индексации ПС приватные полки</li>
+          <li>[#FRNT-953] Добавить сайт в ahrefs</li>
+          <li>AB тест с веб-ридером</li>
+          <li>AB-тест для нового баннера</li>
+          <li>Пагинация топиков</li>
+            </ul>
+            <button type="button" class="btn btn-ghost jira-more" id="jira-more">Show the rest (191)</button>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="onely">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Audits that became a backlog<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Interview 2025, блок Onely. Аудиты плюс что именно поменять. Мультиязычное SEO, скорость, дубликаты, URL, Search Console, Screaming Frog, сниппеты с кодом, контент, который рендерится через JS.
+              Имена Ikea, Mettler Toledo / Troemner, ByOwner, TravelCorp и доля Web Vitals в этом абзаце интервью не названы. Они из канона SOURCES.md.
+            -->
+            <p class="task-source">Onely · Ikea · Mettler Toledo / Troemner · ByOwner · TravelCorp</p>
+            <p>VIP audits were turned into a backlog the client team could ship: indexation, hreflang, Search Console errors, traffic-drop diagnosis, and JS-rendered content. Deliverables were reports, Jira tasks, and snippets, including the performance fixes.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Multi-brand conversion templates<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\1 - SEO Master Doc _ Aspose.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              SEO Master Doc _ Aspose.docx, оглавление по группе сайтов. Поднять органику и конверсии на поддоменах и дочерних страницах продуктов. Аудиты индексации и структуры products.aspose.app и .com, семантика Barcode и OMR, техаудиты groupdocs, conholdate.app, разбор просадок. Единица работы: шаблон, не отдельный URL.
+            -->
+            <p class="task-source">Aspose · products.aspose.* · groupdocs.* · fileformat.* · conholdate.*</p>
+            <p>Semantic and technical audits, keyword and competitor work, and crawl/index hygiene on conversion templates shared across brands. Tens of thousands of URLs on each site, on both .app and .com. The useful unit of work was the template: one rule for titles, indexation, or internal links applied across a brand instead of page by page.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-vintnerize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Commercial pages vs guides<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\1- SEO Master Doc _ Vintnerize.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Fast filters.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Master Doc: коммерческие каталоги и вики/хабы не смешивать. Fast filters.docx: кнопки-ссылки на соседний каталог, на каталогах первого уровня и только на другие классы фильтров.
+            -->
+            <p class="task-source">Vintnerize · PLP · PDP · hub · wiki</p>
+            <p>Each intent got its own template. Commercial product lists stayed under the catalog. Grapes, countries, regions, and pairings lived on wiki and hub URLs, so "italian wine" and "buy italian wine" were not fighting on one address. Navigation, breadcrumbs, and fast filters were part of that plan: on first-level catalogs the filter chips are real links, and only for facets that actually have products.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="semantics" data-project="aspose-vintnerize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Semantic core, then priority<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\1- SEO Master Doc _ Vintnerize.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Analytics_ SERPs, GSC stats and competitors\SERPs and Competitors, Mar-Apr 2025.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Current issues and mini-audits\Pages and links - Optimize the Crawl Budget.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Семантическое ядро в Key Collector. SERPs and Competitors, Mar-Apr 2025: выборка товаров, индексация URL, конкуренты. Проценты CTR конкурентов в задачу не брались. Спрос перед вычищением категорий: Google Volume / Keyword Planner плюс счётчики Screaming Frog.
+            -->
+            <p class="task-source">Vintnerize · Key Collector · SERP</p>
+            <p>The core lived in Key Collector. SERP and competitor reviews decided which queries the templates should own. A URL earned crawl priority only after a demand check, so deep catalog pages in new locales were not treated as equal to the head terms. Screaming Frog counts (pages, inlinks, outlinks) were the other half of that decision.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="specs" data-project="aspose-vintnerize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Specs, then LLM copy<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\1- SEO Master Doc _ Vintnerize.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Fact-checking for body descriptions.docx<br>c:\xampp\htdocs\myown\posts\work-llm-ranking-factors-know-them.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              ТЗ разработке: hub, PDP, PLP, article, wiki региона и pairing. Описания пишет модель из полей каталога, потом проверка ловит галлюцинации. Факторы упоминания в ответе модели: mentions, качество контента, техническая доступность. Чужие проценты из статьи в задачу не брались.
+            -->
+            <p class="task-source">Vintnerize · hub · wiki · PLP · PDP</p>
+            <p>Developers got requirements for hub, wiki, product-list, and product templates: what the page is for, which links stay crawlable, and how commercial and guide URLs stay apart. Product and vintage descriptions were written by an LLM from catalog fields, then fact-checked against those fields before publish. The same work included a note on what gets a page mentioned in an LLM answer: mentions, content quality, and whether the page is technically reachable.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-vintnerize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Crawl budget, one experiment<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Current issues and mini-audits\Pages and links - Optimize the Crawl Budget.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Pages and links - Optimize the Crawl Budget.docx (VINT-1394, Oct 2025). Винтажи: 28% типов страниц и 26% outlinks, входящих HTML-ссылок после Angular нет, убрать из XML-карт первыми. Пагинацию по цене, году и pairing закрыть в robots.txt. Вместе около 54% страниц. На закрытые страницы noindex не ставить.
+            -->
+            <p class="task-source">Vintnerize · ~270K URLs · vintages · pagination</p>
+            <p>Vintages were a large share of page types and outlinks and had no HTML inlinks after the move to Angular, so they came out of the XML sitemaps first. Thin filter pagination (price, year, pairing) was limited in robots.txt. Page 1 of each product list stayed crawlable. The combined cut was aimed at about half the pages and more than half the outlinks.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="measurement" data-project="aspose-cruises">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Event landings and measurement<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Forecasts and reports semiannual\Semiannual Review – Roman Kondrashov – Jan 2026.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Boatize\Boatize Overview Sep 2025.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Semiannual Review, Jan 2026. С октября 2025: страницы, локализация, GA4 и события Tixtree, кампании Meta и Google Ads. Сделано: локали DE, FR, RU и починка статического рендера страниц событий. Keyword research и hreflang на sui/constellation в том файле в списке того, что не успели, поэтому здесь их нет. CTR кампаний в органическую задачу не переносился.
+            -->
+            <p class="task-source">constellation.cruises · legend.cruises · GA4</p>
+            <p>Seasonal event pages on two brands from one engine: locale copy in German, French, and Russian, Core Web Vitals on the landings, and GA4 as the readout. Google Search campaigns for those events were planned, keyed, and read against the same measurement. Catalog SEO was lighter here. The relevant piece is landings, locale briefs, and whether paid and organic were looking at the same conversions.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="links" data-project="earlier">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Full programs, small budgets<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx<br>C:\Users\aaa\Desktop\Документы\Поиск работы\2023\Portfolio.txt</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              forscrap.com: в конце 2015 посетителей почти не было. Переработка, on-page и off-page, новые тексты, новые посадочные. 200× это итог с низкой базы. Portfolio.txt «минимум в 10 раз с декабря 2015» это промежуток, не другой финал. Абсолютные 2,5К к 2017 и под 20К в 2021 в текст не брались. Около 100 проектов: «принимал участие в оптимизации более 100 сайтов».
+            -->
+            <p class="task-source">forscrap.com · ~100 projects · 2012-2022</p>
+            <p>Keyword research, on-page work, and off-page work, including briefs for an external copywriter. forscrap.com is the clear example: a rebuild, new landings, and links, and about 200× traffic. The same pattern as the later in-house roles, on sites small enough that one person could hold the whole program.</p>
+          </div></div>
+        </article>
       </div>
     </section>
 
@@ -344,5 +782,14 @@
     </div>
   </footer>
   <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("jira-more").addEventListener("click", function () {
+      var rest = document.getElementById("jira-rest");
+      var open = rest.hasAttribute("hidden");
+      if (open) rest.removeAttribute("hidden");
+      else rest.setAttribute("hidden", "");
+      this.textContent = open ? "Hide the rest" : "Show the rest (191)";
+    });
+  </script>
 </body>
 </html>

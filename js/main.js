@@ -40,25 +40,67 @@
   });
 
   const tasks = [...document.querySelectorAll(".task")];
-  const chips = [...document.querySelectorAll(".filters .chip")];
-  const applyFilter = (value) => {
-    chips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.filter === value));
-    tasks.forEach((task) => {
-      task.hidden = value !== "all" && task.dataset.category !== value;
-    });
-  };
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => applyFilter(chip.dataset.filter));
-  });
+  const typeRow = document.querySelector(".filters[data-axis='type']");
+  const projectRow = document.querySelector(".filters[data-axis='project']");
 
-  document.querySelectorAll("[data-filter-jump]").forEach((el) => {
-    el.addEventListener("click", (event) => {
-      event.preventDefault();
-      const value = el.dataset.filterJump;
-      applyFilter(value);
-      document.getElementById("tasks")?.scrollIntoView({ behavior: "smooth" });
+  if (typeRow && projectRow) {
+    let category = "all";
+    let project = "all";
+    const typeChips = [...typeRow.querySelectorAll(".chip")];
+    const projectChips = [...projectRow.querySelectorAll(".chip")];
+    const paint = () => {
+      typeChips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.filter === category));
+      projectChips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.project === project));
+      let shown = 0;
+      tasks.forEach((task) => {
+        const catOk = category === "all" || task.dataset.category === category;
+        const projOk = project === "all" || task.dataset.project === project;
+        task.hidden = !(catOk && projOk);
+        if (!task.hidden) shown += 1;
+      });
+      const empty = document.getElementById("tasks-empty");
+      if (empty) empty.hidden = shown !== 0;
+    };
+    typeChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        category = chip.dataset.filter;
+        paint();
+      });
     });
-  });
+    projectChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        project = chip.dataset.project;
+        paint();
+      });
+    });
+    document.querySelectorAll("[data-filter-jump], [data-project-jump]").forEach((el) => {
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        category = el.dataset.filterJump || "all";
+        project = el.dataset.projectJump || "all";
+        paint();
+        document.getElementById("tasks")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  } else {
+    const chips = [...document.querySelectorAll(".filters .chip")];
+    const applyFilter = (value) => {
+      chips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.filter === value));
+      tasks.forEach((task) => {
+        task.hidden = value !== "all" && task.dataset.category !== value;
+      });
+    };
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => applyFilter(chip.dataset.filter));
+    });
+    document.querySelectorAll("[data-filter-jump]").forEach((el) => {
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        applyFilter(el.dataset.filterJump);
+        document.getElementById("tasks")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
 
   const cal = document.getElementById("gh-cal");
   if (cal) {
