@@ -190,14 +190,15 @@
 
           <article class="card" id="project-aspose-cruises">
             <div class="card-top">
-              <h3>Cruise landings</h3>
+              <h3>Cruises</h3>
               <span class="badge">Oct 2025 - Dec 2026</span>
             </div>
-            <p class="role-line">constellation.cruises · legend.cruises</p>
-            <p>Seasonal event pages on two brands from one engine: locale copy, Core Web Vitals on the landings, and GA4 as the readout. Google Search campaigns for those events were planned against the same measurement. Catalog SEO was lighter here.</p>
+            <p class="role-line">constellation.cruises · legend.cruises · ackuire.events</p>
+            <p>Seasonal event pages on two brands from one engine: locale copy, Core Web Vitals on the landings, and GA4 as the readout. Google Search campaigns for those events were planned against the same measurement. The same stack has three tools beside the landings: Ackuire AI Event Manager for ticket inventory, Boatize Website Manager so the business can edit copy, and a GA4 path that Google Ads imports, with Stripe as the cash check. Catalog SEO was lighter here.</p>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-cruises">Technical</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="measurement" data-project-jump="aspose-cruises">Measurement</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="agents" data-project-jump="cruises-agents">Agents</a>
             </div>
           </article>
 
@@ -224,6 +225,7 @@
           <button class="chip" type="button" data-filter="specs">Specs</button>
           <button class="chip" type="button" data-filter="measurement">Measurement</button>
           <button class="chip" type="button" data-filter="links">Links</button>
+          <button class="chip" type="button" data-filter="agents">Agents</button>
         </div>
         <p class="filter-label">Project</p>
         <div class="filters" data-axis="project" aria-label="Project">
@@ -233,6 +235,7 @@
           <button class="chip" type="button" data-project="aspose-multi-brand">Aspose multi-brand</button>
           <button class="chip" type="button" data-project="aspose-vintnerize">Vintnerize</button>
           <button class="chip" type="button" data-project="aspose-cruises">Cruises</button>
+          <button class="chip" type="button" data-project="cruises-agents">Cruises - Agents</button>
           <button class="chip" type="button" data-project="earlier">Earlier sites</button>
         </div>
         <p id="tasks-empty" hidden>No tasks for this combination.</p>
@@ -1429,6 +1432,82 @@
             </ul>
             <h4>Outcome</h4>
             <p>HTML in production is compressible at the CDN. The notes treat it as a small deploy change that mattered once the images were no longer the whole weight.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents" data-project="cruises-agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Ackuire AI Event Manager<span class="src-tip-box">C:\Users\aaa\Documents\romkond.github.io\martech-ai-engineer\index.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Martech-задача Dry-run-first CLI and MCP, март 2026. Hi.Events (ackuire.events): массовые билеты, переименования, категории. Повтор создавал дубли. Мутации только после dry-run с тем же operation fingerprint. Идемпотентный batch по title. JSON-контракт для человека и MCP. Использовалось на живых constellation и legend.
+            -->
+            <p class="task-source">Ackuire AI Event Manager · ackuire.events · Mar 2026</p>
+            <h4>Context</h4>
+            <p>Ticket inventory for the cruise brands lives in Hi.Events at ackuire.events. Bulk creates, renames, and category moves were clicks in that admin.</p>
+            <h4>Problem</h4>
+            <p>A retry created a second ticket. There was no preview, no operation id, and a thin record of who changed what. A human and an agent did not share one safe way to mutate production.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Built a layered CLI: parse, application services, the Hi.Events client, an audit log, then an MCP adapter on the same layer.</li>
+              <li>A mutating action starts as a dry-run. Apply is accepted only when it carries the same operation fingerprint as that preview.</li>
+              <li>Batch create skips a ticket whose title already exists, so a retry does not add a second row.</li>
+              <li>Every response is the same JSON contract: status, summary, warnings, errors.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The tool created and updated events and tickets on constellation.cruises and legend.cruises in production.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents" data-project="cruises-agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Boatize Website Manager<span class="src-tip-box">C:\Users\aaa\Documents\romkond.github.io\martech-ai-engineer\index.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Martech-задача про портал, июнь–июль 2026. Next.js static + i18n JSON. Конструктор страниц не лёг на шаблоны. Портал: чат, git sandbox, LLM, allowlist путей, без инструментов Hi.Events и Google Ads. Цепочка: правка EN, контекстный перевод, diff, dev, QA после CI, прод. Откат local / QA / prod. Пилот на обоих брендах.
+            -->
+            <p class="task-source">Boatize Website Manager · Jun–Jul 2026</p>
+            <h4>Context</h4>
+            <p>constellation.cruises and legend.cruises are Next.js static sites: locale JSON, Git, and CI. A headline change was still a developer task.</p>
+            <h4>Problem</h4>
+            <p>A page builder did not fit the templates and the locales. Handing someone a laptop agent still left Git, QA, and the shape of the repo in the way.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Chose a thin portal: chat, an isolated git sandbox, an LLM, and a path allowlist. That agent does not get Hi.Events or Google Ads tools.</li>
+              <li>The path is: edit the English page, translate the other locales with the page in context, show the diff, apply to <code>dev</code>, publish to QA after CI, then production.</li>
+              <li>Undo is layered, local then QA then production, plus a full reset so <code>dev</code> and <code>main</code> stay aligned. The first scope is text, layout, and images on event pages.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A pilot is live for business users on both brands. The same portal shape can be reused on another Boatize site.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="agents" data-project="cruises-agents">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Google Ads imports GA4, Stripe is the cash check<span class="src-tip-box">C:\Users\aaa\Documents\romkond.github.io\martech-ai-engineer\index.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Две martech-задачи: GA4-first path и воронка iframe. Checkout в iframe ackuire.events. Раньше сайт слал свой conversion tag в Google Ads. Контракт: воронка begin_checkout / add_payment_info / purchase с виджета на родителя, Google Ads импортирует purchase из GA4, деньги сверяются со Stripe. На окне аудита 10 оплат Stripe, в GA4 10 begin_checkout, 2 add_payment_info, 2 purchase: дефолты checkoutMode=legacy и trackingMode=child на NYE, Australia Day, SailGP. Boxing Day и Vivid уже были inline + parent.
+            -->
+            <p class="task-source">constellation.cruises · legend.cruises · GA4 · Google Ads · H1 2026</p>
+            <h4>Context</h4>
+            <p>Both brands sell through an ackuire.events widget in an iframe. Paid orders live in Stripe. Google Ads needs one conversion it can import, and finance needs a number that matches the charges.</p>
+            <h4>Problem</h4>
+            <p>The sites used to fire a Google Ads conversion tag of their own, and that tag drifted from the iframe. On one audit window Stripe had 10 payments. GA4 had 10 <code>begin_checkout</code>, 2 <code>add_payment_info</code>, and 2 <code>purchase</code>. NYE was missing from the funnel. The widget default was <code>checkoutMode=legacy</code> and <code>trackingMode=child</code>, so the brand property never received the purchase. Boxing Day and Vivid had already been set to <code>inline</code> and <code>parent</code>.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Stopped the Google Ads conversion tag on the parent site. The checkout steps post from the widget to the parent, and GA4 is the measurement layer.</li>
+              <li>Set the widget default, and the event wrappers, to <code>inline</code> plus <code>parent</code> on both brands. Purchase is emitted from PaymentReturn and deduped by <code>transaction_id</code>.</li>
+              <li>Google Ads imports <code>purchase</code> from GA4. Stripe stays the cash check for the report and for the ads agent.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>One contract across the page, the iframe, Google Ads, and finance. The same path ran Search for Vivid Sydney 2026, and it is what made the 10-versus-2 gap visible.</p>
           </div></div>
         </article>
 
