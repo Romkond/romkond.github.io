@@ -158,6 +158,7 @@
             <p>VIP technical audits turned into a backlog the client team could ship: indexation, hreflang, Search Console errors, traffic-drop diagnosis, and JS-rendered content. Deliverables were reports, Jira tasks, and snippets.</p>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="onely">Technical</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="measurement" data-project-jump="onely">Measurement</a>
             </div>
           </article>
 
@@ -553,16 +554,192 @@
 
         <article class="task" data-category="technical" data-project="onely">
           <button class="task-toggle" type="button" aria-expanded="false">
-            <span class="task-meta src-tip">Audits that became a backlog<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx</span></span>
+            <span class="task-meta src-tip">Ikea US: a deferred script paints the LCP<span class="src-tip-box">C:\Users\aaa\Downloads\PERFORMANCE template.docx</span></span>
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Interview 2025, блок Onely. Аудиты плюс что именно поменять. Мультиязычное SEO, скорость, дубликаты, URL, Search Console, Screaming Frog, сниппеты с кодом, контент, который рендерится через JS.
-              Имена Ikea, Mettler Toledo / Troemner, ByOwner, TravelCorp и доля Web Vitals в этом абзаце интервью не названы. Они из канона SOURCES.md.
+              PERFORMANCE template.docx, раздел Defer vs Async, URL https://www.ikea.com/us/en/.
+              Поле, CrUX: мобильный LCP 3.5s (CWV Failed), FID 42ms, CLS 0.01, FCP 2s, INP 312ms, TTFB 1.3s. Десктоп LCP 2.9s, FID 14ms, CLS 0, FCP 1.8s, INP 167ms, TTFB 1.1s.
+              Лаборатория PSI и DevTools Lighthouse не доехала (Unknown Error). В Performance LCP — текстовый узел h2.usdh-ta-banner-card__title, кадр до правки 12378.0 ms. Картинку баннера рисует /ext/us/ta-local-banners/js/script.js с defer. Снять defer нельзя из-за зависимостей. Замена на async в браузере: LCP 6691.7 ms, около 46%. Спека: заинлайнить код LCP-элемента или отдать его с сервера. Выката в прод в документе нет.
             -->
-            <p class="task-source">Onely · Ikea · Mettler Toledo / Troemner · ByOwner · TravelCorp</p>
-            <p>VIP audits were turned into a backlog the client team could ship: indexation, hreflang, Search Console errors, traffic-drop diagnosis, and JS-rendered content. Deliverables were reports, Jira tasks, and snippets, including the performance fixes.</p>
+            <p class="task-source">ikea.com/us/en · field and a lab trace</p>
+            <h4>Context</h4>
+            <p>The US homepage, <code>https://www.ikea.com/us/en/</code>. Field data was in for both form factors. Mobile LCP sat at 3.5s, so the Core Web Vitals assessment failed. FID was 42ms, CLS 0.01, FCP 2s, INP 312ms, TTFB 1.3s. Desktop LCP was 2.9s, with FID 14ms, CLS 0, FCP 1.8s, INP 167ms and TTFB 1.1s. The assessment failed there too.</p>
+            <img class="case-shot" src="../assets/seo-lead/ikea-us-field-mobile.png" alt="PageSpeed Insights field data for ikea.com/us/en on mobile: LCP 3.5 seconds, Core Web Vitals assessment failed">
+            <h4>Problem</h4>
+            <p>Lighthouse in PageSpeed Insights and in DevTools stopped on an unknown error, so the lab score never arrived. The Performance panel still named the LCP node: the banner title <code>h2.usdh-ta-banner-card__title</code>, a text element, at 12,378ms. On some runs the search field won instead, and that run was already close to a good LCP. The banner image itself is painted by <code>/ext/us/ta-local-banners/js/script.js</code>, loaded with <code>defer</code>, so the largest element waits for a script that also waits for the document.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Checked whether <code>defer</code> could simply come off. It could not: the script depends on code that has to be there first.</li>
+              <li>Switched the same script to <code>async</code> in the browser and re-ran the trace. LCP moved from 12,378ms to 6,692ms, about 46%.</li>
+              <li>Wrote the next step as a spec, because a flag change in DevTools is a local experiment. Either inline the snippet that paints the LCP element, or have the server send that markup in the first HTML.</li>
+            </ul>
+            <img class="case-shot" src="../assets/seo-lead/ikea-us-lcp-async.png" alt="Performance trace of ikea.com/us/en after switching the banner script to async: LCP at 6691.7 ms on the banner title">
+            <h4>Outcome</h4>
+            <p>The recorded result is the local trace: 12.4s down to 6.7s on that text node, about 46%, plus the spec for inlining or server-rendering the LCP snippet. The document stops at the spec.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="onely">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Troemner: a 2.25MB bundle on the main thread<span class="src-tip-box">C:\Users\aaa\Downloads\PERFORMANCE template.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              PERFORMANCE template.docx, Troemner (Mettler Toledo). Coverage: https://www.troemner.com/wro/all_responsive.js — 2 402 720 байт, из них 2 019 239 не использованы (84%), внутри jQuery. Рядом ruxitagentjs (Dynatrace) 198 273 байт, 67 840 не использованы (34%). В тексте документа агент около 193KB / ~107KB по сети. На HTTP/2 файл имеет смысл резать. Массовый Coverage — Puppeteer, не вкладка на одну страницу. Баннер куки на homepage и двух PDP и есть LCP-элемент; код eco3.cookiepolicy лежит в том же бандле (var eco3 = eco3 ? eco3 : {}). Спека: вынести сниппет из $(document).ready и заинлайнить.
+            -->
+            <p class="task-source">troemner.com · all_responsive.js · Coverage</p>
+            <h4>Context</h4>
+            <p>Troemner is the Mettler Toledo storefront. The homepage and the product templates share one compiled file, <code>https://www.troemner.com/wro/all_responsive.js</code>. It weighs 2.25MB on disk (2,402,720 bytes in Coverage, about 550KB on the wire) and it carries jQuery. A Dynatrace agent, <code>ruxitagentjs</code>, sits beside it at about 193KB, 107KB transferred. Coverage measured that agent at 198,273 bytes.</p>
+            <img class="case-shot" src="../assets/seo-lead/troemner-js-coverage.png" alt="Chrome Coverage: all_responsive.js is 2,402,720 bytes with 2,019,239 unused, 84 percent">
+            <h4>Problem</h4>
+            <p>Coverage on the homepage left 2,019,239 of those bytes unused, 84%. The agent left 67,840 bytes unused, 34%. The file is one parse-and-execute chunk on the main thread. The cookie banner on the homepage and on two product pages is itself the LCP element, and its code (<code>eco3.cookiepolicy</code>, starting <code>var eco3 = eco3 ? eco3 : {}</code>) lives inside the same bundle, behind <code>$(document).ready</code>.</p>
+            <img class="case-shot" src="../assets/seo-lead/troemner-cookie-lcp.png" alt="Troemner homepage on a phone: the cookie banner is the largest element above the fold">
+            <h4>What I did</h4>
+            <ul>
+              <li>Read Coverage on the live homepage, then wrote the bulk version as a Puppeteer pass over the templates, so the unused-byte list is a set of URLs and a file on disk.</li>
+              <li>On HTTP/2 the bundle should be cut into pieces that a page actually runs. One 2.25MB file makes sense only while the site is stuck on HTTP/1.</li>
+              <li>Pulled the cookie snippet out of <code>$(document).ready</code> in the spec and inlined it, so the LCP element can paint before the rest of <code>all_responsive.js</code>.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the spec: split <code>all_responsive.js</code> once the connection can carry more than one file, and ship the cookie banner as inline HTML. The 84% unused figure and the banner-as-LCP screenshot are the baseline.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="onely">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Troemner images: CLS near 0.1, and the LCP must not be lazy<span class="src-tip-box">C:\Users\aaa\Downloads\PERFORMANCE template.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              PERFORMANCE template.docx, картинки Troemner. График CLS, июль 2022: Good 73.49%, p75 0.05, Poor 6.02%, Needs improvement 20.49%. Годом раньше Poor доходил до 41.6% (авг 2021). В тексте шаблона значение «плавает около порога 0.1». PSI: Image elements do not have explicit width and height, примеры /medias/Guides.png, Certificates.png, Accreditations.png. Article https://www.troemner.com/calibration-services — Properly size images. LCP-картинки с lazy, прелоадится не тот кадр. WebP в шаблоне 15–25%, на Troemner Potential Savings больше; спека cwebp или Imagemin и source type=image/webp. Шаблоны: homepage, article, два PDP (/p/80858858, /p/80858057).
+            -->
+            <p class="task-source">troemner.com · homepage · article · two product pages</p>
+            <h4>Context</h4>
+            <p>The image work covers the homepage, the article template (<code>https://www.troemner.com/calibration-services</code>) and two product pages, <code>/p/80858858</code> and <code>/p/80858057</code>. The same templates carry the CLS and the LCP image.</p>
+            <h4>Problem</h4>
+            <p>The CLS chart for July 2022 reads a p75 of 0.05, with 73% of loads in the good bucket. A fifth of loads, 20%, were still in “needs improvement”, and a year earlier the poor bucket had been as high as 42% (August 2021). The template text describes the p75 as floating around the 0.1 line. PageSpeed flags the cause on the page: images such as <code>/medias/Guides.png</code>, <code>Certificates.png</code> and <code>Accreditations.png</code> ship with no <code>width</code> and no <code>height</code>. On the article template Lighthouse adds “Properly size images”. The LCP images are lazy-loaded, and the preload points at a different frame. WebP in the template notes saves 15–25%; the Potential Savings line on Troemner is larger than that.</p>
+            <img class="case-shot" src="../assets/seo-lead/troemner-cls-history.png" alt="CLS history through July 2022: p75 at 0.05, 20 percent of loads still needing improvement">
+            <img class="case-shot" src="../assets/seo-lead/troemner-image-dimensions.png" alt="Lighthouse: image elements on troemner.com do not have explicit width and height">
+            <h4>What I did</h4>
+            <ul>
+              <li>Set <code>width</code> and <code>height</code> on the images in the spec, so the layout reserves the box before the file arrives.</li>
+              <li>Took <code>loading="lazy"</code> off the LCP image and pointed the preload at that same file.</li>
+              <li>Specified WebP through <code>cwebp</code> or Imagemin, with a <code>&lt;source type="image/webp"&gt;</code> beside the existing file.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The spec covers three templates. The July 2022 chart (p75 0.05, 20% still mid-bucket) and the Lighthouse list of images with no dimensions are the baseline the client team was given.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="onely">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Troemner still on HTTP/1, and TTFB sits in front of LCP<span class="src-tip-box">C:\Users\aaa\Downloads\PERFORMANCE template.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              PERFORMANCE template.docx. Troemner на HTTP/1: водопад показывает отдельный connect+ssl почти на каждый файл (www.troemner.com, 1044 ms на документ). Для сравнения в том же шаблоне водопад onely.com на HTTP/2, один коннект. TTFB снят SpeedVitals по Европе: London 336ms, Paris 310, Sweden 360, Finland 317, Belgium 344, Madrid 463, Netherlands 221, Warsaw 4.7s, Frankfurt 167, Ireland 333, Zurich 285, среднее 709ms. PSI 12 Dec 2022. TTFB входит в FCP и LCP и бьёт по краул-бюджету. Спека: CDN с закэшированным HTML, HTTP/2 или 3 с фолбэком на HTTP/1, без Cache-Control: no-store (ломает bfcache). Порог из гайда в шаблоне — 0.8s.
+            -->
+            <p class="task-source">troemner.com · HTTP/1 · TTFB · 12 Dec 2022</p>
+            <h4>Context</h4>
+            <p>Troemner was still speaking HTTP/1. Every stylesheet and script paid for its own connection: the waterfall shows a fresh connect and TLS on file after file, with the document itself at 1,044ms. The same template uses the onely.com waterfall as the picture of the other end, one connection carrying the whole page.</p>
+            <img class="case-shot" src="../assets/seo-lead/troemner-http1-waterfall.png" alt="WebPageTest waterfall for troemner.com on HTTP/1, with a separate connection setup on most files">
+            <h4>Problem</h4>
+            <p>TTFB was read in PageSpeed Insights on 12 Dec 2022 and again in SpeedVitals from Europe. The European average was 709ms, pulled up by Warsaw at 4.7s. Madrid was 463ms, Sweden 360ms, London 336ms, Frankfurt 167ms. The guide figure in the template is 0.8s. That wait is inside FCP and inside LCP, and it spends crawl budget before Googlebot has any HTML to work with. A <code>Cache-Control: no-store</code> on the document would also block the back/forward cache.</p>
+            <img class="case-shot" src="../assets/seo-lead/troemner-ttfb-europe.png" alt="SpeedVitals TTFB from Europe: average 709 ms, Warsaw at 4.7 seconds">
+            <h4>What I did</h4>
+            <ul>
+              <li>Specified HTTP/2, with HTTP/3 as the further step, and an HTTP/1 fallback for clients that cannot speak the newer protocol.</li>
+              <li>Put a CDN in front of the HTML and cache that document. The spec keeps <code>Cache-Control</code> off <code>no-store</code>.</li>
+              <li>Tied the server work to the LCP spec: bytes saved in the bundle do not move the paint while the first byte is still this late.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the protocol and cache spec. The baseline is the HTTP/1 waterfall and the European TTFB table, average 709ms on the day it was measured.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="onely">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">ByOwner: JS inserts force layout, and the LCP image arrives through data-src<span class="src-tip-box">C:\Users\aaa\Downloads\[BO] JS-based content shipments.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              [BO] JS-based content shipments.docx. For sale, Performance, CPU 4x, Fast 3G: длинные Recalculate Style / Layout внутри задачи у DOMContentLoaded. Функция в https://www.byowner.com/public/js/compiled/4e7a2b359e1101bc2730a7a1f62fc060/main_combine.js создаёт div, аппендит в body и потом пишет стили, читая offsetHeight. Похоже на jQuery UI: документ прямо говорит, что мы локализуем место, а патч их библиотеки не обещаем. Правка: все стили до append. На карточке объекта вставка JS (div#midd-container, реклама Jura) даёт Layout Shift score 0.1289, cumulative 0.1708. LCP-картинка приходит как data-src на CloudFront (img.byowner.com/thumb.php), src дописывает скрипт. Класс body.loading проверен: стили совпадают со body, CSSOM на карточке объекта не пересобирается.
+            -->
+            <p class="task-source">byowner.com · for sale · property page</p>
+            <h4>Context</h4>
+            <p>ByOwner renders a lot of the page from JavaScript. The trace is the For sale template, Performance panel, 4× CPU and Fast 3G. A second pass is the single property page, where late inserts also move the layout.</p>
+            <h4>Problem</h4>
+            <p>Around <code>DOMContentLoaded</code> a long task spends its time in Recalculate Style and Layout. The function lives in <code>main_combine.js</code> (<code>https://www.byowner.com/public/js/compiled/4e7a2b359e1101bc2730a7a1f62fc060/main_combine.js</code>). It creates a <code>div</code>, appends it to <code>body</code>, then writes styles and reads <code>offsetHeight</code>. The shape matches jQuery UI. The note in the audit is explicit: this localises the call site. It does not promise a patch of that library. On the property page the same class of insert is a layout shift. One shift, on <code>div#midd-container</code>, scored 0.1289, and the cumulative score on that trace was 0.1708. The LCP image arrives as <code>data-src</code> on CloudFront (<code>img.byowner.com/thumb.php</code>) and a script writes <code>src</code> later, so the largest image is lazy by accident. <code>body.loading</code> was checked separately: its rules match <code>body</code>, so removing the class does not rebuild the CSSOM on that template.</p>
+            <img class="case-shot" src="../assets/seo-lead/byowner-forced-reflow.png" alt="Performance trace of byowner.com/for-sale at 4x CPU and Fast 3G, with forced reflow inside a DOMContentLoaded task">
+            <img class="case-shot" src="../assets/seo-lead/byowner-cls-shift.png" alt="Property page on ByOwner: one layout shift scored 0.1289 after a script inserted the midd-container">
+            <h4>What I did</h4>
+            <ul>
+              <li>Specified the order: set every style on the new node, then append it. The read of <code>offsetHeight</code> happens after the node is in its final shape.</li>
+              <li>Marked the above-the-fold image: <code>src</code> in the HTML, on the CloudFront URL, with no lazy path through <code>data-src</code>.</li>
+              <li>Left <code>body.loading</code> as a checked dead end on the property template, so nobody spends a sprint on a class that does not change the CSSOM.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the call-site spec and the image markup. The traces are the baseline: forced reflow inside the <code>DOMContentLoaded</code> task, and a 0.1289 shift from one inserted node.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="measurement" data-project="onely">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Onely.com: Lighthouse never sees the cookie banner<span class="src-tip-box">C:\Users\aaa\Downloads\Some www.onely.com opportunities regarding web performance.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Some www.onely.com opportunities regarding web performance.docx, автор Roman Kondrashov, февраль 2023. 28 Feb 2023, мобильная главная: Field LCP 2.9s, Lab 1.1s. Cookiebot узнаёт UA Lighthouse, не грузит cc.js и снимает баннер, поэтому PSI, DevTools и WebPageTest измеряют другую страницу. В Performance (4x CPU, Fast 3G) LCP — div#CybotCookiebotDialogBodyContentText, 10619.7 ms. Без троттлинга в тексте около 5s. Локально баннер, вставленный в HTML сразу, а не через GTM, дал примерно 2x по LCP. GTM после согласия. Критический CSS собирался Grunt-плагином и помечен как временный: новая вёрстка требует нового сбора.
+            -->
+            <p class="task-source">onely.com · Cookiebot · 28 Feb 2023</p>
+            <h4>Context</h4>
+            <p>On 28 Feb 2023 the mobile homepage had a field LCP of 2.9s and a lab LCP of 1.1s. The gap is the measurement, before it is the page.</p>
+            <h4>Problem</h4>
+            <p>Cookiebot recognises the Lighthouse user agent, skips <code>cc.js</code> and removes the banner. PageSpeed Insights, the DevTools Lighthouse run and WebPageTest therefore time a page the field user does not get. In the Performance panel, with 4× CPU and Fast 3G, the LCP node is <code>div#CybotCookiebotDialogBodyContentText</code> at 10,620ms. The same trace with throttling off sat around 5s. Lab and field disagree because the lab tools never download the thing that paints.</p>
+            <img class="case-shot" src="../assets/seo-lead/onely-cookiebot-lcp.png" alt="Performance trace of onely.com: the Cookiebot dialog is the LCP element at 10619.7 ms">
+            <h4>What I did</h4>
+            <ul>
+              <li>Loaded Cookiebot in the HTML on a local copy, ahead of GTM, and compared LCP with the production path. The local run was about twice as fast.</li>
+              <li>Specified GTM after consent, so the tag manager is not on the critical path of a banner the user has to see first.</li>
+              <li>Collected critical CSS with the Grunt plugin and marked the file as temporary: a layout change means a new collection, and the file should not be treated as a permanent bundle.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The useful number is the disagreement: field 2.9s, lab 1.1s, Performance panel 10.6s on the banner, and about 2× when the banner is in the HTML. The spec is “measure the page the user gets”.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="onely">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Onely.com: third parties and the wrong preload<span class="src-tip-box">C:\Users\aaa\Downloads\Some www.onely.com opportunities regarding web performance.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Тот же файл, что у Cookiebot. Два лишних GA4 через GTM (тестовые свойства Dominika и Jakub). Во времена UA хватало ещё одного View, без второго скрипта. Summari initPreviews.js — 286KB против jQuery 3.6.3 88KB, исполняется дважды, long task: на трейсе Ai @ initPreviews.js 229.88 ms (self 1.40 ms) на /blog/google-needs-9x-more-time-to-crawl-js-than-html/. KaTeX 0.13.13 под вопросом. YouTube: ленивый iframe в div.videoWrapper; автоматизация wp-content/themes/onely-sage/resources/functions/media/youtube_wrapper.php не работает. На мобильном /services/technical-seo/ прелоадится technical-seo.webp, который виден только от ~1170px. На /blog/ прелоадится не LCP-картинка последнего поста. Три скрипта плагина lazy-load предлагается сменить на loading=lazy.
+            -->
+            <p class="task-source">onely.com · GTM · Summari · preload</p>
+            <h4>Context</h4>
+            <p>The same pass over www.onely.com covered tags, a blog widget and the images the templates preload. The pages in the notes are the homepage, <code>/blog/</code>, a single post, and <code>/services/technical-seo/</code>.</p>
+            <h4>Problem</h4>
+            <p>GTM loaded two extra GA4 properties, the test properties for Dominika and Jakub, on top of the live one. Under Universal Analytics the extra cut was a View, and it did not cost a second script. Summari’s <code>initPreviews.js</code> is 286KB against jQuery 3.6.3 at 88KB. It runs twice and shows up as a long task: on the post about crawl time, <code>Ai</code> inside <code>initPreviews.js</code> took 230ms. KaTeX 0.13.13 is in the same “do we need this” list. YouTube embeds were full iframes. The theme function that was supposed to wrap them, <code>wp-content/themes/onely-sage/resources/functions/media/youtube_wrapper.php</code>, did not. On mobile, <code>/services/technical-seo/</code> preloads <code>technical-seo.webp</code>, a file the layout only shows from about 1170px. <code>/blog/</code> preloads an image that is not the LCP image of the latest post. A lazy-load plugin added three scripts to do what one attribute does.</p>
+            <img class="case-shot" src="../assets/seo-lead/onely-summari-long-task.png" alt="Performance trace: initPreviews.js takes 229.88 ms on an Onely blog post">
+            <img class="case-shot" src="../assets/seo-lead/onely-blog-preload.png" alt="Mobile /blog/ next to the network panel: the preloaded image is not the hero on the phone">
+            <h4>What I did</h4>
+            <ul>
+              <li>Listed the two test GA4 properties for removal from the GTM container, and kept a single live property.</li>
+              <li>Flagged Summari for a load that happens when the widget is on screen, and KaTeX for a page that actually renders math.</li>
+              <li>Specified the YouTube markup by hand: an iframe with <code>loading="lazy"</code> inside <code>div.videoWrapper</code>, since the PHP wrapper did not apply it.</li>
+              <li>Pointed each preload at the image that is the LCP at that viewport, and replaced the lazy-load plugin’s three scripts with <code>loading="lazy"</code> on images below the fold.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is that list: two GA4 properties, a 286KB script that runs twice, a preload aimed at the wrong file, and native lazy-load in place of the plugin. The traces are the baseline. Nothing in the note is a production rollout.</p>
           </div></div>
         </article>
 
