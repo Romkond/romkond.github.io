@@ -196,6 +196,7 @@
             <p class="role-line">constellation.cruises · legend.cruises</p>
             <p>Seasonal event pages on two brands from one engine: locale copy, Core Web Vitals on the landings, and GA4 as the readout. Google Search campaigns for those events were planned against the same measurement. Catalog SEO was lighter here.</p>
             <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-cruises">Technical</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="measurement" data-project-jump="aspose-cruises">Measurement</a>
             </div>
           </article>
@@ -243,12 +244,22 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Источник: Interview 2025 русский.docx. Начинал с технического аудита, анализа семантики и конкуренции, потом стратегия.
-              Переключатель языка оставлял ту же книгу и менял только интерфейс, поэтому в выдаче был не тот язык. Поставили кросс-доменные canonical, убрали ссылки с hreflang. Позже сменили сам переключатель.
-              Мета: React-легаси не даёт обычного управления мета-тегами. Шаблоны изобретали вместе с бэкендом и переводили на другие языки.
+              Interview 2025, Bookmate, problem #1 hreflang. Переключатель языка оставлял ту же книгу и менял поддомен и язык интерфейса. В выдаче русский или нидерландский URL на английскую книгу, азербайджанский URL в английской выдаче был обычным делом. До этого разработчики следовали инструкции Google, она не подошла. Решение: кросс-доменные canonical, снять ссылки с hreflang. Яндекс из-за перелинковки считал прочие языки дублями английского. Позже сменили сам переключатель, чтобы не пушить неканонические локали. Alternate на книгах так и не собрали: слишком сложно связать ту же книгу с родственниками на других языках. Для жанров, витрин и авторов alternate всё ещё нужны.
             -->
             <p class="task-source">Bookmate · hreflang · canonical</p>
-            <p>The language switch kept the book the same and only changed the interface, so the wrong locale kept taking the SERP. The plan covered hreflang, cross-subdomain canonicals, and a later change to the switcher so non-canonical locales stopped being pushed into the index. Meta templates had to be invented with the backend: the SPA had none of the fields a classic CMS gives you, and those templates were localized with the editors.</p>
+            <h4>Context</h4>
+            <p>I joined in 2018 and started with an audit. The site was one book catalog on many subdomains. The language switch was the first thing the audit had to settle, because it decided which URL Google kept.</p>
+            <h4>Problem</h4>
+            <p>Switching language on a book page kept the book and changed two things: the subdomain and the interface. Menus and headings became Polish or Russian. The description stayed the book it already was. Google then returned a Russian or Dutch URL for an English book. An Azerbaijani URL in an English SERP was a common case. The developers had followed Google's hreflang instructions before I arrived, and those instructions did not fit this switch. Yandex went the other way: the same cross-linking made it treat every language except English as a duplicate, so a Russian query came back as an English template with a Russian name glued on the end.</p>
+            <img class="case-shot" src="../assets/seo-lead/bookmate-hreflang.png" alt="Interview notes: the language switch kept the book and only changed the subdomain and the interface">
+            <h4>What I did</h4>
+            <ul>
+              <li>Named a canonical URL for each book and put cross-domain canonical tags on the other locales.</li>
+              <li>Removed the hreflang links that were pointing Google at those locales.</li>
+              <li>Later changed the switch itself, so a click stopped pushing a non-canonical locale into the index.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The site ended that pass with no alternate URLs. Genres, showcases and authors still need them. Mapping a book to the same book in another language was tried and left unfinished: the relatives could not be joined reliably.</p>
           </div></div>
         </article>
 
@@ -259,10 +270,22 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Keyword research и посадочные под найденные ключи, затем правки title и description. Шаблоны меты нужно было переводить. Брифы копирайтерам. Реорганизация меню: одна разводящая страница каталога стала несколькими точками входа.
+              Interview 2025. Keyword research, посадочные под найденные ключи, затем title и description. Обычный шаг занял много сил: у React-приложения нет модулей меты, которые есть у CMS. Шаблоны меты переводили на другие языки. Брифы копирайтерам и поддержка локализаторов есть в списке обязанностей того же интервью. Меню: важные URL в навигацию, на мобайле меню было на JS.
             -->
             <p class="task-source">Bookmate · keyword research · editors</p>
-            <p>Keyword research was mapped onto real landings, then into titles and descriptions. That ordinary step took real effort because meta generation was custom, and the same templates had to be translated for the other locales. Editors got briefs for the copy. The catalog entry points were also rebuilt: one hub became several, so both users and internal links had more than a single door.</p>
+            <h4>Context</h4>
+            <p>After the audit, the ordinary next step was keyword research: find what people search, and make sure a landing exists for it. Titles and descriptions were the first place those keywords had to land.</p>
+            <h4>Problem</h4>
+            <p>The site had none of the meta modules a CMS gives you. Every title pattern had to be invented with the backend, and the same pattern had to be translated for the other locales. A menu written in JavaScript, especially the mobile one, also kept important URLs out of the crawlable navigation.</p>
+            <img class="case-shot" src="../assets/seo-lead/bookmate-keyword-landings.png" alt="Interview notes: keyword research went into titles and descriptions, and the meta templates had to be translated">
+            <h4>What I did</h4>
+            <ul>
+              <li>Mapped the research onto real landings, then into title and description templates.</li>
+              <li>Wrote briefs for the editors and sat with the localizers on the translated versions of those templates.</li>
+              <li>Put the important section URLs into the navigation as links, so the menu was a crawl path and not only a script.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The recorded result is those templates, localized with the editors, and the important section URLs placed in the navigation as links.</p>
           </div></div>
         </article>
 
@@ -273,11 +296,23 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Meta Tags Tips for Translators. Памятка локализаторам. Прямой перевод, ближе к оригиналу. Ориентир до 60 символов, потолок выдачи около 600 пикселей.
-              Русский title библиотеки в сербском и немецком почти удвоился, потому что английский перевод уже раздул смысл. Написание ebook, не e-book.
+              Meta Tags Tips for Translators. Ориентир до 60 символов, потолок выдачи около 600 пикселей. Кейс библиотеки: русский title почти удвоился в сербском и немецком, потому что английский перевод уже раздул смысл. Написание ebook, не e-book.
             -->
             <p class="task-source">Bookmate · localizers</p>
-            <p>Localizers got a written rule for meta, not a tone of voice. Stay close to the source. A short Russian library title nearly doubled in Serbian and German once the English version added a sentence, so those titles no longer fit the snippet. The same note fixed the spelling the templates should use: ebook, not e-book.</p>
+            <h4>Context</h4>
+            <p>Localizers were translating the meta templates from the step above. They needed a written rule, not a tone of voice.</p>
+            <h4>Problem</h4>
+            <p>Google shows about the first 50–60 characters of a title, and the pixel ceiling in the note is about 600. A short Russian library title was translated loosely into English, and the Serbian and German versions then nearly doubled. The snippet could no longer hold them. The same templates also mixed <code>ebook</code> and <code>e-book</code>, which the note treats as different queries.</p>
+            <img class="case-shot" src="../assets/seo-lead/bookmate-meta-length.png" alt="Translator note: a short Russian library title nearly doubled in Serbian and German">
+            <img class="case-shot" src="../assets/seo-lead/bookmate-meta-ebook.png" alt="Translator note: write ebook, not e-book">
+            <h4>What I did</h4>
+            <ul>
+              <li>Told translators to stay close to the source. A translation that adds a sentence makes the title too long.</li>
+              <li>Set the working length at under 60 characters, with the 600-pixel ceiling called out as the reason there is no hard character limit.</li>
+              <li>Fixed the spelling the templates should use: <code>ebook</code>, not <code>e-book</code>.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the memo. The library title is the case that prompted it. The note stops at the rule.</p>
           </div></div>
         </article>
 
@@ -288,11 +323,22 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              28.04.2020-28.04.2021: на URL с /quotes пришло 2 033 623 пользователя из поиска, 21,5% органики за год. Уже закрыты «автор + книга + цитаты». Не закрыты «автор + цитаты», рубрики и «цитаты из книг». Трафик низкоконверсионный.
+              28.04.2020–28.04.2021: на URL с /quotes пришло 2 033 623 пользователя из поиска, 21,5% органики за год при 9 415 129 пользователях органики. Уже закрыты «автор + книга + цитаты». Не закрыты «автор + цитаты», рубрики и «цитаты из книг». Посадочные: цитаты автора и листинг, отранжированные по лайкам. Трафик низкоконверсионный.
             -->
             <p class="task-source">Bookmate · /quotes · 21.5% of a year's organic users</p>
+            <h4>Context</h4>
+            <p>From 28 April 2020 to 28 April 2021, URLs containing <code>/quotes</code> brought 2,033,623 users from search. That was 21.5% of the year's organic users, 9,415,129.</p>
+            <img class="case-shot" src="../assets/seo-lead/bookmate-quotes-stat.png" alt="Confluence note: quote URLs brought 2,033,623 search users in a year, 21.5 percent of organic">
+            <h4>Problem</h4>
+            <p>Those pages only matched "author + book + quotes". Wider demand had no URL: an author's quotes, a topic such as love, and quotes from books in general.</p>
             <img class="case-shot" src="../assets/seo-lead/quotes-keywords.png" alt="Keyword Planner demand for quote queries such as quotes about meaning, life, and love">
-            <p>Pages with /quotes already took 2,033,623 search users in a year, 21.5% of organic. They only matched "author + book + quotes". Wider demand had no URL: an author's quotes, a topic such as love, and quotes from books in general. The spec was those landings, ranked by likes. The traffic converts poorly. The point was coverage and mentions.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Specified a child page per author, with quotes from that author's books ranked by likes.</li>
+              <li>Specified the same pattern for a topic and for a general listing of quotes, again ranked by likes.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is those landings. The note says the traffic converts poorly. The point of the spec was coverage and mentions, on top of a section that already held a fifth of organic users.</p>
           </div></div>
         </article>
 
@@ -306,8 +352,19 @@
               Витрины и каталоги почти не в топе: около 28 пользователей в день, примерно 0,07% трафика. Два типа посадочных под похожие ключи. Теги на книгах вели на каталог. ТЗ: витрина у каждого топика, ссылки из книг только на витрины, часть полного списка книг в конце витрины.
             -->
             <p class="task-source">Bookmate · topics · ~28 users a day</p>
+            <h4>Context</h4>
+            <p>Topics were the genre layer: a showcase of curated books, and a catalog that listed the topic's books. Together they were about 28 users a day, roughly 0.07% of traffic.</p>
+            <h4>Problem</h4>
+            <p>The showcase and the catalog were two landings for the same keywords, and neither reached the top. Tags on a book page pointed at the thin catalog. The showcase that was supposed to rank had a handful of books, no text, and a breadcrumb that linked back to itself.</p>
             <img class="case-shot" src="../assets/seo-lead/topic-breadcrumb.png" alt="A topic page whose breadcrumb links back to itself instead of to the showcase">
-            <p>Topic showcases and topic catalogs were two landings for the same keywords, and neither reached the top. Book-page tags pointed at the thin catalog. The showcase that was supposed to rank had a handful of books and no text. The spec was one showcase per topic, in-book links only to that showcase, and a real list of the topic's books under the curated rows.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Specified one showcase per topic as the URL that should rank.</li>
+              <li>Pointed in-book tags only at that showcase.</li>
+              <li>Put a real list of the topic's books under the curated rows.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is that spec. The baseline in the note is the 28 users a day and the breadcrumb that never left the page.</p>
           </div></div>
         </article>
 
@@ -321,8 +378,19 @@
               Current Spanish SEO, Apr 2021, Audiolibros. «Leer libros» закрыт бесплатными страницами с большим ссылочным профилем. Рабочий короткий ключ: audiolibros. В Испании доступно 12734 из 15011 аудиокниг испанской карты. Недоступные предлагалось убрать из HTML и XML. BMO-503.
             -->
             <p class="task-source">Bookmate · es.bookmate.com/audiobooks</p>
+            <h4>Context</h4>
+            <p>The April 2021 Spanish plan looked at the head of the market and at the audiobook catalog on <code>es.bookmate.com</code>.</p>
+            <h4>Problem</h4>
+            <p>"Leer libros" was a SERP of free-download sites with far more referring domains than es.bookmate.com. Pushing that head term would have meant out-linking a page that did not match the supply.</p>
             <img class="case-shot" src="../assets/seo-lead/leer-libros-serp.png" alt="SERP for leer libros, dominated by free-download pages with large link profiles">
-            <p>"Leer libros" was a SERP of free-download sites with far more referring domains than es.bookmate.com, so that head term was left alone. Audiobooks was the short keyword that could move. Before any push, the landing was checked for real supply: 12,734 of 15,011 Spanish audiobooks were available in Spain. Titles that were not available were a crawl cut, not a page to promote.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Left "leer libros" alone and took audiobooks as the short keyword that could move.</li>
+              <li>Checked supply before any push: 12,734 of 15,011 Spanish audiobooks were available in Spain.</li>
+              <li>Specified the unavailable titles as a crawl cut, out of the HTML and out of the XML sitemaps. Ticket BMO-503.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The decision is the keyword and the cut. Titles that were not available in Spain were a crawl problem, not a page to promote.</p>
           </div></div>
         </article>
 
@@ -333,10 +401,100 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Настройка переезда с ru.bookmate.com на bookmate.ru. Задача FRNT-964. 301 на тот же объект, canonical со старого на новый, смена адреса в GSC и Яндексе. Просадка 1-2 месяца, до полугода. ИКС 2730, в поиске Яндекса около 2,8 млн страниц.
+              Настройка переезда с ru.bookmate.com на bookmate.ru. Задача FRNT-964. 301 на тот же объект, canonical со старого на новый, смена адреса в GSC и Яндексе. Просадка 1-2 месяца, до полугода. ИКС 2730 (общий для поддоменов), страниц в поиске Яндекса 2 801 033. Переезд противоречит плану собрать языки в папки на одном домене.
             -->
             <p class="task-source">Bookmate · ru.bookmate.com to bookmate.ru</p>
-            <p>Every old URL had to 301 to the same book, shelf, author, or topic on the new host, with canonicals pointing forward and the change of address filed in Search Console and Yandex Webmaster. A dip of one to six months was part of the plan. The move also pulled against gathering every language as folders on one domain, and the spec said so.</p>
+            <h4>Context</h4>
+            <p>The Russian catalog was moving from <code>ru.bookmate.com</code> to <code>bookmate.ru</code>. Ticket FRNT-964. Yandex reported an IKS of 2,730 for the subdomains together, and about 2.8 million pages in the index.</p>
+            <h4>Problem</h4>
+            <p>A host change drops the accumulated equity if the old URL does not answer 301 to the same book, shelf, author or topic. A move into a national domain also pulls against the other plan, which was to gather every language as folders on one domain so the links would sit on a single host.</p>
+            <img class="case-shot" src="../assets/seo-lead/bookmate-move-301.png" alt="Move spec: every ru.bookmate.com URL 301s to the same object on bookmate.ru, with canonicals pointing forward">
+            <h4>What I did</h4>
+            <ul>
+              <li>Specified a server-side 301 from each old URL to the same object on the new host, and a canonical on the old page pointing forward.</li>
+              <li>Filed the change of address in Search Console and Yandex Webmaster, and kept XML sitemaps on the new host.</li>
+              <li>Wrote the robots.txt split: the new host keeps the old rules with a new sitemap, and the old host keeps the Yandex directives.</li>
+              <li>Put the contradiction with the subfolder plan in the same note, so the move was not read as a quiet reversal of it.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The spec expects a dip in Russian traffic, in both Yandex and Google, for one to two months and up to half a year. The same note says a <code>.ru</code> host can help in Yandex once that dip is over. The deliverable is the redirect map and that warning.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Crawl budget and UGC noise<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx<br>c:\xampp\htdocs\myown\tools\resume\SOURCES.md</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Interview 2025, Bookmate, problem #2. Мусорные UGC-страницы сняты с sitemap. Соцконтент (единичные цитаты и отзывы) спрятан за регвол, ссылки заменены на чистый JS без a href. Индексация важных страниц улучшилась, скорость пострадала. Процент ~50% в интервью не назван: он из канона SOURCES.md. Бэкенд ещё должен был автоматически вычищать мусорные книги и авторов.
+            -->
+            <p class="task-source">Bookmate · sitemaps · reg-wall · ~2–4M URLs</p>
+            <h4>Context</h4>
+            <p>Book descriptions were mostly not unique, and a lot of pages had almost no text. On a catalog of 2–4 million URLs that shows up as one pile: discovered or crawled, and not indexed.</p>
+            <h4>Problem</h4>
+            <p>The largest share of that pile was garbage pages generated by users. Social content sat in the same crawl: single quotes, single reviews. Googlebot was spending the crawl on dead ends. Trash books and authors were still in the sitemaps, waiting on the backend to exclude them automatically.</p>
+            <img class="case-shot" src="../assets/seo-lead/bookmate-ugc.png" alt="Interview notes: user-generated garbage left the sitemaps, and social quotes moved behind a reg-wall">
+            <h4>What I did</h4>
+            <ul>
+              <li>Found the garbage URLs and removed them from the sitemaps.</li>
+              <li>Hid links to social quotes and reviews behind the registration wall, and replaced the crawlable <code>href</code> with JavaScript.</li>
+              <li>Left the automatic exclusion of trash books and authors as a backend task, because a one-off sitemap edit would not hold.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The interview records that indexing of the important pages improved, and that the same cut hurt page speed. The resume canon puts the indexing gain at about 50%. The note also says the team wanted to do the reg-wall cut again.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">JS lists, pagination, and tab content<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Interview 2025, Bookmate, problem #4. Бесконечный скролл и кнопка «ещё» на списках книг автора — не ссылка. Частично заменены на офсетную пагинацию, не везде. Аккордеон и табы: в 2019 Google сказал, что индексирует такой контент; проверка копированием текста из таба в поиск ничего не нашла.
+            -->
+            <p class="task-source">Bookmate · React · lists · tabs</p>
+            <h4>Context</h4>
+            <p>Lists such as an author's books loaded the next page by scrolling, or by a button. Tabs and accordions held content that was supposed to be in the index. The stack was a React hybrid, server-rendered and then taken over by the client.</p>
+            <h4>Problem</h4>
+            <p>The scroll and the button were not links, so the next page of books was not a URL Google could crawl. Around 2019 Google said accordion and toggle content was fine to index. A check on one of the sites copied text out of a tab and could not find it in Google.</p>
+            <img class="case-shot" src="../assets/seo-lead/bookmate-pagination.png" alt="Interview notes: continuous scroll and the load-more button were replaced in part with offset pagination">
+            <h4>What I did</h4>
+            <ul>
+              <li>Replaced part of the infinite scroll with offset pagination, so the next page of a list was a URL.</li>
+              <li>Left the lists that were still on the button as an open item. The interview says the replacement was partial.</li>
+              <li>Wrote down the tab check, so a later claim that Google "handles JS" had a counter-example from the same catalog.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The recorded result is a partial move to offset pagination. The tab content stayed a known hole. The mobile menu, which hid links the same way, is the separate task on keyword landings.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="specs" data-project="bookmate">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Release checks and email alerts<span class="src-tip-box">c:\xampp\htdocs\myown\posts\job-voprosy-otvety-seo.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              job-voprosy-otvety-seo.html, раздел про регрессии. После релиза: выборка URL по типам страниц, паттерны robots.txt / meta robots, canonical, HTTP-коды. При сбое — email. Спеку писал SEO, краулер собирала разработка. Это не CI на стейджинге. Предрелизной проверки на стейджинге не было — это слой, который стоило поставить первым вместе с QA.
+            -->
+            <p class="task-source">Bookmate · post-release · page-type samples</p>
+            <h4>Context</h4>
+            <p>The catalog shipped often enough that a template bug could put the wrong robots rule, the wrong canonical, or a soft 404 on every URL of a page type.</p>
+            <h4>Problem</h4>
+            <p>Nobody was sampling those URLs after a release. A bad canonical or a status-code tour of the catalog would sit in production until Search Console noticed.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Specified a sample of URLs per page type, checked after release: <code>robots.txt</code> and meta robots, canonical generation, and HTTP status codes.</li>
+              <li>Handed the crawler to engineering. A failed pattern emailed the team.</li>
+              <li>Marked the missing piece in the same note: the same checks did not run on staging before the release.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the production check and the alert. It was a monitor after ship, not a gate in CI. The staging pre-check is the layer the note says should have come first, next to a QA partner.</p>
           </div></div>
         </article>
 
@@ -1018,15 +1176,27 @@
 
         <article class="task" data-category="technical" data-project="aspose-vintnerize">
           <button class="task-toggle" type="button" aria-expanded="false">
-            <span class="task-meta src-tip">Commercial pages vs guides<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\1- SEO Master Doc _ Vintnerize.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Fast filters.docx</span></span>
+            <span class="task-meta src-tip">Commercial pages vs guides<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Requirements to page templates\1 - Page templates.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Fast filters.docx</span></span>
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Master Doc: коммерческие каталоги и вики/хабы не смешивать. Fast filters.docx: кнопки-ссылки на соседний каталог, на каталогах первого уровня и только на другие классы фильтров.
+              1 - Page templates.docx, Dec 2024. PLP = commercial listing, интент покупки (buy, price, under $n). Wiki-page = справочная информация и короткие подборки, информационный интент. Hub = список PLP, пример /wine-regions. Для запроса без явного интента («red wine») в выдаче живут оба типа, поэтому нужны оба URL. Fast filters.docx: на каталоге 1-го уровня все фильтры — ссылки, 5 пар; на 2+ фильтры ссылками не являются. Только фильтры с ненулевым числом товаров. 3+ не канонические.
             -->
             <p class="task-source">Vintnerize · PLP · PDP · hub · wiki</p>
-            <p>Each intent got its own template. Commercial product lists stayed under the catalog. Grapes, countries, regions, and pairings lived on wiki and hub URLs, so "italian wine" and "buy italian wine" were not fighting on one address. Navigation, breadcrumbs, and fast filters were part of that plan: on first-level catalogs the filter chips are real links, and only for facets that actually have products.</p>
+            <h4>Context</h4>
+            <p>Vintnerize needed one template per intent before anyone wrote a title. A query like "red wine" has no marker on it, and the SERP already mixes catalogs and guides.</p>
+            <h4>Problem</h4>
+            <p>"Italian wine" and "buy Italian wine" on one address would make the two intents fight. Filter chips had the same risk one level down: a chip that is a link creates a URL, and a URL with no products, or a third facet on top of two, is a page the crawl should not keep.</p>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-templates.png" alt="Page-templates note: a category page is the commercial listing, a wiki page is the informational one">
+            <h4>What I did</h4>
+            <ul>
+              <li>Split the templates. A category page (PLP) is the commercial listing, reached from the menu or from a filter, and it targets queries with a buy, a price, or a ceiling. A wiki page holds the reference text and a short selection of wines. A hub page lists PLPs, for example <code>/wine-regions</code>.</li>
+              <li>On a first-level catalog, the fast-filter chips are real links, five pairs, and only for facets that have products. On level 2 and deeper the same chips are buttons, not links, because those combinations are not the canonical URLs.</li>
+            </ul>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-filter-rule.png" alt="Fast-filters spec: chips are links on a first-level catalog and buttons from level two down">
+            <h4>Outcome</h4>
+            <p>The deliverable is the template map and the link rule. Breadcrumbs and the filter bar follow the same split. The notes stop at the spec.</p>
           </div></div>
         </article>
 
@@ -1037,10 +1207,23 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Семантическое ядро в Key Collector. SERPs and Competitors, Mar-Apr 2025: выборка товаров, индексация URL, конкуренты. Проценты CTR конкурентов в задачу не брались. Спрос перед вычищением категорий: Google Volume / Keyword Planner плюс счётчики Screaming Frog.
+              Семантическое ядро в Key Collector, ссылка из Master Doc. SERPs and Competitors, Mar-Apr 2025: выборка 10К товаров по заголовкам, проиндексировано 3.4К URL. В ТОП-10 products.vintnerize.com — 1079 позиций (146 в ТОП-3, 484 в ТОП-5), седьмая строка; wine-searcher.com — 9320. Из 145 ключей, где мы в ТОП-3, у 144 частотность ниже измеримой. Спрос перед приоритетом краула: Google Volume / Keyword Planner плюс счётчики Screaming Frog.
             -->
-            <p class="task-source">Vintnerize · Key Collector · SERP</p>
-            <p>The core lived in Key Collector. SERP and competitor reviews decided which queries the templates should own. A URL earned crawl priority only after a demand check, so deep catalog pages in new locales were not treated as equal to the head terms. Screaming Frog counts (pages, inlinks, outlinks) were the other half of that decision.</p>
+            <p class="task-source">Vintnerize · Key Collector · SERP · Mar–Apr 2025</p>
+            <h4>Context</h4>
+            <p>The core lived in Key Collector. In March–April 2025 a SERP pass took 10,000 products, used the titles as the keywords, and checked whether the matching URLs were indexed. 3,400 of them were.</p>
+            <h4>Problem</h4>
+            <p>On that product set, products.vintnerize.com sat seventh by top-10 count: 1,079 positions, 146 of them in the top 3 and 484 in the top 5. Wine-searcher.com had 9,320. The rankings did not turn into demand. Of 145 keywords where Vintnerize was already in the top 3, 144 sat below a measurable search volume.</p>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-serp-top10.png" alt="Top-10 counts, March–April 2025: products.vintnerize.com at 1,079 positions, seventh, behind wine-searcher.com at 9,320">
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-serp-volume.png" alt="Ahrefs sheet of 145 product keywords where Vintnerize ranked in the top 3, titled SV 0">
+            <h4>What I did</h4>
+            <ul>
+              <li>Used the SERP and the competitor list to decide which queries a template should own, and which rankings were a position with no query behind them.</li>
+              <li>Gave a URL crawl priority only after a demand check, so a deep catalog page in a new locale was not treated as equal to a head term.</li>
+              <li>Kept Screaming Frog counts (pages, inlinks, outlinks) as the other half of that decision.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the priority rule. The baseline is the March–April 2025 read: seventh by positions, and 144 of 145 top-3 product keywords with no measurable volume.</p>
           </div></div>
         </article>
 
@@ -1051,10 +1234,23 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              ТЗ разработке: hub, PDP, PLP, article, wiki региона и pairing. Описания пишет модель из полей каталога, потом проверка ловит галлюцинации. Факторы упоминания в ответе модели: mentions, качество контента, техническая доступность. Чужие проценты из статьи в задачу не брались.
+              ТЗ разработке: hub, PDP, PLP, article, wiki региона и pairing. Описания пишет модель из полей каталога. Fact-checking for body descriptions: на 10 записях Aglianico проблемы у 8. Флаг overwritten врёт в обе стороны. t0 исправил 29 из 50, t1 — 43 из 50. Вынесено в два запроса. Бленды исключать из дампа. Промпт: до 75 слов, grape + region + country. Факторы упоминания в ответе модели вынесены в отдельную заметку: mentions, качество контента, техническая доступность.
             -->
             <p class="task-source">Vintnerize · hub · wiki · PLP · PDP</p>
-            <p>Developers got requirements for hub, wiki, product-list, and product templates: what the page is for, which links stay crawlable, and how commercial and guide URLs stay apart. Product and vintage descriptions were written by an LLM from catalog fields, then fact-checked against those fields before publish. The same work included a note on what gets a page mentioned in an LLM answer: mentions, content quality, and whether the page is technically reachable.</p>
+            <h4>Context</h4>
+            <p>Developers got requirements for hub, wiki, product-list and product templates: what the page is for, which links stay crawlable, and how a commercial URL stays apart from a guide. Body copy for a grape in a region was then written by a model from the catalog fields, up to 75 words.</p>
+            <h4>Problem</h4>
+            <p>The model paired grapes with regions where they are not grown. On one pass, 8 of 10 Aglianico records had that kind of error. Aglianico del Vulture came back as a region when it is a style. The overwritten flag was not a check: a row could say "no" after the text had changed, and "yes" when it had not. Temperature 0 rewrote 29 of 50 texts, temperature 1 rewrote 43 of 50, and a single request could not write at one temperature and check at the other.</p>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-factcheck.png" alt="Fact-check sheet: raw description, corrected description, and an overwritten flag that does not match the edit">
+            <h4>What I did</h4>
+            <ul>
+              <li>Split the call. One request writes the text. A second request fact-checks geography, grape origin and history, and returns the raw text, the corrected text, and a flag.</li>
+              <li>Compared the two texts in Python, because the flag on its own was not evidence.</li>
+              <li>Checked, before writing, whether the grape is typical for the region and whether the database has wines from that grape alone. Blends come out of the dump, so a blend does not get a single-grape description.</li>
+              <li>Kept a separate note on what gets a page mentioned in a model's answer: mentions, content quality, and whether the page is technically reachable.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the two-step check and the template requirements. The baseline is the sheet: 8 of 10 Aglianico records needed a correction, and the flag column could not be trusted without a diff.</p>
           </div></div>
         </article>
 
@@ -1065,10 +1261,76 @@
           </button>
           <div class="task-body"><div class="task-body-inner">
             <!--
-              Pages and links - Optimize the Crawl Budget.docx (VINT-1394, Oct 2025). Винтажи: 28% типов страниц и 26% outlinks, входящих HTML-ссылок после Angular нет, убрать из XML-карт первыми. Пагинацию по цене, году и pairing закрыть в robots.txt. Вместе около 54% страниц. На закрытые страницы noindex не ставить.
+              Pages and links - Optimize the Crawl Budget.docx, RK, Oct 2025, VINT-1394. HTML 2xx: 271K страниц, 25M inlinks, 25.3M outlinks. Винтажи: 74.7K (28%) страниц, 0 HTML inlinks, 6.6M outlinks (26%). Пагинация 1d/2d: 105K (39%), 10.5M outlinks (42%). Запрет пагинации price/year/pairing. Первые страницы остаются. На закрытые страницы noindex не ставить, только robots.txt. Пункты 1 и 2: 54% страниц, 6% Unique Inlinks, более 50% Outlinks.
             -->
             <p class="task-source">Vintnerize · ~270K URLs · vintages · pagination</p>
-            <p>Vintages were a large share of page types and outlinks and had no HTML inlinks after the move to Angular, so they came out of the XML sitemaps first. Thin filter pagination (price, year, pairing) was limited in robots.txt. Page 1 of each product list stayed crawlable. The combined cut was aimed at about half the pages and more than half the outlinks.</p>
+            <h4>Context</h4>
+            <p>October 2025, ticket VINT-1394. The question was how much crawl budget a cut would return on products.vintnerize.com. The crawl of HTML pages answering 2xx counted 271K URLs, 25M unique inlinks and 25.3M unique outlinks.</p>
+            <h4>Problem</h4>
+            <p>Vintages were 74.7K URLs, 28% of page types, with 6.6M outlinks (26%) and zero HTML inlinks after the move to Angular. Pagination of the first- and second-level catalogs was another 105K URLs (39%) and 10.5M outlinks (42%). Price, year and pairing pagination were the thin part of that set.</p>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-crawl-table.png" alt="Screaming Frog counts: 271 thousand HTML URLs, vintages at 74.7 thousand with zero inlinks">
+            <h4>What I did</h4>
+            <ul>
+              <li>Took vintages out of the XML sitemaps first. The note records the cost: a year-specific URL can outrank the product URL in the SERP.</li>
+              <li>Disallowed pagination only, for price, year and pairing: <code>*/wines/price-*?*</code>, <code>*/wines/year-*?*</code>, <code>*/wines/pairing-*?*</code>. Page 1 of each list stays crawlable.</li>
+              <li>Left <code>noindex</code> off those URLs. The block is <code>robots.txt</code> alone, so a URL that later turns out to matter can still be indexed if something links to it.</li>
+            </ul>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-crawl-rules.png" alt="Crawl-budget spec: disallow pagination for price, year and pairing, and leave the first page open">
+            <h4>Outcome</h4>
+            <p>The two cuts were counted before they were run: about 54% of pages, 6% of unique inlinks, and more than half of the outlinks. The deliverable is that count and the rules. The document is the brief for the experiment.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-vintnerize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Origin LCP regressed, and the heavy image is the suspect<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Page Speed (Performance)\Find the reasons for the LCP drop.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Find the reasons for the LCP drop.docx. Падение CrUX origin между 14.06 и 11.07. На 2025-08-01 p75 LCP 3216 ms, loading regressing, CLS 0.01. Однозначной причины нет: топ-10 стран — Северная Америка и Европа, полевых данных по URL нет. Кандидат: картинка 357x500 на /wines/region-chianti, 160 КБ, жмётся до 16 КБ. Холодный заход (SW выгружен, no cache) — LCP почти 5 с. Картинка 223x800 / 23 КБ на /wines/color-red — LCP 1 с, основное время в Resource load duration. На продукте ruffino-chianti та же картина, на leoville с нормальным файлом лучше. Chrome Lighthouse проблему не видит, PSI видит; на втором примере LCP у PSI — это h1, не картинка.
+            -->
+            <p class="task-source">products.vintnerize.com · CrUX origin · Jun–Aug 2025</p>
+            <h4>Context</h4>
+            <p>The origin's field LCP started falling between 14 June and 11 July. By 1 August 2025 the CrUX summary for all devices showed loading as "needs improvement" and regressing. The p75 LCP on that read was 3,216ms. CLS stayed at 0.01.</p>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-lcp-crux.png" alt="CrUX origin summary for products.vintnerize.com on 1 August 2025: LCP p75 at 3216 ms and loading regressing">
+            <h4>Problem</h4>
+            <p>Lab runs did not hand over one cause. The top ten countries were North America and Western Europe, so the dip was not a wave of users on a bad connection. There was no field breakdown by URL. Chrome's built-in Lighthouse did not flag the pages that PageSpeed Insights did.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Compared a heavy file with a lean one. On <code>/wines/region-chianti</code> a 357×500 image weighed 160KB and could be compressed to about 16KB. A cold load, service worker cleared and cache off, put LCP at almost 5 seconds.</li>
+              <li>On <code>/wines/color-red</code> a 223×800 image at 23KB painted in 1 second, and the trace spent that time in resource load duration.</li>
+              <li>Repeated the pair on products: <code>/wine/ruffino-chianti</code> against a product whose image was a normal size. On the heavy product, PSI's LCP node was the <code>h1</code>, not the image.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The note does not name a single cause. The candidate it leaves is the oversized image, with the 5-second cold load against the 1-second lean load as the comparison, and the CrUX origin chart as the field baseline.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-vintnerize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Pre-prod audit: canonical, render, and the URLs left behind<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Texts for wiki-pages\images\New Product page_s pre-prod mini-audit.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              New Product page's pre-prod mini-audit, Roman K., 20 Jun 2025. Very High: rel=canonical на QA не отрабатывает, в href остаётся ?efef= и страница каноникалит сама на себя. Fixed 07.07.2025. High: клик Wine в крошках не дорендеривает /wines. Fixed. Title продукта без Wine, спека {product_name} Wine | Vintnerize. 16.07.2025: два URL macedonia-or-macedonia, пачка 4xx после склейки слагов (honshu_nagano, tempranillo+winery, merlot+winery, shiraz/andalucia vs andalusia, cabernet_syrah). 6852 страницы не вошли в sitemap. Часть 4xx — картинки со спецсимволами в имени. Канонические имена регионов то английские (Andalusia), то родные (Lombardia / Lombardy).
+            -->
+            <p class="task-source">products.vintnerize.com · QA · 20 Jun 2025</p>
+            <h4>Context</h4>
+            <p>A new product template was on QA at <code>products.qa.vintnerize.com</code> before the winedata catalog finished moving. The pass on 20 June 2025 was the gate.</p>
+            <h4>Problem</h4>
+            <p>The highest item was <code>rel=canonical</code>. On a product URL the canonical kept a junk query, <code>?efef=</code>, and pointed at that same QA URL, so the page declared itself canonical with the parameter still attached. Next to it: the Wine breadcrumb did not finish rendering <code>/wines</code>, the product title had lost the word Wine, and a later crawl found two Macedonia URLs (<code>country-macedonia-or-macedonia</code>), a set of 4xx after slug merges, and 6,852 pages missing from the sitemap.</p>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-canonical-qa.png" alt="QA product page whose canonical keeps the query string and points at itself">
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-sitemap-gap.png" alt="A list of products.vintnerize.com URLs that the pre-prod note says were missing from the sitemap">
+            <h4>What I did</h4>
+            <ul>
+              <li>Filed the canonical as Very High. The note marks it fixed on 7 July 2025. The breadcrumb render is marked fixed in the same update.</li>
+              <li>Specified the product title as <code>{product_name} Wine | Vintnerize</code>, and one shared alt for the producer image (<code>cellar</code>) and the grape image (<code>grape</code>), so the same file does not collect a different alt on every page.</li>
+              <li>Listed the 4xx with the URL that replaced them, including the Macedonia pair and the Andalusia / Andalucia split, and pointed the sitemap gap at a fresh XML map.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>Two items are marked fixed in the note: the canonical, on 7 July 2025, and the <code>/wines</code> render. The 6,852 URLs missing from the sitemap and the slug-merge 4xx are the list that was handed on, not a second sign-off.</p>
           </div></div>
         </article>
 
@@ -1082,7 +1344,91 @@
               Semiannual Review, Jan 2026. С октября 2025: страницы, локализация, GA4 и события Tixtree, кампании Meta и Google Ads. Сделано: локали DE, FR, RU и починка статического рендера страниц событий. Keyword research и hreflang на sui/constellation в том файле в списке того, что не успели, поэтому здесь их нет. CTR кампаний в органическую задачу не переносился.
             -->
             <p class="task-source">constellation.cruises · legend.cruises · GA4</p>
-            <p>Seasonal event pages on two brands from one engine: locale copy in German, French, and Russian, Core Web Vitals on the landings, and GA4 as the readout. Google Search campaigns for those events were planned, keyed, and read against the same measurement. Catalog SEO was lighter here. The relevant piece is landings, locale briefs, and whether paid and organic were looking at the same conversions.</p>
+            <h4>Context</h4>
+            <p>From October 2025 the cruise work was seasonal event pages on two brands that share one engine. Catalog SEO was the lighter part of the job. The readout was GA4, next to the pages and the locale copy.</p>
+            <h4>Problem</h4>
+            <p>Paid search for those events and the organic landing had to be read against the same conversions. A campaign number that lived only in an ads account, and a landing whose static render was broken, would not answer whether the page was working.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Shipped locale copy in German, French, and Russian, and fixed the static render of the event pages.</li>
+              <li>Planned and keyed the Google Search campaigns for those events, and read them in the same GA4 view as the landings.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The semiannual note records the locales and the render fix as done. Keyword research and hreflang for those brands are in the same file as work that did not get done, so they are not part of this result.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-cruises">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">legend.cruises from the constellation engine<span class="src-tip-box">C:\Users\aaa\Documents\romkond.github.io\martech-ai-engineer\index.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Карточка technical-seo и задача на martech-странице, март–июнь 2026. Второй бренд на том же Next.js static export: своя навигация, тема, тексты ивентов. Тот же ackuire.events и GA4-first путь, что у constellation. Старый legendcruises.com.au учитывался в позиционировании, не как отдельный переезд с цифрами.
+            -->
+            <p class="task-source">legend.cruises · constellation.cruises · Mar–Jun 2026</p>
+            <h4>Context</h4>
+            <p>Boatize needed a second live brand. The engine already existed: constellation.cruises, a Next.js static export, with its own i18n, deploy, ticketing, and measurement.</p>
+            <h4>Problem</h4>
+            <p>A straight copy would have shipped constellation's navigation, copy, and tickets under the Legend name. Legend also had to carry the older legendcruises.com.au positioning into the new event pages.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Cloned the engine in late March: local nav and footer, theme, assets, and type, so Legend did not inherit constellation's toolkit chrome.</li>
+              <li>Rewrote the public and event pages (Vivid, Boxing Day, Australia Day, NYE, corporate) with Legend copy and media.</li>
+              <li>Kept the same ackuire.events checkout, the same GA4-first measurement, and the same deploy path as constellation.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A second production brand on the shared engine, with its own pages and the same ticketing and measurement path. The launch window in the notes is March to June 2026.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-cruises">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">WebP, srcset, and tab-lazy booking widgets<span class="src-tip-box">C:\Users\aaa\Documents\romkond.github.io\martech-ai-engineer\index.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Та же martech-задача и карточка technical-seo. Google Ads сажает на тяжёлые ивент-страницы: герой и несколько вкладок, в каждой iframe бронирования. Пайплайн WebP/srcset, виджет ackuire грузится при открытии вкладки, preconnect и fetchPriority точечно. PSI до/после для Vivid записан как бюджет веса на следующий сезон. Численного балла PSI в источнике нет.
+            -->
+            <p class="task-source">legend.cruises · constellation.cruises · Vivid · H1 2026</p>
+            <h4>Context</h4>
+            <p>Search ads landed on event pages that carried a hero and several week tabs. Each tab embedded a booking widget.</p>
+            <h4>Problem</h4>
+            <p>Every widget and the uncompressed hero loaded with the page. The hidden iframes were on the critical path of a landing the user had not opened yet.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Built a responsive WebP and <code>srcset</code> pipeline for the heroes and the rest of the images, Legend first.</li>
+              <li>Loaded the ackuire widget when its tab opened, and added preconnect and <code>fetchpriority</code> only where the first view needed them.</li>
+              <li>Wrote down the PageSpeed before/after for Vivid, so the next season had a weight budget to start from.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The landings stopped fetching booking iframes that were not on screen. The notes record the before/after as a budget for the next season. They do not record a PageSpeed score.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-cruises">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">CDN-compressible HTML<span class="src-tip-box">C:\Users\aaa\Documents\romkond.github.io\martech-ai-engineer\index.html</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Деплой статики на S3 за BunnyCDN. aws-chunked и неверная checksum-кодировка не давали Bunny сжать HTML в Brotli/gzip. После картинок страницы оставались тяжёлыми. Фикс на обоих брендах: выключить aws-chunked и починить кодировку.
+            -->
+            <p class="task-source">constellation.cruises · legend.cruises · S3 · BunnyCDN · H1 2026</p>
+            <h4>Context</h4>
+            <p>Both brands deploy as static files to S3 and sit behind BunnyCDN. HTML compression is available once the object metadata lets the CDN read the file.</p>
+            <h4>Problem</h4>
+            <p>Uploads went out with <code>aws-chunked</code> encoding and a checksum the CDN could not use. Bunny then could not Brotli or gzip the HTML. The landings stayed heavy after the image work.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Turned <code>aws-chunked</code> off on the deploy path and fixed the checksum and HTML encoding so the CDN could compress the document.</li>
+              <li>Applied the same change to both brand workflows.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>HTML in production is compressible at the CDN. The notes treat it as a small deploy change that mattered once the images were no longer the whole weight.</p>
           </div></div>
         </article>
 
