@@ -95,7 +95,7 @@
           <h1 class="reveal">Roman Kondrashov</h1>
           <p class="role reveal">SEO Lead</p>
           <p class="lede reveal">Senior SEO specialist, 15 years, hands-on from freelance day one. Sets the search strategy and the semantic core for international product sites, orders the work by the business result it can bring, then writes specs for developers, product, and localizers and checks what shipped. Does the SEO himself across the whole program: research, on-page, technical SEO, and links, including hreflang and localized templates on multi-locale sites.</p>
-          <p class="lede reveal">Seeking an SEO lead role on a product site. A year inside the product engineering pipeline, seeing from the inside how development often bottlenecks SEO, is why SEO was lighter recently.</p>
+          <p class="lede reveal">Seeking an SEO lead role on a product site. The past year's SEO was lighter because I spent that year inside the product engineering pipeline, seeing exactly how development bottlenecks SEO.</p>
           <p class="hero-note reveal">Bookmate is the growth case (~15 locales). Aspose is the later product work: a multi-brand template network, a ~270K URL catalog, then event landings. Technical SEO is how that program survives a legacy stack.</p>
           <div class="cta-row reveal">
             <a class="btn btn-primary" href="#cases"><span class="btn-num">01</span> Cases</a>
@@ -164,7 +164,7 @@
           <article class="card" id="project-aspose-multi-brand">
             <div class="card-top">
               <h3>Aspose multi-brand</h3>
-              <span class="badge">Jun 2023 - mid-2024</span>
+              <span class="badge">Jun 2023 - 2025</span>
             </div>
             <p class="role-line">products.aspose.* · groupdocs.* · fileformat.* · conholdate.*</p>
             <p>Semantic and technical audits, keyword and competitor work, and crawl/index hygiene on conversion templates shared across brands. Tens of thousands of URLs on each site, on both .app and .com. The useful unit of work was the template.</p>
@@ -580,6 +580,265 @@
           </div></div>
         </article>
 
+        <article class="task" data-category="technical" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Index coverage and HTTP statuses on products.aspose.app<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Indexing - SEO audit for products.aspose.app_.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Proper HTTP status codes for products.aspose.app.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Proper HTTP status codes for the OCR, OMR and Barcode Products on the .app site.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Indexing audit, GSC на 20 июня 2023: 1.81M indexed / 729K not indexed (~71%). Crawled - currently not indexed: 463K, ~95% это /omr/{lang}/grade-percentage/. Alternate canonical 83.5K (регистр и trailing slash). Page with redirect ~88K. 404 ~27K. Спека HTTP: 302 сдвинутых продуктов → 301, trailing slash убрать из sitemap и закрыть 301 (PROBATION-1661, в индексном доке ещё 308). /3d/ несуществующий URL 302 на /3d/error — надо 404 на том же адресе. 26 июня один case-canonical помечен исправленным, дальше ожидание переиндексации.
+            -->
+            <p class="task-source">products.aspose.app · Search Console · Jun 2023</p>
+            <h4>Context</h4>
+            <p>products.aspose.app is one template repeated across products. On 20 June 2023 Search Console knew about 2.54M URLs: 1.81M indexed and 729K not indexed, about 71%.</p>
+            <img class="case-shot" src="../assets/seo-lead/aspose-app-index-coverage.png" alt="Search Console: 1.81 million indexed pages and 729 thousand not indexed on products.aspose.app">
+            <h4>Problem</h4>
+            <p>The largest bucket was “Crawled - currently not indexed”, 463K URLs, and about 95% of it was <code>/omr/{lang}/grade-percentage/</code>. Next to it: 83.5K alternate-canonical URLs (an uppercase letter still returned 200 and the canonical came back wrong; trailing-slash copies sat in the sitemaps), about 88K URLs under “Page with redirect”, and about 27K 404s. A moved product answered 302, so Google kept the old URL in the crawl. Under <code>/3d/</code> a missing page 302’d to <code>/3d/error</code> instead of answering 404 on the URL that was requested. About 99% of that last bug lived in <code>/3d/</code>.</p>
+            <img class="case-shot" src="../assets/seo-lead/aspose-app-crawled-not-indexed.png" alt="Search Console: 463 thousand URLs crawled and not indexed">
+            <h4>What I did</h4>
+            <ul>
+              <li>Split the Search Console reasons into low-demand grade pages, which can stay out of the index, and template bugs that apply to every product.</li>
+              <li>Wrote the redirect spec. A displaced product goes from 302 to 301. Trailing-slash URLs leave the sitemap and 301 to the version without the slash. Ticket PROBATION-1661. One note also allowed 308.</li>
+              <li>A missing URL stays on the requested address and returns 404, with the 404 template the site already had. That replaces the hop to <code>/3d/error</code>.</li>
+              <li>A host without www 301s to the www host, and <code>/Page-1</code> 301s to <code>/page-1</code>, with the canonical on the lowercase URL.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the status-code spec, with those counts as the baseline. One case-canonical bug was marked fixed on 26 June. The note after that is to wait for the URLs to come back into the index.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="semantics" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">OMR across .app, .com and .cloud<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Semantics audit - OMR (.app, .com, .cloud).docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Products\Form creator _ recognizer + Ballot _ voting form.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Current issues\Issue_ OMR traffic audit.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Traffic overview .app.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Images\omr-main-page-downloadable.png</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              19 страниц .app, 27 .com, 11 .cloud. Grade calculator 33.4K EN / 102K все языки за 3 месяца. Create answer sheet 8.63K / 20.3K, scan 15.1K / 17.9K. Cloud-клики почти все нерелевантны. NEET/CBSE/SAT/RTL пустые: в выдаче PDF-образцы. Просадка Apr–Jul 2023 повторяет кривую 2022 (3.35M кликов, 245M показов, 26 Apr 2022 – 25 Jul 2023). Неиндекс grade-percentage: 6527 → 11130 (+70%), в выборке ≥85%. Валидация 17 Jul 2023 провалилась на следующий день. Тикеты MLSEO-78, 77, 89, 44, 67, 34.
+            -->
+            <p class="task-source">products.aspose.app · .com · .cloud · OMR</p>
+            <h4>Context</h4>
+            <p>OMR was live on three hosts: 19 pages on .app, 27 on .com, 11 on .cloud. On .app the grade calculator did 33.4K English clicks and 102K across languages in three months. Create-answer-sheet did 8.63K / 20.3K, scan-answer-sheet 15.1K / 17.9K.</p>
+            <h4>Problem</h4>
+            <p>.cloud clicks were almost all off-topic (the currency code, and keywords with no volume). The audit’s conclusion was that the cloud product had nothing to rank for. On .app the NEET, CBSE, SAT and RTL landings were empty: those queries want a ready PDF, and the SERP is PDFs. Head terms such as “omr app” had no clean URL. A separate read of the Apr–Jul 2023 dip: the 2023 curve repeats 2022. From 26 Apr 2022 to 25 Jul 2023 the property did 3.35M clicks and 245M impressions, with the same school-year shape both years. Over those months the grade-percentage URLs Google had crawled and left out of the index grew from 6,527 (29 Apr) to 11,130 (25 Jul), about +70%. A sample check put at least 85% of that set out of the index. A validation started on 17 Jul 2023 failed the next day.</p>
+            <img class="case-shot" src="../assets/seo-lead/omr-seasonal-traffic.png" alt="Search Console clicks and impressions for OMR from April 2022 to July 2023, with the same seasonal shape in both years">
+            <img class="case-shot" src="../assets/seo-lead/omr-grade-percentage-index.png" alt="Search Console: grade-percentage URLs crawled and not indexed, at 11.1 thousand, after a failed validation">
+            <h4>What I did</h4>
+            <ul>
+              <li>Gave each URL one intent: head term, create, recognize, sample PDF, or leave it.</li>
+              <li><code>.app/omr</code> takes the general keywords (MLSEO-78). Create-answer-sheet moves “generator” up the page (MLSEO-77). Scan-answer-sheet keeps the scanner queries (MLSEO-89).</li>
+              <li><code>.com/omr</code> is the reader page (MLSEO-44). Sample forms get their own URL first (MLSEO-67), because the hub has to link down to pages that exist. The web form designer is MLSEO-34.</li>
+              <li>Form, ballot and survey keywords share three constructor pages. Hardware scanners, Optical Music Recognition and the currency code are marked as mixed intent on the head terms.</li>
+              <li>Drew the main page: the product, the online apps, examples, and the API columns.</li>
+            </ul>
+            <img class="case-shot" src="../assets/seo-lead/omr-main-page-structure.png" alt="Wireframe of the OMR product page: software block, online apps, form examples, and API columns">
+            <h4>Outcome</h4>
+            <p>A page map and the ticket list above. The traffic note separates the school-year dip from the index problem on the programmatic grade URLs.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="semantics" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Barcode: reader vs generator, plus a Wi-Fi QR landing<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Products\Barcode\Semantics audit - Barcode.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Products\Barcode\Add a Wi-Fi QR Code Scanner _ Reader App.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Products\Barcode\Edit the UPC Barcode Landing’s Text.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Traffic overview .app.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Products\Barcode\Semantics DB .app<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products\Products\Barcode\Semantics DB .com</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Две категории: reader/scanner и generator, отдельные шаблоны ключей, каннибализация. .com — Java и почтовые символики, по Java спроса в проверке нет. Кластер Wi-Fi QR scanner без посадочной: wifi qr code scanner 250 US / 11000 global. Генератор Wi-Fi уже был и попадал в выдачу сканера. Короткая правка текста UPC. Воркбуки по символикам в Semantics DB.
+            -->
+            <p class="task-source">products.aspose.app · .com · barcode</p>
+            <h4>Context</h4>
+            <p>Barcode on .app is two products: a reader and a generator. .com is the library side, Java and the postal symbologies. The tree was built in Key Collector, one workbook per symbology.</p>
+            <img class="case-shot" src="../assets/seo-lead/barcode-keyword-tree.png" alt="Key Collector groups for barcode reader and scanner keywords, including a Wi-Fi cluster">
+            <h4>Problem</h4>
+            <p>Reader queries and generator queries were close enough to land on the same URL. The Java library pages had no demand in the check. A Wi-Fi QR scanner cluster had volume and no page: “wifi qr code scanner” was 250 a month in the US and 11,000 globally. The Wi-Fi generator was already live, and it was the page showing up where a scanner should.</p>
+            <img class="case-shot" src="../assets/seo-lead/barcode-wifi-qr-keywords.png" alt="Keyword volumes for wifi qr code scanner queries">
+            <h4>What I did</h4>
+            <ul>
+              <li>Separate keyword templates for the scanner and the generator, with the queries that hit both called out as cannibalization.</li>
+              <li>Spec for a Wi-Fi QR scanner landing, linked from the recognize-page blocks and from a menu that has to show generate and scan as two entries.</li>
+              <li>A short draft rewrite of the UPC landing text.</li>
+              <li>The traffic overview then reads the live folders one by one: QR scanner, reader, generator, embed, Wi-Fi.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A keyword-to-URL map, and a spec for the scanner page that was missing. The per-symbology lists sit in the Semantics DB workbooks.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">GroupDocs Viewer: 1.03M clicks and doubled language slugs<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Groupdocs\Main audit for the Viewer product - Mar 2024.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Groupdocs\Semantics for Viewer</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Viewer, 3 месяца к марту 2024: 1.03M кликов, 10.1M показов, CTR 12.2%, позиция 10.5. Английский — 463K кликов. В английской локали 233 indexed и 5.13K unindexed, ~80% — двойной слаг /viewer/pl-pl/. Спека: 301 на /{lang}/viewer/*. Тексты PDF и PowerPoint против Docfly и Smallpdf, перелинковка, конверсионная заметка.
+            -->
+            <p class="task-source">products.groupdocs.app/viewer · Mar 2024</p>
+            <h4>Context</h4>
+            <p>Over the three months to March 2024, <code>/viewer</code> did 1.03M clicks and 10.1M impressions, CTR 12.2%, average position 10.5. English was 463K of the clicks.</p>
+            <img class="case-shot" src="../assets/seo-lead/groupdocs-viewer-traffic.png" alt="Search Console for GroupDocs Viewer: 1.03 million clicks and 10.1 million impressions in three months">
+            <h4>Problem</h4>
+            <p>The English locale had 233 indexed URLs and 5.13K unindexed. About 80% of the unindexed set was a doubled language slug: <code>/viewer/de-de/html</code>, <code>/viewer/pl-pl/psd</code>, <code>/viewer/es-es/rar</code>. The only links to those URLs were the broken pages themselves. The same pass found GET parameters copied onto every link on the page, a JS redirect that failed to lowercase the slug, trailing slashes still in the index, and no 404 template.</p>
+            <img class="case-shot" src="../assets/seo-lead/groupdocs-viewer-double-slugs.png" alt="Unindexed Viewer URLs with doubled language slugs such as /viewer/pl-pl/psd and /viewer/de-de/html">
+            <h4>What I did</h4>
+            <ul>
+              <li>301 from <code>/viewer/{language}-{country}/*</code> to <code>/{language}/viewer/*</code>.</li>
+              <li>PDF and PowerPoint copy set against Docfly and Smallpdf: exact-match anchors, links straight to the format page, a block of related viewers.</li>
+              <li>A conversion note on the upload steps, and cross-links to the other GroupDocs apps.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A redirect rule for the doubled slug, and replacement copy for the two formats that carried the clicks.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="semantics" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">GroupDocs Comparison: tutorials vs the tool<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Groupdocs\Main audit for the Comparison product - Nov 2023.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Groupdocs\Tech audit for products.groupdocs.app_comparison_  - Nov 2023.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Groupdocs\Tech audit for products.groupdocs.com_comparison_  - Nov 2023.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              .app 22.2K кликов за 3 месяца (12.2K EN), .com 1.36K (1.02K EN). diff-checker секция 1.21K за квартал. «excel diff» — Diffchecker, xlCompare и туториалы. «online» ранжируется, «tool» нет. На .NET-страницах нет ключей «net», только «c#». Где выдача — туториал, URL убирать или редиректить. Техпаспорт .app: двойной слаг, дубли title/H1. .com: CWV mobile, 404, языки, битые ссылки, размеры картинок, микроразметка, каннибализация PDF-статей.
+            -->
+            <p class="task-source">products.groupdocs.app · .com · comparison · Nov 2023</p>
+            <h4>Context</h4>
+            <p>Comparison on .app did 22.2K clicks in three months, 12.2K of them English, at position 12.4. The same window on .com did 1.36K, 1.02K English. The chart marks 9 October.</p>
+            <img class="case-shot" src="../assets/seo-lead/groupdocs-comparison-traffic.png" alt="Search Console for GroupDocs Comparison: 22.2 thousand clicks in three months, with 9 October marked">
+            <h4>Problem</h4>
+            <p>“excel diff” is a SERP of Diffchecker, xlCompare, and tutorials from Ablebits, Microsoft, Trump Excel and Stack Overflow. The diff-checker section itself did 1.21K clicks in the quarter, about 13 a day, and its alternate URLs dropped the <code>/diff-checker/</code> slug. Queries with “online” ranked. Queries with “tool” did not. The .NET pages had no “net” queries, only “c#”. For several file types the SERP is a tutorial, so another tool URL is a page the query does not ask for.</p>
+            <img class="case-shot" src="../assets/seo-lead/groupdocs-comparison-excel-diff.png" alt="Google results for excel diff, led by Diffchecker, how-to articles, and xlCompare">
+            <h4>What I did</h4>
+            <ul>
+              <li>Split the keywords into an info cluster and a commercial cluster, per format.</li>
+              <li>Where the SERP is tutorials, the extra URL is a remove or a redirect. Where “diff” and “comparison” share a SERP, keep the higher-level page and redirect the other.</li>
+              <li>.com stays on the language-and-platform queries. File types with no Java demand are on the remove list. The .NET URLs are retargeted at “c#”, which is the query people type.</li>
+              <li>Tech pass on both hosts. On .app: doubled language slugs, a broken FAQ link, duplicate titles and H1s. On .com: mobile Core Web Vitals, 404s, mixed languages, broken links, missing image sizes, structured data, and PDF articles competing with each other.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>A keep / redirect / rewrite map. The clicks are on .app. .com is a thin library SERP, and the map treats it that way.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="technical" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Conholdate conversion templates Google would not index<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Conholdate.app fast audit.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Conholdate\Mini SEO Audit for products.conholdate.app.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Fast audit, GSC к концу августа 2023: 998K not indexed, 518K indexed. Discovered - currently not indexed: 853K, из них 848K в одном /conversion/sitemaps.xml. Лимит sitemap 50K URL. У fileformat та же куча /conversion/. Barcode sitemap aspose.app: 2256 URL, 2243 в индексе. У conholdate barcode: 7880 и 5.48K indexed. В непроиндексе 5 английских URL. Мини-аудит viewer: Excel падает с ~9 Apr 2024 по странам и устройствам, много рекламы, нет мгновенного upload, ~96% страниц с повторяющимся телом. GroupDocs Viewer на тех же шаблонах индексируется лучше.
+            -->
+            <p class="task-source">products.conholdate.app · conversion · viewer</p>
+            <h4>Context</h4>
+            <p>products.conholdate.app runs the same conversion templates as the sister brands. In the fast audit, Search Console showed 998K URLs not indexed and 518K indexed.</p>
+            <img class="case-shot" src="../assets/seo-lead/conholdate-index-coverage.png" alt="Search Console for products.conholdate.app: 998 thousand not indexed and 518 thousand indexed">
+            <h4>Problem</h4>
+            <p>“Discovered - currently not indexed” was 853K URLs, and 848K of them sat in one file, <code>/conversion/sitemaps.xml</code>. A sitemap caps at 50,000 URLs. fileformat.app had the same <code>/conversion/</code> pile. aspose.app’s barcode sitemap was 2,256 URLs with 2,243 indexed. Conholdate’s barcode sitemap was 7,880 URLs with 5.48K indexed. Five of the unindexed URLs were English. The later viewer pass shows the Excel viewer losing traffic from about 9 April 2024, across countries, devices and keywords, on pages with a heavy ad load and no instant upload. About 96% of the checked pages repeated the same body. GroupDocs Viewer, on the same kind of template, was indexed further along.</p>
+            <img class="case-shot" src="../assets/seo-lead/conholdate-conversion-sitemap.png" alt="848 thousand discovered-not-indexed URLs in the Conholdate conversion sitemap">
+            <h4>What I did</h4>
+            <ul>
+              <li>Named the sitemap split, and the missing internal links: the unindexed URLs were reachable from the sitemap and from little else.</li>
+              <li>Set the conversion pile next to fileformat.app, and the barcode sitemap next to aspose.app, so the size difference was visible.</li>
+              <li>For the viewer, compared Conholdate with GroupDocs page by page: ads in the upload zone, the repeated body, and the Excel and PPTX copy.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The index problem is the conversion sitemap. The viewer problem is layout and duplication on a template the other brands were already running cleaner.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="measurement" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">October 2023 drop across the brands<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Issues\Issue_ Traffic drop Oct 2023.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Окно 13 дней до и после 9 Oct 2023. Helpful Content 14–28 Sep, Spam Update с 4 Oct, возможный Broad Core 5–19 Oct. words/id/picresize/jpg: показы 767497 → 188676 (−578821), клики 294172 → 66534 (−227638). 367 из 400 запросов страницы всё ещё в топ-3. Сильнее всего просела английская локаль целиком; индонезийский горб делает график страшнее. jpg и png picresize почти одинаковы, срочной реакции в заметке нет. Near-duplicate теория не подтвердилась на barcode aspose.app (92% near dup, топ-10 −8%, топ-5 без изменений). GroupDocs: скорее Spam Update. Шпинтль сканера на 10 страницах, один шпинтль aspose.app на 83. docs.aspose.com №1 по barcode java reader без ссылок на продукт.
+            -->
+            <p class="task-source">products.aspose.app · products.groupdocs.app · Oct 2023</p>
+            <h4>Context</h4>
+            <p>Thirteen days either side of 9 October 2023, across products.aspose.app (OCR, OMR without grade percentage, barcode, drawing, imaging, PDF, SVG, Words) and products.groupdocs.app Translation. The September Helpful Content update had run 14–28 September. The October spam update started on 4 October, with a broad core update dated 5–19 October in the same window. Rank Ranger marked 10 October as the largest SERP swing in 30 days.</p>
+            <h4>Problem</h4>
+            <p><code>words/id/picresize/jpg</code> went from 767,497 impressions and 294,172 clicks (26 Sep–8 Oct) to 188,676 impressions and 66,534 clicks (9–21 Oct): −578,821 impressions and −227,638 clicks. Of the 400 most clicked queries on that URL, 367 were still in the top 3, 390 in the top 5, and all 400 in the top 10. The English locale was the one that fell hardest across the property. An Indonesian spike that had climbed, then collapsed back to where it started, makes the chart look steeper than the underlying move. The jpg and png picresize pages are near copies of each other. The note says that does not need an emergency response.</p>
+            <img class="case-shot" src="../assets/seo-lead/aspose-oct2023-picresize.png" alt="Search Console comparison: the Indonesian picresize URL lost 578,821 impressions and 227,638 clicks">
+            <img class="case-shot" src="../assets/seo-lead/aspose-oct2023-top3.png" alt="Position report: products.aspose.app held 367 of 400 tracked queries in the top 3">
+            <h4>What I did</h4>
+            <ul>
+              <li>Read each product’s curve against the three updates, then split English from the other locales and took Indonesian out of the Words curve.</li>
+              <li>Tested near-duplicates as the cause. products.aspose.app/barcode had 92% near-duplicate pages and only an 8% drop in top-10 positions, with the top 5 flat (191 to 189). The pattern does not explain that property.</li>
+              <li>Counted repeated sentences. One scanner sentence on groupdocs.app was on 10 pages. One aspose.app sentence was on 83. A competitor’s equivalent sentence was on a single page.</li>
+              <li>For GroupDocs the Helpful Content update left no visible mark. The note puts that drop on the spam update, and points at the separate Translation and Scanner write-up. docs.aspose.com was #1 for “barcode java reader” with no link through to the product pages.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The worst URL was still in the top 3 for 92% of its clicked queries. The write-up asks for a look at the repeated sentences and the missing links from the docs, and treats a template rewrite as the wrong response. The author’s own guess is that positions come back on a later update.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="specs" data-project="aspose-multi-brand">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Tasks from the Aspose audits<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Aspose products<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Conholdate<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Fileformat<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Groupdocs<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Issues<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Winechat<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Conholdate.app fast audit.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Omrquiz.com Pre-prod Audit.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Traffic overview .app.docx</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Плоский список по 47 docx из указанных папок и трёх файлов в корне. Первые 7 строк — задачи, раскрытые выше. Остальные 37 — прочие аудиты и спеки. Воркбуки и CSV в строки не вынесены.
+            -->
+            <p class="task-source">Aspose audits · 44 lines</p>
+            <p>One line per write-up. The seven below are the tasks opened above. The rest is the other audits, specs, and drop notes from the same folders.</p>
+            <ul class="jira-list">
+              <li>Index coverage and HTTP statuses on products.aspose.app</li>
+              <li>OMR across .app, .com and .cloud, including the grade-percentage index</li>
+              <li>Barcode reader versus generator, and a Wi-Fi QR landing</li>
+              <li>GroupDocs Viewer: 1.03M clicks and doubled language slugs</li>
+              <li>GroupDocs Comparison: tutorial SERPs versus the tool</li>
+              <li>Conholdate conversion sitemap Google would not index</li>
+              <li>October 2023 drop across products.aspose.app and products.groupdocs.app</li>
+            </ul>
+            <ul class="jira-list" id="aspose-rest" hidden>
+              <li>Draft indexation audit for products.aspose.com: crawled and discovered not indexed, redirects, canonicals, 404s, 5xx, soft 404s, noindex, and the case where Google picked its own canonical</li>
+              <li>Site structure for products.aspose.app: take nofollow off the menu and add a super menu, so the OCR and OMR hubs (about 0–1 search visits a month) can rank for the head terms</li>
+              <li>Follow-up on products.aspose.app: retire the video and imaging sitemaps whose http children 307’d, and fix the missing header, footer, and mobile menu toggle</li>
+              <li>The same HTTP status rules, scoped to the OCR, OMR and Barcode templates on .app</li>
+              <li>Perspective Correction, single page: indexable, with JS toggles missing from the index, a 226-character meta description, and image/picture queries competing</li>
+              <li>OCR API copy for C#, Java, Python, Node.js, C++ and JavaScript: informational keywords split off, footer anchors named by language</li>
+              <li>OCR main page: meta, technical issues, and the UI</li>
+              <li>OCR semantics seed list: api, sdk, library, software, apps, platform, service</li>
+              <li>OCR conversion keyword map</li>
+              <li>Handwriting reader: keyword groups, a SERP read, and a plan for an article, links, store listings, and the landing copy</li>
+              <li>Handwriting reader technical pass: PageSpeed and images</li>
+              <li>Handwriting landing experiment: the “doctor” copy shipped; a longer description version stayed planned</li>
+              <li>Handwriting translator keyword pass, including Japanese</li>
+              <li>Spell checker: missing Check and language controls, thin coverage, Czech and Russian</li>
+              <li>Book summarizer keyword tree</li>
+              <li>OCR traffic diagnosis, PROBATION-1656, on scan-image/png: PageSpeed, a Google update, canonicals, redirects, and lost internal links</li>
+              <li>GroupDocs Translation, Jun 2024: 62% of known URLs indexed, 13.2K crawled and not indexed</li>
+              <li>Translation 404s were almost entirely language-pair URLs under table-to-text and subtitles, linked only from the sitemaps</li>
+              <li>Translation template rules: missing hreflang, orphan URLs, near-duplicate titles, low-demand language pairs out of the sitemaps</li>
+              <li>Translation keyword clusters (raw, document or file, English, file type) and two recommendations for PowerPoint</li>
+              <li>products.groupdocs.com indexation audit: discovered and crawled not indexed, four redirect cases, Conversion canonicals, 404s on Editor and Annotation, Google choosing the canonical on Merger, Parser and Redaction</li>
+              <li>Draft SEO audit for products.groupdocs.app</li>
+              <li>Watermark URL scheme, MLSEO-199: add, remove, extract and edit, mapped for Excel, Word, PowerPoint, PDF and images across .NET, Java and Node.js</li>
+              <li>Brief audit of GroupDocs Rewriter and Classification</li>
+              <li>products.groupdocs.com drop, Aug 2024: H1 and meta descriptions, metadata keywords, removed pages, branded queries, and AI Overviews sitting on the article-style docs</li>
+              <li>products.groupdocs.app drop: impressions fell harder than clicks, in step with the AI Overview country rollout; intrusive ads rewrote meta descriptions; Translation had broken fonts and CSS; the ID locale was using a country code</li>
+              <li>GroupDocs site name and title links in the SERP, on editor and translation: duplicates across .app and .com, a translation-page bug, the HTML, and Article structured data</li>
+              <li>Locale cleanup: Latin to English, Corsican to Italian, Luxembourgish to German, Belarusian to Russian, as a 301 or a 404, and out of the sitemap. Latin duplicated English and engagement was near zero</li>
+              <li>GroupDocs Translation had no product page, with broken links and duplicates on the app. Scanner and barcode note, Oct 2023</li>
+              <li>fileformat.app drop after 29 Mar 2024, all countries and page types. The GSC crawl was clean and a “missing” sitemap was actually there. Link authority read as 0 during the March 2024 core update. Engagement down 1.5–4.5%. Paid traffic down about 3.5×. The note’s next step: cut duplicates, fix the broken menu, bring paid back, then a deeper audit</li>
+              <li>Winechat market overview: small volumes for “ai sommelier” and “online sommelier”, against sommelier.bot, Sommify, AI Sommelier, Winebot, TailorWine and Preferabli</li>
+              <li>Winechat site plan: a short B2B site for the downloadable bot (“wine chatbot”, “ai sommelier”). “Wine recommendations” is about 1,600 a month and a publisher and ecommerce SERP, so that query stays off this domain</li>
+              <li>omrquiz.com pre-prod, indexation: an XML sitemap once the site passes about 500 pages, canonicals, a real 404, www and slash redirects</li>
+              <li>omrquiz.com pre-prod, rendering: server-side rendering, unused JavaScript, render-blocking CSS, image weight, next-gen formats, lazy load, and an LCP preload</li>
+              <li>omrquiz.com pre-prod, content: meta titles and headings</li>
+              <li>Traffic overview for products.aspose.app, July 2023: Google organic 81% of users, direct 6.6%, Bing 4%. OCR countries led by India (20%), Indonesia (10.5%) and Russia (8.1%), with the US at 5%. English was 46% of users. 84K of 145K OMR sessions sat inside grade-percentage. OMR CTR was 1.2–1.7% against featured snippets, OCR 3.1–4.1%</li>
+              <li>Conholdate Drive and Storage semantics: file management, sharing, storage, document automation, and signatures</li>
+            </ul>
+            <button type="button" class="btn btn-ghost jira-more" id="aspose-more">Show the rest (37)</button>
+          </div></div>
+        </article>
+
         <article class="task" data-category="technical" data-project="aspose-vintnerize">
           <button class="task-toggle" type="button" aria-expanded="false">
             <span class="task-meta src-tip">Commercial pages vs guides<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\1- SEO Master Doc _ Vintnerize.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Fast filters.docx</span></span>
@@ -789,6 +1048,13 @@
       if (open) rest.removeAttribute("hidden");
       else rest.setAttribute("hidden", "");
       this.textContent = open ? "Hide the rest" : "Show the rest (191)";
+    });
+    document.getElementById("aspose-more").addEventListener("click", function () {
+      var rest = document.getElementById("aspose-rest");
+      var open = rest.hasAttribute("hidden");
+      if (open) rest.removeAttribute("hidden");
+      else rest.setAttribute("hidden", "");
+      this.textContent = open ? "Hide the rest" : "Show the rest (37)";
     });
   </script>
 </body>
