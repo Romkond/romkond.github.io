@@ -8,7 +8,7 @@ Static HTML/CSS/JS. Crawling is blocked (`robots.txt` and a `noindex` meta tag) 
 
 | Path | Role |
 |---|---|
-| [`/technical-seo-engineer/`](https://romkond.github.io/technical-seo-engineer/) | Technical SEO Engineer (SEO + shipping / MCP) |
+| [`/technical-seo-engineer/`](https://romkond.github.io/technical-seo-engineer/) | Technical SEO Engineer (SEO + shipping / MCP); full cruise Selected tasks + GitHub Snapshot |)
 | [`/technical-seo/`](https://romkond.github.io/technical-seo/) | Senior Technical SEO Specialist |
 | [`/seo-lead/`](https://romkond.github.io/seo-lead/) | SEO Lead |
 | [`/martech-ai-engineer/`](https://romkond.github.io/martech-ai-engineer/) | Senior MarTech & AI Engineer |

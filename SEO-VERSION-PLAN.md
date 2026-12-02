@@ -7,7 +7,7 @@ Goal: a separate page for Tech SEO applications (e.g. Invia / Travelplanet / Wak
 ## URL
 
 - Primary (Specialist): `https://romkond.github.io/technical-seo/`
-- Engineer track (shipping + MCP accent): `https://romkond.github.io/technical-seo-engineer/`
+- Engineer track (shipping + MCP accent): `https://romkond.github.io/technical-seo-engineer/` — carries the full cruise Selected-task set (MarTech granularity + SEO cases) and GitHub Snapshot; reverse add of Bookmate/Onely/Aspose/Vintnerize onto MarTech is not done.
 - MarTech / agents: `https://romkond.github.io/martech-ai-engineer/`
 - Root `index.html` is a stub, not the portfolio.
 
@@ -76,6 +76,7 @@ Goal: a separate page for Tech SEO applications (e.g. Invia / Travelplanet / Wak
 ## Done / next
 
 - [x] Scaffold `technical-seo/index.html` (v1)
+- [x] Engineer page: merge MarTech Selected tasks + GitHub Snapshot (filters: cms/paid/integration/sites/gitops); no reverse MarTech adds
 - [ ] Paste fuller Bookmate hreflang + JS case text from interview notes
 - [ ] Add server-log case when recalled
 - [ ] Optional PDF download of resume 6.2
