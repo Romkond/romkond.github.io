@@ -207,6 +207,19 @@
             </div>
           </article>
 
+          <article class="card" id="project-boatize">
+            <div class="card-top">
+              <h3>boatize.com</h3>
+              <span class="badge">Aug 2026 - Sep 2026</span>
+            </div>
+            <p class="role-line">Sydney Harbour private hire · plan, not a live shopfront</p>
+            <p>A product plan for a charter catalogue, separate from the ticket sites constellation.cruises and legend.cruises. The pilot is a Harbour brochure with honest listing badges. Holds, deposits, and a dashboard are later iterations. The repo is the plan: year-one search chances, which public sources can feed inventory, and how the shopfront is allowed to render. No rankings, because there is no public site yet.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="semantics" data-project-jump="boatize">Semantics</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="boatize">Specs</a>
+            </div>
+          </article>
+
           <article class="card" id="project-earlier">
             <div class="card-top">
               <h3>Earlier sites</h3>
@@ -246,6 +259,7 @@
           <button class="chip" type="button" data-project="aspose-vintnerize">Vintnerize</button>
           <button class="chip" type="button" data-project="aspose-cruises">Cruises</button>
           <button class="chip" type="button" data-project="cruises-agents">Cruises - Agents</button>
+          <button class="chip" type="button" data-project="boatize">boatize.com</button>
           <button class="chip" type="button" data-project="earlier">Earlier sites</button>
         </div>
         <p id="tasks-empty" hidden>No tasks for this combination.</p>
@@ -2059,6 +2073,58 @@
           </div></div>
         </article>
 
+        <article class="task" data-category="semantics" data-project="boatize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Year-one search, and the tactics that stay off the plan<span class="src-tip-box">C:\Users\aaa\Documents\boatize.com\plans\boatize-com-plan.md</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              boatize-com-plan.md §9, Aug–Sep 2026, 68 коммитов, репозиторий плана, витрины нет. Год 1: не топ по boat hire sydney / sydney harbour cruise. DR примерно Prestige ~10, Boat Hire Sydney ~31, Sydney Harbour Boat Tours ~27, Cruise Guru ~30, Captain Cook ~58. Реалистичная цель: long-tail и occasion (Vivid, NYE, именованный причал) плюс ссылки партнёров. Конкурировать с DR 25–30 — это сотни тематических доменов и бюджет компании, не спринт каталога. Melbourne Boat Hire с почти 100% dofollow — аномалия, не шаблон. Gemini, польский IP, запрос про найм лодки в Sydney Harbour: назвал Prestige и Ucruise из весов и написал, что веб-поиск не использовался. Три канала не смешивать: веса (годы), поиск в момент ответа, Maps. NAP + GSC + GMB — первая полоса (бренд, потом long-tail). Reddit: живое участие с раскрытием, не купленные треды. §9.5 отклонено: выложить все телефоны операторов ради кликов (NavBoost), потом вырезать.
+            -->
+            <p class="task-source">boatize.com · plan · Aug–Sep 2026</p>
+            <h4>Context</h4>
+            <p>August–September 2026. boatize.com is a charter catalogue for Sydney Harbour private hire, written as a plan. It is not constellation.cruises or legend.cruises, which sell a ticket to an event on our own boats. The repository holds the plan. There is no public shopfront in it.</p>
+            <h4>Problem</h4>
+            <p>Head terms such as "boat hire sydney" and "sydney harbour cruise" are already held by sites with years of pages. The plan's Domain Rating read was roughly Prestige ~10, Boat Hire Sydney ~31, Sydney Harbour Boat Tours ~27, Cruise Guru ~30, and Captain Cook ~58. A new domain does not take those queries in year one. A Gemini check from a Polish IP, on "I need to hire a boat in Sydney Harbour. How and where?", named agencies already in the training data (Prestige, Ucruise) and said web search was not used for that turn.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Set the year-one organic goal as long-tail and occasion pages (a private boat for Vivid, a guest count, a named wharf) plus partner referrals. Head-term top 3 stays a multi-year brand problem.</li>
+              <li>Split three channels that get mixed in "AI search" talk: model weights (years, no guarantee), search at the moment of the answer if the product actually hits the live web, and Maps. The first band that does not need a bought link graph is a Search Console sitemap, a Google Business card, consistent name-address-phone, and brand queries, then the long-tail.</li>
+              <li>Wrote the link numbers as a later company-budget question, not a catalogue sprint: about 20–70 referring sites to be indexed with some long-tail, and on the order of 300–600 domains before the plan expects to compete with DR ~25–30. Melbourne Boat Hire's near-100% dofollow count is recorded as an anomaly, not a template.</li>
+              <li>Left Reddit as disclosed participation in real threads, not bought accounts. Rejected publishing every scraped operator phone on the shopfront to collect clicks and then stripping them once the pages ranked.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is that section of the plan. There is no ranking to report. If leadership later funds no links and no ads, the plan says the site is judged on long-tail, partners, and NAP, not on "boat hire sydney".</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="specs" data-project="boatize">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Inventory, badges, and a shopfront that is not the cruise stack<span class="src-tip-box">C:\Users\aaa\Documents\boatize.com\plans\boatize-com-plan.md<br>C:\Users\aaa\Documents\boatize.com\plans\boatize-operators-search.md</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              План Aug 31 – Sep 29 2026. Пилот: максимально полный каталог гавани с честными бейджами и формой ask Boatize. Бронь, холд, депозит, Partner bookable и дашборд — следующие итерации. Свои суда Constellation и Legend могут закрыть первые bookable-карточки, это не билетный чекаут constellation.cruises. Оценка рынка: 100–150 операторов, 200–250+ судов. ATDW после фильтра Greater Sydney ~20–25 операторов, на карточках нет лодок — не фундамент. Ingest: имена с витрин агентств → матч → AMSA xlsx как ключ → поиск оператора по имени судна (LLM web search / AI Overview). Ручная проверка: Google не всегда находит лодку, сайт оператора не всегда отличим от агентств; модели без web search выдумывают оператора. Отклонено: MarineTraffic/AIS для маленьких чартеров, топ-10 семантического ядра как список краула, марины как основа, копирование фото и продающих текстов. Витрина: Next.js, не SSG+JSON круизов; CSR для публичных карточек отклонён; JSON-LD из той же строки Postgres; «from» цена не становится фейковым Offer. Английский пилот, схема локалей без пачки языков constellation. Скрапер — отдельный репозиторий, по умолчанию Scrapy. Агенты каталога в таблице «exists today? No».
+            -->
+            <p class="task-source">boatize.com · inventory · shopfront · Aug–Sep 2026</p>
+            <h4>Context</h4>
+            <p>The same plan splits the product into four iterations. The pilot is a browsable Harbour brochure and an "ask Boatize" form. A hold, a deposit, the label "this boat is bookable", and an operator dashboard come later. Constellation and Legend can be the first bookable hulls, as private hire of our own boats. That checkout is not a ticket to a constellation.cruises event.</p>
+            <h4>Problem</h4>
+            <p>There is no public list of operator-plus-vessel pairs. Agency pages list boats and hide the skipper's phone. A scrape of ATDW hire listings, after a Greater Sydney filter, came back at about 20–25 operators against a harbour estimate of about 100–150, and those cards have contacts but no boats. Copying an agency's photos and sales paragraphs onto our pages would publish someone else's brochure. A client-rendered catalogue, or a clone of the cruise sites' static JSON, would also be the wrong shopfront for a Postgres catalogue.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Kept raw scrape in internal inventory and the public site as a cleared subset: our sentences from facts, an honest badge, and a placeholder until the operator supplies a photo we may show. Unverified rows do not reach the shopfront.</li>
+              <li>Ordered the ingest. Agency pages are a seed of vessel names, not an operator directory. Names are matched, then joined to the AMSA commercial-vessel spreadsheet (name and displayed identifier, no phones). The operator is then looked up by vessel name, with web search, not by crawling the top 10 for "boat hire sydney". Verify NSW is a supporting public-licence source. Manual checks recorded in the note: Google does not always find the boat, and the operator's own site is not always separable from agency listings. Models without web search invented an operator or gave up.</li>
+              <li>Rejected MarineTraffic and AIS as a harbour-operator source, because a small charter boat need not carry AIS. Marina "our operators" lists stay a late tier. The semantic core is for our landings, not the crawl-target list.</li>
+              <li>Specified the shopfront as Next.js over Postgres, using the cruise repos only as a reference for locale URLs and metadata. Public catalogue pages are not client-rendered. JSON-LD is built from the same row as the card, and a "from" price must not become a fake exact Offer. The pilot is English. The URL scheme has to allow locales later without copying constellation's language pack. The crawler lives in a sibling repo and defaults to Scrapy. Catalogue agents in the plan are marked as not built; edits, when they exist, are propose, then review, then apply.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the plan, from 31 August to 29 September 2026. The pilot success line is harbour coverage with honest badges, not a count of scraped URLs and not 30–80 signed partners. Those partners are a later iteration. The shopfront is not in this repository.</p>
+          </div></div>
+        </article>
+
         <article class="task" data-category="links" data-project="earlier">
           <button class="task-toggle" type="button" aria-expanded="false">
             <span class="task-meta src-tip">Full programs, small budgets<span class="src-tip-box">C:\Users\aaa\Desktop\Документы\Поиск работы\2025\Interview 2025 русский.docx<br>C:\Users\aaa\Desktop\Документы\Поиск работы\2023\Portfolio.txt</span></span>
@@ -2238,6 +2304,7 @@
             <li>1) Product network (aspose / groupdocs / fileformat / conholdate) — mid-2024.</li>
             <li>2) Vintnerize (ex-Winedata) ~270K URLs — IA, crawl budget, fast filters, CWV, pre-prod audits.</li>
             <li>3) Oct 2025–: cruise Next.js sites shipped QA → prod; MCP/CLI for Ads and inventory; CWV and locales — classic catalog SEO lighter.</li>
+            <li>boatize.com, Aug–Sep 2026: product plan for a Sydney Harbour charter catalogue. The case is <a href="#project-boatize">above</a>.</li>
           </ul>
         </article>
         <article class="job">
