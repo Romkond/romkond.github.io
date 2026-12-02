@@ -6,8 +6,10 @@ Goal: a separate page for Tech SEO applications (e.g. Invia / Travelplanet / Wak
 
 ## URL
 
-- Primary: `https://romkond.github.io/technical-seo/`
-- Keep root `index.html` as MarTech / agents portfolio for Upwork-style use.
+- Primary (Specialist): `https://romkond.github.io/technical-seo/`
+- Engineer track (shipping + MCP accent): `https://romkond.github.io/technical-seo-engineer/`
+- MarTech / agents: `https://romkond.github.io/martech-ai-engineer/`
+- Root `index.html` is a stub, not the portfolio.
 
 ## Positioning (this page only)
 
