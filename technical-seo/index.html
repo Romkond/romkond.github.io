@@ -183,7 +183,18 @@
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="semantics" data-project-jump="aspose-vintnerize">Semantics</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-vintnerize">Technical</a>
-              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="aspose-vintnerize">Specs</a>
+            </div>
+          </article>
+
+          <article class="card" id="project-vintnerize-programmatic">
+            <div class="card-top">
+              <h3>Vintnerize programmatic</h3>
+              <span class="badge">mid-2024 - Oct 2025</span>
+            </div>
+            <p class="role-line">products.vintnerize.com · category filters · product and vintage pages</p>
+            <p>Same catalog, a second pipeline. Category pages (grape in a region) and product / vintage pages each got body copy from catalog fields: Python, prompt templates, OpenAI, CSV back into the database. Category texts had a second pass; product texts were read by hand.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="vintnerize-programmatic">Specs</a>
             </div>
           </article>
 
@@ -259,6 +270,7 @@
           <button class="chip" type="button" data-project="onely">Onely</button>
           <button class="chip" type="button" data-project="aspose-multi-brand">Aspose multi-brand</button>
           <button class="chip" type="button" data-project="aspose-vintnerize">Vintnerize</button>
+          <button class="chip" type="button" data-project="vintnerize-programmatic">Vintnerize programmatic</button>
           <button class="chip" type="button" data-project="aspose-winechat">Winechat</button>
           <button class="chip" type="button" data-project="aspose-cruises">Cruises</button>
           <button class="chip" type="button" data-project="cruises-agents">Cruises - Agents</button>
@@ -1309,7 +1321,7 @@
           </div></div>
         </article>
 
-        <article class="task" data-category="specs" data-project="aspose-vintnerize">
+        <article class="task" data-category="specs" data-project="vintnerize-programmatic">
           <button class="task-toggle" type="button" aria-expanded="false">
             <span class="task-meta src-tip">Specs, then LLM copy<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\1- SEO Master Doc _ Vintnerize.docx<br>C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Vintnerize\Fact-checking for body descriptions.docx<br>c:\xampp\htdocs\myown\posts\work-llm-ranking-factors-know-them.html</span></span>
             <span class="chevron" aria-hidden="true"></span>
@@ -1320,7 +1332,7 @@
             -->
             <p class="task-source">Vintnerize · hub · wiki · PLP · PDP</p>
             <h4>Context</h4>
-            <p>Developers got requirements for hub, wiki, product-list and product templates: what the page is for, which links stay crawlable, and how a commercial URL stays apart from a guide. Body copy for a grape in a region was then written by a model from the catalog fields, up to 75 words.</p>
+            <p>These texts are catalog filters, a grape in a region, not a product card. Developers got requirements for hub, wiki, product-list and product templates: what the page is for, which links stay crawlable, and how a commercial URL stays apart from a guide. Body copy for a grape in a region was then written by a model from the catalog fields, up to 75 words.</p>
             <h4>Problem</h4>
             <p>The model paired grapes with regions where they are not grown. On one pass, 8 of 10 Aglianico records had that kind of error. Aglianico del Vulture came back as a region when it is a style. The overwritten flag was not a check: a row could say "no" after the text had changed, and "yes" when it had not. Temperature 0 rewrote 29 of 50 texts, temperature 1 rewrote 43 of 50, and a single request could not write at one temperature and check at the other.</p>
             <img class="case-shot" src="../assets/seo-lead/vintnerize-factcheck.png" alt="Fact-check sheet: raw description, corrected description, and an overwritten flag that does not match the edit">
@@ -1333,6 +1345,30 @@
             </ul>
             <h4>Outcome</h4>
             <p>The deliverable is the two-step check and the template requirements. The baseline is the sheet: 8 of 10 Aglianico records needed a correction, and the flag column could not be trusted without a diff.</p>
+          </div></div>
+        </article>
+
+        <article class="task" data-category="specs" data-project="vintnerize-programmatic">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta">Product and vintage body copy from catalog fields</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <p class="task-source">Vintnerize · PDP · vintage · Python · OpenAI</p>
+            <h4>Context</h4>
+            <p>Product and vintage pages are a different URL from the grape-in-a-region filters above. A card with no body text is thin for indexing, and it looks empty. Writing a unique paragraph for every wine by hand does not scale.</p>
+            <h4>Problem</h4>
+            <p>The catalog already had the fields a description can stand on: name, region, country, winery, wine type, grape, and year. A model asked only to be interesting will still add tasting notes and biographies that were not in those fields. A second model to fact-check was the next step, not this script. The measured check, with the Aglianico sheet, stays on the category texts above.</p>
+            <img class="case-shot" src="../assets/seo-lead/vintnerize-prompts.png" alt="Three prompt templates for a wine card, rotated by row, with placeholders for the catalog fields">
+            <h4>What I did</h4>
+            <ul>
+              <li>Pulled products and vintages from PostgreSQL. For a product with no single year, the year column is the literal ALL.</li>
+              <li>Rotated 16 prompt templates by row, so neighboring cards do not share the same opening. Each template is filled with that row's catalog fields.</li>
+              <li>Called the OpenAI API (gpt-4o-mini) for the paragraph, skipped a row when a required field was empty, and wrote the result to CSV.</li>
+              <li>Loaded the CSV back into product_descriptions and vintage_descriptions (English). I read the finished paragraphs by hand.</li>
+            </ul>
+            <h4>Outcome</h4>
+            <p>The deliverable is the pipeline and the texts in the database. There is no traffic number for this pass. The category fact-check above is a separate run: this script does not call a second model.</p>
           </div></div>
         </article>
 
