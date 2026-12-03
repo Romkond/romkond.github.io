@@ -49,6 +49,8 @@
     }
     #cases .task { overflow: visible; }
     .job > p { margin: 8px 0 0; max-width: 70ch; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .card li { margin: 0 0 8px; }
     #tasks-empty { margin: 8px 0 18px; color: var(--muted); }
   </style>
   <script>
@@ -179,6 +181,20 @@
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="engineering" data-project-jump="cruises-agents">Engineering</a>
             </div>
+          </article>
+
+          <article class="card" id="project-to-be-created">
+            <div class="card-top">
+              <h3>To be created</h3>
+              <span class="badge">not built</span>
+            </div>
+            <p class="role-line">SEO routine · proposals, not cases</p>
+            <p>Three scripts that sit on a crawl export or a deploy. Status codes and titles already come from Screaming Frog, Netpeak Spider, or LibreCrawl.</p>
+            <ul>
+              <li><strong>QA vs production.</strong> The same URL list on both hosts: status, title, canonical, hreflang, JSON-LD. A model only writes the release note.</li>
+              <li><strong>One ticket per template.</strong> Group the crawl export by URL pattern, then one ticket for the group. The OMR and sitemap piles were read that way by hand.</li>
+              <li><strong>Search Console by template.</strong> Cluster “crawled, not indexed” and “discovered” by path before the sheet is opened.</li>
+            </ul>
           </article>
         </div>
 
