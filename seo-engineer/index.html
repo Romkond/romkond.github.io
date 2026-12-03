@@ -50,6 +50,9 @@
     #cases .task { overflow: visible; }
     .job > p { margin: 8px 0 0; max-width: 70ch; }
     .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .card.is-unbuilt { border-color: #e08a3c; }
+    .card.is-unbuilt:hover { border-color: #e08a3c; }
+    .card.is-unbuilt h3 { color: #d19432; }
     .card li { margin: 0 0 8px; }
     #tasks-empty { margin: 8px 0 18px; color: var(--muted); }
   </style>
@@ -97,7 +100,7 @@
           <p class="eyebrow reveal">SEO / GEO Engineer track · Rzeszów, Poland</p>
           <h1 class="reveal">Roman Kondrashov</h1>
           <p class="role reveal">SEO / GEO Engineer</p>
-          <p class="lede reveal">SEO / GEO Engineer. The search program, and the code that ships it. Semantics and content, then crawl, index, and the pages a model can actually retrieve. GEO is that program one step further: mentions, content worth quoting, and technical access. The recent proof is Next.js through QA → production, a Python copy pipeline, and MCP/CLI tools with a person approving the change.</p>
+          <p class="lede reveal">The search program, and the code that ships it. Semantics and content, then crawl, index, and the pages a model can actually retrieve. GEO is that program one step further: mentions, content worth quoting, and technical access. The recent proof is Next.js through QA → production, a Python copy pipeline, and MCP/CLI tools with a person approving the change. Next, <a href="#project-post-deploy-check">not built yet: tools</a> that read a crawl, Search Console, and server logs, sort problems by page type, analyze page speed on the fly, provide recommendations, and implement them.</p>
           <p class="hero-note reveal">15 years in the search program (tech SEO from freelancing day one). Bookmate · Onely · Aspose. From Oct 2025 the Aspose work is code: two Next.js brands, agents for Ads and inventory, and catalog copy generated from the database fields.</p>
           <div class="cta-row reveal">
             <a class="btn btn-primary" href="#cases"><span class="btn-num">01</span> Cases</a>
@@ -146,6 +149,20 @@
             </div>
           </article>
 
+          <article class="card" id="project-ackuire-events">
+            <div class="card-top">
+              <h3>ackuire.events</h3>
+              <span class="badge">Mar–Aug 2026</span>
+            </div>
+            <p class="role-line">Hi.Events fork · iframe checkout · Stripe</p>
+            <p>Boatize's own ticketing app, imported from Hi.Events in March 2026 and run from our images. constellation.cruises and legend.cruises embed the widget. The product work after the import is the checkout those sites needed: inline mode that stays on the parent page, parent-tracking messages, a Stripe session that does not depend on third-party cookies, a customer-id check after the Stripe account move, and one Date &amp; Time switch for the printed ticket, the confirmation email, and the calendar invite.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="engineering" data-project-jump="ackuire-events">Engineering</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="measurement" data-project-jump="ackuire-events">Measurement</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="integration" data-project-jump="ackuire-events">Integration</a>
+            </div>
+          </article>
+
           <article class="card" id="project-ads-agent">
             <div class="card-top">
               <h3>Google Ads Agent Platform</h3>
@@ -183,27 +200,34 @@
             </div>
           </article>
 
-          <article class="card" id="project-to-be-created">
+          <article class="card is-unbuilt" id="project-post-deploy-check">
             <div class="card-top">
-              <h3>To be created</h3>
-              <span class="badge">not built</span>
-            </div>
-            <p class="role-line">SEO routine · proposals, not cases</p>
-            <p>Three scripts that sit on a crawl export or a deploy. Status codes and titles already come from Screaming Frog, Netpeak Spider, or LibreCrawl.</p>
-            <ul>
-              <li><strong>QA vs production.</strong> The same URL list on both hosts: status, title, canonical, hreflang, JSON-LD. A model only writes the release note.</li>
-              <li><strong>One ticket per template.</strong> Group the crawl export by URL pattern, then one ticket for the group. The OMR and sitemap piles were read that way by hand.</li>
-              <li><strong>Search Console by template.</strong> Cluster “crawled, not indexed” and “discovered” by path before the sheet is opened.</li>
-            </ul>
-          </article>
-
-          <article class="card" id="project-post-deploy-check">
-            <div class="card-top">
-              <h3>Post-deploy sample check</h3>
+              <h3>idea 1 - Release sample check</h3>
               <span class="badge">not built</span>
             </div>
             <p class="role-line">LibreCrawl · after deploy and CDN purge · email</p>
             <p>A general tool, not a case about one site. After a deploy and a CDN cache clear, a script asks LibreCrawl for a sample of about ten URLs from each template. It checks status code, a title change, a robots.txt change, and a robots noindex tag, then emails an alert when one of those fails. LibreCrawl already collects the fields. The new part is the trigger, the sample, and the alert.</p>
+          </article>
+
+          <article class="card is-unbuilt" id="project-to-be-created">
+            <div class="card-top">
+              <!--
+                Берётся готовый краул, Search Console и серверные логи. Новый краулер не пишется. Инструменты только читают эти три файла и раскладывают проблемы по типам страниц: все карточки товара отдельно, все категории отдельно.
+                Дальше три проверки:
+                - Одна и та же поломка на тысяче URL одного типа — один тикет, а не тысяча строк. Так руками уже разбирались OMR и sitemap на Aspose.
+                - Сравнивается HTML, который скачал Google, и страница после JavaScript. Если title, canonical или ссылки появляются только в браузере, Google их не видит. Это как раз случай Bookmate.
+                - Три списка кладутся рядом: что лежит в sitemap, на что есть обычные ссылки в HTML, что Google проиндексировал. Дыра видна сразу. Такого типа страниц нет в ссылках — Google до них не дошёл. Дошёл и не взял в индекс — это уже другая проблема.
+              -->
+              <h3>idea 2 - Template desk</h3>
+              <span class="badge">not built</span>
+            </div>
+            <p class="role-line">Crawl · Search Console · server logs · by page type</p>
+            <p>Tools that read a crawl, Search Console, and server logs and sort problems by page type. No new crawler. The same bug on a thousand URLs becomes one ticket. They would check that the HTML Google downloads matches the page after JavaScript, and flag page types that are missing from the sitemap, from internal links, or from the index.</p>
+            <ul>
+              <li><strong>One ticket per page type.</strong> Product pages stay with product pages, category pages with category pages. The same bug on a thousand URLs is one ticket, not a thousand rows. OMR and the sitemaps on Aspose were read that way by hand.</li>
+              <li><strong>HTML versus the page after JavaScript.</strong> Compare what Google downloaded with what the browser shows. If the title, the canonical, or the links appear only after JavaScript, Google does not see them. That was the Bookmate case.</li>
+              <li><strong>Three lists side by side.</strong> The sitemap, the normal HTML links, and what Google indexed. A page type with no HTML links was never reached. A page type that was crawled and left out of the index is a different problem.</li>
+            </ul>
           </article>
         </div>
 
@@ -292,6 +316,7 @@
               <a class="tag tag-link" href="#tasks" data-filter-jump="integration" data-project-jump="aspose-cruises">Integration</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="gitops" data-project-jump="aspose-cruises">GitOps</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="engineering" data-project-jump="cruises-agents">Engineering</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="engineering" data-project-jump="ackuire-events">ackuire.events</a>
             </div>
           </article>
 
@@ -342,6 +367,7 @@
         <div class="filters" data-axis="project" aria-label="Project">
           <button class="chip is-active" type="button" data-project="all">All</button>
           <button class="chip" type="button" data-project="cruises-agents">Cruises - Agents</button>
+          <button class="chip" type="button" data-project="ackuire-events">ackuire.events</button>
           <button class="chip" type="button" data-project="bookmate">Bookmate</button>
           <button class="chip" type="button" data-project="onely">Onely</button>
           <button class="chip" type="button" data-project="aspose-multi-brand">Aspose multi-brand</button>
@@ -1578,6 +1604,130 @@
           </div></div>
         </article>
 
+<article class="task" data-category="engineering" data-project="ackuire-events">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">One Date &amp; Time switch for print, checkout, email, and the calendar invite<span class="src-tip-box">C:\Users\aaa\Documents\ackuire.events\datetime-visibility-rollout.md<br>C:\Users\aaa\Documents\ackuire.events\frontend\src\components\routes\event\TicketDesigner\index.tsx<br>C:\Users\aaa\Documents\ackuire.events\backend\app\Mail\Attendee\AttendeeTicketMail.php</span></span><!-- Один тумблер в дизайнере билета прячет дату сразу везде: на билете, в чекауте, в письме и в .ics -->
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              Коммиты 2e1787f, bbf70fa, 224e164 (13–17 Mar 2026). Сначала отдельные флаги, потом один switch Show event "Date & Time" в Visibility & Email. Пишет четыре поля: show_event_datetime_on_ticket, show_event_datetime_on_order_summary, show_event_datetime_in_order_email, attach_calendar_invite_to_attendee_email. Нет ключа — дата показывается (не false). Печать смотрит только on_ticket. Письмо summary — on_order_email. .ics в AttendeeTicketMail — attach_calendar_invite. Чекаут details/summary показывает дату, только если все три show_* не false.
+            -->
+            <p class="task-source">ackuire.events · Ticket Designer · Mar 2026</p>
+            <h4>Context</h4>
+            <p>Cruise events sell a dated departure, and some sell a product where the date on the ticket is wrong for the guest. Organisers needed one place to hide Date &amp; Time, not a different setting on the PDF, the checkout, the confirmation email, and the calendar file.</p>
+            <h4>Problem</h4>
+            <p>Hi.Events did not have that switch. A date hidden on the printed ticket could still sit in the order email, and the attendee mail could still attach an <code>.ics</code> invite for a time the ticket was not supposed to show.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Added one Ticket Designer control, <code>Show event "Date &amp; Time"</code>, under Visibility &amp; Email. Saving it writes the print, order-summary, and order-email flags, and whether the attendee email attaches <code>event.ics</code>.</li><!-- Один чекбокс пишет четыре настройки сразу -->
+              <li>Respected a missing key as "show", so events saved before the feature keep the date. The printed ticket reads only the print flag. The confirmation email reads the email flag. Checkout details and summary show the date only when the print, summary, and email flags are all on.</li><!-- Старые ивенты без ключа не теряют дату. Чекаут строже: все три флага должны быть включены -->
+              <li>Wrote the rollout note: the same image goes QA then production, and the smoke check is the switch off and on across print, checkout, email, and the invite.</li><!-- Сначала QA, потом прод; проверка — выключил и включил, и смотришь все четыре места -->
+            </ul>
+            <h4>Outcome</h4>
+            <p>Organisers hide or show the event date in one save. The ticket, the checkout blocks, the "Your Order is Confirmed" email, and the calendar invite follow that switch.</p>
+          </div></div>
+        </article>
+
+<article class="task" data-category="engineering" data-project="ackuire-events">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Inline checkout stays inside the parent page<span class="src-tip-box">C:\Users\aaa\Documents\ackuire.events\frontend\src\embed\widget.js<br>C:\Users\aaa\Documents\ackuire.events\frontend\src\components\routes\product-widget\SelectProducts\index.tsx<br>C:\Users\aaa\Documents\ackuire.events\frontend\src\components\routes\product-widget\Payment\index.tsx</span></span><!-- Оплата остаётся на странице круиза: фрейм не уводит сайт, браузер разрешает карту, родитель знает, на каком шаге человек -->
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              1cda35f, 7d386a8, 7f35ee5 (20–25 Mar 2026). widget.js: data-hievents-checkout-mode, по умолчанию legacy. inline убирает allow-top-navigation и allow-top-navigation-by-user-activation из sandbox и ставит allow="payment *". SelectProducts в inline делает navigate внутри виджета и шлёт checkout_ready плюс checkout_step_changed step=details. Payment шлёт step=payment один раз на event+order. 7f35ee5: ширина чекаута, overflow-x, перенос верхней панели, чтобы details во фрейме не давал горизонтальный скролл.
+            -->
+            <p class="task-source">ackuire.events · widget · Mar 2026</p>
+            <h4>Context</h4>
+            <p>constellation.cruises and legend.cruises sell the ticket on their own landing. The checkout is a Hi.Events widget in an iframe. The default widget treated checkout as a separate navigation.</p>
+            <h4>Problem</h4>
+            <p>Legacy mode could leave the cruise page: the iframe sandbox allowed top navigation, and the widget opened checkout in a new context. Card payment inside an iframe also needs an explicit payment permission. On a narrow embed, the details step scrolled sideways, so the form looked broken on the landing.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Added <code>checkout_mode=inline</code>. The embed reads <code>data-hievents-checkout-mode</code>. Inline drops <code>allow-top-navigation</code> from the sandbox and sets <code>allow="payment *"</code>. Legacy keeps top navigation.</li><!-- inline: фрейм не может увести всю страницу. Плюс браузеру явно разрешена оплата внутри фрейма -->
+              <li>In inline mode the widget navigates to details inside itself and posts <code>checkout_step_changed</code> for <code>details</code>, then again for <code>payment</code>, once per order. The parent can scroll the landing to the form instead of guessing from iframe height.</li><!-- Сайт-родитель получает «сейчас анкета» и «сейчас оплата», чтобы прокрутить человека к форме -->
+              <li>Clamped the checkout width and hid horizontal overflow on the details step, including the inline order summary, so the embed does not grow a sideways scrollbar.</li><!-- Узкий фрейм больше не разъезжается вбок на шаге details -->
+            </ul>
+            <h4>Outcome</h4>
+            <p>Inline checkout stays on the cruise URL. The parent hears the step change, and the details form fits the iframe. Legacy mode is still the default for any embed that does not ask for inline.</p>
+          </div></div>
+        </article>
+
+<article class="task" data-category="measurement" data-project="ackuire-events">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Parent tracking: payment step, then purchase from the return URL<span class="src-tip-box">C:\Users\aaa\Documents\ackuire.events\frontend\src\utilites\parentPurchaseTracking.ts<br>C:\Users\aaa\Documents\ackuire.events\frontend\src\components\routes\product-widget\Payment\index.tsx<br>C:\Users\aaa\Documents\ackuire.events\frontend\src\components\routes\product-widget\PaymentReturn\index.tsx</span></span><!-- Виджет сам не пишет в GA4 бренда. В режиме parent он шлёт родителю «дошёл до оплаты» и «покупка», в том числе с возврата Stripe, если человек не дождался страницы «спасибо» -->
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              7d9f2d2 (20 Mar) и 118dbc5 (25 Aug 2026). tracking_mode по умолчанию child. parent: Payment шлёт add_payment_info один раз на transaction id (public_id или short_id), с value, currency, items и какие методы есть (stripe / offline). sendParentPurchaseMessage — только parent, только если заказ COMPLETED или AWAITING_OFFLINE_PAYMENT (на PaymentReturn можно treatAsPaid). Поля: transaction_id, value, currency, items, source hievents_widget. Раньше purchase уходил только с summary, поэтому уход после успеха Stripe терял хит. Child mode эти сообщения родителю не шлёт; офлайн-покупка в child по-прежнему трекается внутри виджета.
+            -->
+            <p class="task-source">ackuire.events · postMessage · Mar and Aug 2026</p>
+            <h4>Context</h4>
+            <p>Brand GA4 lives on the cruise site. The widget can run in <code>child</code> mode, where it keeps tracking to itself, or <code>parent</code> mode, where the cruise page is supposed to record the funnel. Google Ads imports <code>purchase</code> from that GA4 property.</p>
+            <h4>Problem</h4>
+            <p><code>purchase</code> was posted only from the order summary. A buyer who paid and left before that screen never told the parent. There was also no payment-step message, so the parent could see a checkout start and then nothing until a purchase that might not arrive.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>In <code>parent</code> mode, the payment step posts <code>add_payment_info</code> once per transaction id, with value, currency, items, and whether Stripe and offline payment are available. <code>child</code> mode does not post it.</li><!-- Середина воронки: «дошёл до оплаты». Повтор с тем же id заказа не шлётся -->
+              <li>Shared <code>sendParentPurchaseMessage</code>. Summary still sends <code>purchase</code> for a completed order or one awaiting offline payment. PaymentReturn sends the same payload when Stripe has already succeeded, so the hit does not depend on the thank-you page. The parent dedupes on <code>transaction_id</code> (<code>public_id</code>, else <code>short_id</code>).</li><!-- «Покупка» уходит и со страницы «спасибо», и со страницы возврата из Stripe. Родитель отбрасывает дубль по id -->
+              <li>Left <code>child</code> as the default. Offline completion in child mode still tracks inside the widget and does not pretend the parent heard it.</li><!-- Если виджет в режиме «сам по себе», наружу эти события не выходят -->
+            </ul>
+            <h4>Outcome</h4>
+            <p>A parent-mode embed can record payment step and purchase without waiting for the summary page. The cruise-site audit of missing GA4 purchases is the other half of this: events still on <code>child</code> never received these messages.</p>
+          </div></div>
+        </article>
+
+<article class="task" data-category="integration" data-project="ackuire-events">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Stripe session id on the URL, not on a third-party cookie<span class="src-tip-box">C:\Users\aaa\Documents\ackuire.events\frontend\src\utilites\checkoutSessionIdentifier.ts<br>C:\Users\aaa\Documents\ackuire.events\frontend\src\queries\useCreateStripePaymentIntent.ts<br>C:\Users\aaa\Documents\ackuire.events\frontend\src\queries\useGetOrderStripePaymentIntentPublic.ts</span></span><!-- Браузер режет куки виджета, потому что он в чужом iframe. Id сессии кладём в адрес и в sessionStorage и шлём его в запросы Stripe, иначе 403 -->
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              fe23a3f и aed165b, 23 Mar 2026. Публичные GET/POST payment_intent получают session_identifier. checkoutSessionIdentifier читает его из query и пишет в sessionStorage (ключ hievents_checkout_session_identifier), чтобы следующие шаги чекаута не потеряли его, когда параметра уже нет в адресе. Иначе проверка сессии отвечала 403, когда third-party cookies во iframe недоступны.
+            -->
+            <p class="task-source">ackuire.events · Stripe · iframe · Mar 2026</p>
+            <h4>Context</h4>
+            <p>Inline checkout calls the public Stripe PaymentIntent endpoints from inside the cruise-site iframe. Hi.Events was checking that call against the checkout session.</p>
+            <h4>Problem</h4>
+            <p>That check depended on the widget's cookie. In a third-party iframe the browser often drops it, and the intent call came back 403 even though the buyer was in a real checkout. Later routes in the same checkout also dropped the id once it was no longer in the address bar.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Sent <code>session_identifier</code> on the public PaymentIntent create and fetch, and on the polled public order read, instead of relying on the cookie.</li><!-- Id сессии едет в запросе, а не в куке виджета -->
+              <li>Read the id from the query string and kept it in <code>sessionStorage</code> for the rest of the checkout, so a step that no longer has the parameter still sends the same id.</li><!-- Следующий шаг чекаута не теряет сессию, даже если в URL её уже нет -->
+            </ul>
+            <h4>Outcome</h4>
+            <p>Card checkout in the iframe no longer fails session verification when third-party cookies are blocked. The same id follows the buyer from the widget through the Stripe return.</p>
+          </div></div>
+        </article>
+
+<article class="task" data-category="integration" data-project="ackuire-events">
+          <button class="task-toggle" type="button" aria-expanded="false">
+            <span class="task-meta src-tip">Drop a Stripe customer id the new account does not know<span class="src-tip-box">C:\Users\aaa\Documents\ackuire.events\backend\app\Services\Domain\Payment\Stripe\StripePaymentIntentCreationService.php</span></span><!-- После смены Stripe-аккаунта в базе остались старые cus_*. Перед платежом спрашиваем Stripe «этот клиент ещё есть?». Нет — удаляем строку и создаём клиента заново. Битый id в PaymentIntent не кладём -->
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="task-body"><div class="task-body-inner">
+            <!--
+              9026e9e, 22 May 2026. upsertStripeCustomerWithClient ищет запись по email + stripe_account_id. Перед использованием делает customers.retrieve. resource_missing или id не вида cus_ — строку удаляем и создаём клиента на текущем аккаунте. В PaymentIntent поле customer попадает только если id начинается с cus_. Имя обновляем отдельно; если на update тоже resource_missing — тот же путь: удалить и создать. Это код под смену Stripe-аккаунта в мае 2026. Ротацию ключей в Argo этот коммит не делает.
+            -->
+            <p class="task-source">ackuire.events · Stripe customers · May 2026</p>
+            <h4>Context</h4>
+            <p>Returning buyers are stored as a <code>stripe_customers</code> row: email, account, and a <code>cus_</code> id. Checkout attaches that id when it creates the PaymentIntent. In May 2026 the business moved Stripe accounts while Vivid ads were live.</p>
+            <h4>Problem</h4>
+            <p>Rows written on the old account were still in Postgres. Stripe on the new account answered that the customer did not exist, and intent creation failed for people who had bought before. A blank or non-<code>cus_</code> id in the <code>customer</code> parameter failed the same way.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Before creating the PaymentIntent, retrieve the stored customer on the current Stripe account. <code>resource_missing</code>, or an id that does not start with <code>cus_</code>, deletes the row and creates a new customer from the order.</li><!-- Старый id не тащим в новый аккаунт: Stripe сказал «нет такого» — создаём клиента заново -->
+              <li>Attach <code>customer</code> on the intent only when the id is usable. A name update that also hits <code>resource_missing</code> takes the same recreate path.</li><!-- В запрос платежа не попадает пустой или чужой id -->
+              <li>Left key rotation and webhooks in the Argo CD overlays. This change is only the customer row versus the account the process is actually calling.</li><!-- Ключи в кластере — отдельно. Здесь только «строка в базе против того Stripe, куда мы сейчас стучимся» -->
+            </ul>
+            <h4>Outcome</h4>
+            <p>A buyer whose old <code>cus_</code> id does not exist on the current account gets a new customer and a PaymentIntent, instead of a failed intent on a stale id.</p>
+          </div></div>
+        </article>
+
 <article class="task" data-category="cms" data-project="cruises-agents">
           <button class="task-toggle" type="button" aria-expanded="false">
             <span class="task-meta src-tip">A constrained portal so business users can edit Next.js cruise sites<span class="src-tip-box">C:\Users\aaa\Downloads\aspose-drive-download-20261119T161406Z-1-001\Boatize\Обоснование и способы упрощения управления сайтами Boatize.docx<br>C:\Users\aaa\Desktop\Документы\Поиск работы\Aspose posts\ackuiredata.wordpress.com\Boatize Website Manager is ready (agentic portal’s pilot) – Ackuire Data.html</span></span><!-- Веб-портал, где бизнес правит тексты сайта, не открывая Git как разработчик -->
@@ -2262,7 +2412,7 @@
                 </div>
                 <div class="gh-status">
                   <span class="gh-status-emoji" aria-hidden="true">💭</span>
-                  <span>MarTech &amp; AI Engineering at Aspose</span>
+                  <span>SEO / GEO Engineering &amp; MarTech at Aspose</span>
                 </div>
                 <h1 class="gh-username">rokonv</h1>
               </div>
