@@ -137,6 +137,19 @@
 
         <h3 id="projects">Projects</h3>
         <div class="cards">
+          <article class="card" id="project-vintnerize-programmatic">
+            <div class="card-top">
+              <h3>Catalog Copy Pipeline</h3>
+              <span class="badge">mid-2024 - Oct 2025</span>
+            </div>
+            <p class="role-line">products.vintnerize.com · category filters · product and vintage pages</p>
+            <p>Body copy for the wine catalog, written from fields the database already had. Category pages (grape in a region) and product / vintage pages: Python, prompt templates, OpenAI, CSV back into the database. Category texts had a second pass; product texts were read by hand.</p>
+            <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="engineering" data-project-jump="vintnerize-programmatic">Engineering</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="vintnerize-programmatic">Specs</a>
+            </div>
+          </article>
+
           <article class="card" id="project-event-manager">
             <div class="card-top">
               <h3>Ackuire AI Event Manager</h3>
@@ -272,7 +285,10 @@
             <p class="role-line">products.aspose.* · groupdocs.* · fileformat.* · conholdate.*</p>
             <p>Semantic and technical audits, keyword and competitor work, and crawl/index hygiene on conversion templates shared across brands. Tens of thousands of URLs on each site, on both .app and .com. The useful unit of work was the template.</p>
             <div class="tags">
+              <a class="tag tag-link" href="#tasks" data-filter-jump="semantics" data-project-jump="aspose-multi-brand">Semantics</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-multi-brand">Technical</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="aspose-multi-brand">Specs</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="measurement" data-project-jump="aspose-multi-brand">Measurement</a>
             </div>
           </article>
 
@@ -289,18 +305,6 @@
             </div>
           </article>
 
-          <article class="card" id="project-vintnerize-programmatic">
-            <div class="card-top">
-              <h3>Vintnerize programmatic</h3>
-              <span class="badge">mid-2024 - Oct 2025</span>
-            </div>
-            <p class="role-line">products.vintnerize.com · category filters · product and vintage pages</p>
-            <p>Same catalog, a second pipeline. Category pages (grape in a region) and product / vintage pages each got body copy from catalog fields: Python, prompt templates, OpenAI, CSV back into the database. Category texts had a second pass; product texts were read by hand.</p>
-            <div class="tags">
-              <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="vintnerize-programmatic">Specs</a>
-            </div>
-          </article>
-
           <article class="card" id="project-aspose-cruises">
             <div class="card-top">
               <h3>Cruises</h3>
@@ -309,7 +313,6 @@
             <p class="role-line">constellation.cruises · legend.cruises · ackuire.events</p>
             <p>Shipped two Next.js brands and self-hosted ticketing myself: CWV, locales, GA4 path Google Ads imports (Stripe as cash). Catalog SEO was lighter here. This year is the proof that SEO work can land as code through QA → production. The tools beside the landings are the projects above.</p>
             <div class="tags">
-              <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-cruises">Technical</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="measurement" data-project-jump="aspose-cruises">Measurement</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="sites" data-project-jump="aspose-cruises">Sites</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="paid" data-project-jump="aspose-cruises">Paid</a>
@@ -366,13 +369,13 @@
         <p class="filter-label">Project</p>
         <div class="filters" data-axis="project" aria-label="Project">
           <button class="chip is-active" type="button" data-project="all">All</button>
+          <button class="chip" type="button" data-project="vintnerize-programmatic">Catalog Copy Pipeline</button>
           <button class="chip" type="button" data-project="cruises-agents">Cruises - Agents</button>
           <button class="chip" type="button" data-project="ackuire-events">ackuire.events</button>
           <button class="chip" type="button" data-project="bookmate">Bookmate</button>
           <button class="chip" type="button" data-project="onely">Onely</button>
           <button class="chip" type="button" data-project="aspose-multi-brand">Aspose multi-brand</button>
           <button class="chip" type="button" data-project="aspose-vintnerize">Vintnerize</button>
-          <button class="chip" type="button" data-project="vintnerize-programmatic">Vintnerize programmatic</button>
           <button class="chip" type="button" data-project="aspose-cruises">Cruises</button>
           <button class="chip" type="button" data-project="boatize">boatize.com</button>
           <button class="chip" type="button" data-project="earlier">Earlier sites</button>
@@ -1396,7 +1399,7 @@
           </div></div>
         </article>
 
-        <article class="task" data-category="specs" data-project="vintnerize-programmatic">
+        <article class="task" data-category="engineering" data-project="vintnerize-programmatic">
           <button class="task-toggle" type="button" aria-expanded="false">
             <span class="task-meta">Product and vintage body copy from catalog fields</span>
             <span class="chevron" aria-hidden="true"></span>

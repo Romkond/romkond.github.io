@@ -217,6 +217,7 @@
             <p>Built from scratch: propose → approve → apply, plus GA4 and Search Console. Ran Google Search ads for Vivid Sydney 2026 on both brands and structured the account so they do not bid against each other on the same generic queries.</p>
             <div class="tags">
               <span class="tag">Google Ads API</span><span class="tag">MCP</span><span class="tag">Stripe</span>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="agents">Agents / MCP</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="paid">Paid media</a>
             </div>
           </article>
@@ -242,7 +243,7 @@
             <p class="role-line">products.vintnerize.com · category filters · product and vintage pages</p>
             <p>Same catalog, a second pipeline. Category pages (grape in a region) and product / vintage pages each got body copy from catalog fields: Python, prompt templates, OpenAI, CSV back into the database. Category texts had a second pass; product texts were read by hand.</p>
             <div class="tags">
-              <a class="tag tag-link" href="#tasks" data-filter-jump="sites">Sites / content</a>
+              <a class="tag tag-link" href="#tasks" data-filter-jump="engineering">Engineering</a>
             </div>
           </article>
         </div>
@@ -253,6 +254,7 @@
           <button class="chip is-active" type="button" data-filter="all">All</button>
           <button class="chip" type="button" data-filter="measurement">Measurement</button><!-- GA4, воронка, как Google Ads узнаёт о покупке -->
           <button class="chip" type="button" data-filter="agents">Agents / MCP</button><!-- Инструменты для LLM/агентов (в т.ч. MCP) -->
+          <button class="chip" type="button" data-filter="engineering">Engineering</button><!-- Пайплайн текстов каталога: Python, промпты, CSV обратно в базу -->
           <button class="chip" type="button" data-filter="cms">CMS workflows</button><!-- Правки контента сайтов без «открой весь репо» -->
           <button class="chip" type="button" data-filter="paid">Paid media</button><!-- Реклама Google Ads: бюджет, ROAS, спрос -->
           <button class="chip" type="button" data-filter="integration">Integration</button><!-- Склейка систем: виджеты, Stripe, смена Tixtree -->
@@ -948,7 +950,7 @@
           </div></div>
         </article>
 
-        <article class="task" data-category="sites">
+        <article class="task" data-category="engineering">
           <button class="task-toggle" type="button" aria-expanded="false">
             <span class="task-meta">Catalog filters: grape in a region, then a second pass</span>
             <span class="chevron" aria-hidden="true"></span>
@@ -971,7 +973,7 @@
           </div></div>
         </article>
 
-        <article class="task" data-category="sites">
+        <article class="task" data-category="engineering">
           <button class="task-toggle" type="button" aria-expanded="false">
             <span class="task-meta">Product and vintage body copy from catalog fields</span>
             <span class="chevron" aria-hidden="true"></span>
