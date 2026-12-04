@@ -222,6 +222,23 @@
             <p>A general tool, not a case about one site. After a deploy and a CDN cache clear, a script asks LibreCrawl for a sample of about ten URLs from each template. It checks status code, a title change, a robots.txt change, and a robots noindex tag, then emails an alert when one of those fails. LibreCrawl already collects the fields. The new part is the trigger, the sample, and the alert.</p>
           </article>
 
+          <article class="card is-unbuilt" id="project-link-queue">
+            <div class="card-top">
+              <!--
+                Автоматизируют поиск и процесс, ссылку ставит человек. Python или таблица собирают кандидатов: неупомянутые бренды, битые ссылки, страницы конкурентов, доноры по метрикам. Скоринг, черновик письма, статусы в таблице и отчёт клиенту тоже может делать скрипт вместе с ИИ. Само размещение остаётся ручным: редактор, автор или партнёр соглашается и ставит ссылку. Сюда же относится мониторинг уже полученных ссылок.
+              -->
+              <h3>idea 2 - Link queue</h3>
+              <span class="badge">not built</span>
+            </div>
+            <p class="role-line">Prospects · scoring · draft · status · report</p>
+            <p>A queue for link work. Scripts collect candidates. A person still places the link. The tool does not post links by itself.</p>
+            <ul>
+              <li><strong>Candidates in, not links out.</strong> Unlinked brand mentions, broken links, competitor pages, and donors scored on metrics. Python or a sheet gathers them.</li>
+              <li><strong>Script and AI, then a person.</strong> A script and a model score the donors, draft the email, and write the status into the table. An editor, author, or partner agrees and places the link.</li>
+              <li><strong>The report collects itself.</strong> Which email went out, who replied, and which live links later dropped.</li>
+            </ul>
+          </article>
+
           <article class="card is-unbuilt" id="project-to-be-created">
             <div class="card-top">
               <!--
@@ -231,7 +248,7 @@
                 - Сравнивается HTML, который скачал Google, и страница после JavaScript. Если title, canonical или ссылки появляются только в браузере, Google их не видит. Это как раз случай Bookmate.
                 - Три списка кладутся рядом: что лежит в sitemap, на что есть обычные ссылки в HTML, что Google проиндексировал. Дыра видна сразу. Такого типа страниц нет в ссылках — Google до них не дошёл. Дошёл и не взял в индекс — это уже другая проблема.
               -->
-              <h3>idea 2 - Template desk</h3>
+              <h3>idea 3 - Template desk</h3>
               <span class="badge">not built</span>
             </div>
             <p class="role-line">Crawl · Search Console · server logs · by page type</p>
