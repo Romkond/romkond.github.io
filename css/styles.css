@@ -400,6 +400,9 @@ h3 {
   margin: 0 0 8px;
 }
 .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.card p strong,
+.card li strong { color: var(--text); font-weight: 700; }
+.card .role-line strong { color: inherit; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag, .chip {
   font-size: 12px;
