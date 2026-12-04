@@ -149,6 +149,14 @@
     if (event.key === "Escape") closeLightbox();
   });
 
+  const hashed = document.getElementById(location.hash.slice(1));
+  if (hashed && hashed.classList.contains("task")) {
+    hashed.hidden = false;
+    hashed.classList.add("is-open");
+    const toggle = hashed.querySelector(".task-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+  }
+
   const cal = document.getElementById("gh-cal");
   if (cal) {
     const levels = "00000000000000000001000000000000000010010000101100000000001000000111000410220000000000001000100100011111001000000010000000000000000000110000000010000000000000010011121000000000000000011112100102200111110021011001110200111220002221001221100021010012100001131100101020001101001111100011010012000001111200132210002214002111300413120000001001221000021120034330001030000111000";
