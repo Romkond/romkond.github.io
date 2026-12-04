@@ -100,7 +100,7 @@
           <p class="eyebrow reveal">Programmatic SEO · Rzeszów, Poland</p>
           <h1 class="reveal">Roman Kondrashov</h1>
           <p class="role reveal">Programmatic SEO Specialist</p>
-          <p class="lede reveal">Senior SEO, fifteen years in the search program. Programmatic SEO is a smaller part of what I have done, and it is the work I want to do more of. I create with code when a task has no standard fix. That is enough to take the programmatic work on directly, with the SEO judgment still in front. I am not the engineer on the team.</p>
+          <p class="lede reveal">Senior SEO, fifteen years in the search program. Programmatic SEO is a smaller part of what I have done, and it is the work I want to do more of. I create with code when routine work needs to be automated. That is enough to take the programmatic work on directly, with the SEO judgment still in front. I am not the engineer on the team.</p>
           <p class="hero-note reveal">The long record is SEO. Code is how the unusual parts get done, which is why a shorter programmatic practice is still something I can grow.</p>
           <div class="cta-row reveal">
             <a class="btn btn-primary" href="#cases"><span class="btn-num">01</span> Cases</a>
@@ -252,6 +252,15 @@
 
         <h3 id="ideas">Ideas, not built</h3>
         <div class="cards">
+          <article class="card is-unbuilt" id="project-post-deploy-check">
+            <div class="card-top">
+              <h3>idea 1 - Release sample check</h3>
+              <span class="badge">not built</span>
+            </div>
+            <p class="role-line">LibreCrawl · after deploy and CDN purge · email</p>
+            <p>A general tool, not a case about one site. After a deploy and a CDN cache clear, a script asks LibreCrawl for a sample of about ten URLs from <strong>each template</strong>. It checks status code, a title change, a robots.txt change, and a robots noindex tag, then emails an alert when one of those fails. LibreCrawl already collects the fields. The new part is the trigger, the sample, and the alert.</p>
+          </article>
+
           <article class="card is-unbuilt" id="project-link-queue">
             <div class="card-top">
               <!--
@@ -288,15 +297,6 @@
               <li><strong>HTML versus the page after JavaScript.</strong> Compare what Google downloaded with what the browser shows. If the title, the canonical, or the links appear only after JavaScript, Google does not see them. That was the Bookmate case.</li>
               <li><strong>Three lists side by side.</strong> The sitemap, the normal HTML links, and what Google indexed. A page type with no HTML links was never reached. A page type that was crawled and left out of the index is a different problem.</li>
             </ul>
-          </article>
-
-          <article class="card is-unbuilt" id="project-post-deploy-check">
-            <div class="card-top">
-              <h3>idea 1 - Release sample check</h3>
-              <span class="badge">not built</span>
-            </div>
-            <p class="role-line">LibreCrawl · after deploy and CDN purge · email</p>
-            <p>A general tool, not a case about one site. After a deploy and a CDN cache clear, a script asks LibreCrawl for a sample of about ten URLs from <strong>each template</strong>. It checks status code, a title change, a robots.txt change, and a robots noindex tag, then emails an alert when one of those fails. LibreCrawl already collects the fields. The new part is the trigger, the sample, and the alert.</p>
           </article>
         </div>
 
