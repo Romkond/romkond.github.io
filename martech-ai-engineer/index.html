@@ -1,3 +1,4 @@
+<!-- version 6.6 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,6 +140,19 @@
             </div>
             <p class="role-line">Self-hosted Hi.Events, branded and hardened</p>
             <p>Imported Hi.Events, branded it as Ackuire, published images, and shipped QA and production through Argo CD. Hardened embedded checkout: inline widget, Stripe PaymentIntent identity, iframe payment session, parent-page postMessage for GA4.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the commit</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/ackuire-checkout-commit.png" alt="Git Extensions on ackuire.events: the checkout commit that sends the parent purchase postMessage, with the diff importing parentPurchaseTracking">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">Hi.Events</span><span class="tag">GHCR</span><span class="tag">Argo CD</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="integration">Integration</a>
@@ -162,6 +176,19 @@
                  Один safety-слой для CLI и MCP. Код: ackuire-ai-event-manager
                  (safety.py payload_fingerprint / ensure_guardrails). -->
             <p>Built from scratch for Hi.Events (ackuire.events): events, tickets, categories, batch create/update, copy/migration, audit log, and fingerprint guardrails. Humans via CLI and agents via MCP share the same safety layer. Used in production on constellation.cruises and legend.cruises.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the commit</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/event-manager-commits.png" alt="Git Extensions on ackuire-ai-event-manager: commits on main, and a diff that adds the sensitive-pattern check to CI">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">CLI</span><span class="tag">MCP</span><span class="tag">Idempotent batch</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="agents">Agents / MCP</a>
@@ -175,6 +202,19 @@
             </div>
             <p class="role-line">Constrained CMS portal for non-developers</p>
             <p>Greenfield product: chat + isolated git sandbox + LLM, path allowlist, no Google Ads or Hi.Events tools. Business users edit copy, layout, and images, then Commit → QA → prod, with layered undo. Rejected a headless CMS - wrong stack for Next.js templates and locales.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the commit</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open shot-top" type="button">
+                    <img src="../assets/cards/website-manager-commits.png" alt="Commit list on main in boatize-website-management: scope, portal, and policy commits">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">Portal</span><span class="tag">Git sandbox</span><span class="tag">i18n</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="cms">CMS workflows</a>
@@ -215,6 +255,19 @@
             </div>
             <p class="role-line">Google Ads API + MCP, Stripe as revenue truth</p>
             <p>Built from scratch: propose → approve → apply, plus GA4 and Search Console. Ran Google Search ads for Vivid Sydney 2026 on both brands and structured the account so they do not bid against each other on the same generic queries.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the rule</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/ads-agent-rule.png" alt="The Google Ads agent note: it reads one account and cannot change it on its own">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <span class="tag">Google Ads API</span><span class="tag">MCP</span><span class="tag">Stripe</span>
               <a class="tag tag-link" href="#tasks" data-filter-jump="agents">Agents / MCP</a>
@@ -242,6 +295,19 @@
             </div>
             <p class="role-line">products.vintnerize.com · category filters · product and vintage pages</p>
             <p>Same catalog, a second pipeline. Category pages (grape in a region) and product / vintage pages each got body copy from catalog fields: Python, prompt templates, OpenAI, CSV back into the database. Category texts had a second pass; product texts were read by hand.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the scripts</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/catalog-copy-scripts.png" alt="Scripts folder for the catalog copy pipeline: generate_descriptions.py, fetch_database_data.py, and upload_descriptions.py">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="engineering">Engineering</a>
             </div>

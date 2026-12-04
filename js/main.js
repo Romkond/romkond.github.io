@@ -102,6 +102,53 @@
     });
   }
 
+  document.querySelectorAll(".card-cut").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const proof = btn.closest(".card-proof");
+      const open = !proof.classList.contains("is-open");
+      proof.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  const lightbox = document.createElement("div");
+  lightbox.className = "lightbox";
+  lightbox.hidden = true;
+  lightbox.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(lightbox);
+  const lightImg = lightbox.querySelector("img");
+  const lightClose = lightbox.querySelector(".lightbox-close");
+  let lightFrom = null;
+
+  const closeLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightImg.removeAttribute("src");
+    document.body.classList.remove("lightbox-open");
+    lightFrom?.focus();
+    lightFrom = null;
+  };
+
+  document.querySelectorAll(".shot-open").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      lightImg.src = img.currentSrc || img.src;
+      lightImg.alt = img.alt;
+      lightbox.hidden = false;
+      document.body.classList.add("lightbox-open");
+      lightFrom = btn;
+      lightClose.focus();
+    });
+  });
+
+  lightClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLightbox();
+  });
+
   const cal = document.getElementById("gh-cal");
   if (cal) {
     const levels = "00000000000000000001000000000000000010010000101100000000001000000111000410220000000000001000100100011111001000000010000000000000000000110000000010000000000000010011121000000000000000011112100102200111110021011001110200111220002221001221100021010012100001131100101020001101001111100011010012000001111200132210002214002111300413120000001001221000021120034330001030000111000";

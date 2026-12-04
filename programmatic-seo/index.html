@@ -1,4 +1,4 @@
-<!-- version 6.5 -->
+<!-- version 6.6 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -146,6 +146,19 @@
             </div>
             <p class="role-line">products.vintnerize.com · category filters · product and vintage pages</p>
             <p>Automated content optimization for category and product pages. Body copy for the wine catalog, written from fields the database already had. Category pages (grape in a region) and product / vintage pages: <strong>Python</strong>, <strong>prompt templates</strong>, OpenAI, CSV back into the database. Category texts had a second pass; product texts were read by hand.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the scripts</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/catalog-copy-scripts.png" alt="Scripts folder for the catalog copy pipeline: generate_descriptions.py, fetch_database_data.py, and upload_descriptions.py">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="engineering" data-project-jump="vintnerize-programmatic">Engineering</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="vintnerize-programmatic">Specs</a>
@@ -172,6 +185,19 @@
             </div>
             <p class="role-line">products.vintnerize.com · ~270K URLs</p>
             <p>Ex-Winedata catalog. The search plan separated commercial listings from informational pages, then tied templates, semantics, and crawl priority to that split. On-page automation sat on the same split: <strong>title tags, meta descriptions, and internal linking</strong> per template, plus <strong>crawlability</strong> of the filters. Link work on this catalog had no paid budget: donor rules and specs, not a placement program.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the template</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/vintnerize-h1-template.png" alt="H1 template: color, year, winery, and grape, then Wine, then price, pairings, region, and country">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="semantics" data-project-jump="aspose-vintnerize">Semantics</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-vintnerize">Technical</a>
@@ -189,6 +215,22 @@
             -->
             <p class="role-line">~15 locales · one catalog · meta templates</p>
             <p>Reading service on a React SPA / hybrid stack, about 2-4M URLs. <strong>Keyword research</strong> mapped onto landings. <strong>Titles and descriptions</strong> were templates, localized with editors, because the stack had no CMS-style meta tooling. Daily organic users went from ~8K to ~31K (+287%), with monthly peaks near 1M. Closed as Head of SEO, half-time: one SEO specialist, one link-builder, and editors. The link-builder placed the links.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See traffic growth</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/bookmate-organic-joined.jpg" alt="Universal Analytics, google / organic users from 1 July 2018 to 1 December 2020, marked at the Bookmate start">
+                  </button>
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/bookmate-organic-range.jpg" alt="Universal Analytics organic users for the Bookmate property, 1 August 2018 to 15 January 2020">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="semantics" data-project-jump="bookmate">Semantics</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="bookmate">Technical</a>
@@ -231,6 +273,22 @@
             </div>
             <p class="role-line">~100 B2B/B2C <strong>client</strong> projects · US, Europe, local</p>
             <p><strong>Keyword research</strong>, <strong>on-page</strong> work, and briefs for an external copywriter. Off-page was donor evaluation and a brief for an outsourced link builder. forscrap.com is the clear example: a rebuild, new landings, and links, and about 200× traffic.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See traffic growth</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/forscrap-sessions.jpg" alt="Audience overview for forscrap.com, all sessions and organic sessions, 1 December 2015 to 29 January 2018">
+                  </button>
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/forscrap-rankings.jpg" alt="Rank tracker for forscrap.com on 11 January 2017, scrap-metal queries in the top positions">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="links" data-project-jump="earlier">Links</a>
             </div>
@@ -310,6 +368,19 @@
             </div>
             <p class="role-line">Dry-run-first CLI + MCP · Hi.Events</p>
             <p>Events, tickets, and categories on ackuire.events, including the Vivid week inventory. A mutating call is a dry-run first, then apply on the same fingerprint. Humans use the CLI and agents use MCP. Used in production on constellation.cruises and legend.cruises.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the commit</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/event-manager-commits.png" alt="Git Extensions on ackuire-ai-event-manager: commits on main, and a diff that adds the sensitive-pattern check to CI">
+                  </button>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="card" id="project-ackuire-events">
@@ -319,6 +390,19 @@
             </div>
             <p class="role-line">Hi.Events fork · iframe checkout · Stripe</p>
             <p>Boatize's own ticketing app, imported from Hi.Events in March 2026 and run from our images. constellation.cruises and legend.cruises embed the widget. The product work after the import is the checkout those sites needed: inline mode that stays on the parent page, parent-tracking messages, a Stripe session that does not depend on third-party cookies, a customer-id check after the Stripe account move, and one Date &amp; Time switch for the printed ticket, the confirmation email, and the calendar invite.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the commit</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/ackuire-checkout-commit.png" alt="Git Extensions on ackuire.events: the checkout commit that sends the parent purchase postMessage, with the diff importing parentPurchaseTracking">
+                  </button>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="card" id="project-ads-agent">
@@ -328,6 +412,19 @@
             </div>
             <p class="role-line">Google Ads API + MCP · Stripe as revenue truth</p>
             <p>The agent proposes, a person approves, then apply. GA4 and Search Console sit beside the account. Stripe is the cash check, so the agent does not optimize a conversion the bank never saw.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the rule</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open" type="button">
+                    <img src="../assets/cards/ads-agent-rule.png" alt="The Google Ads agent note: it reads one account and cannot change it on its own">
+                  </button>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="card" id="project-website-manager">
@@ -337,6 +434,19 @@
             </div>
             <p class="role-line">Constrained portal for Next.js copy</p>
             <p>Chat, an isolated git sandbox, and a path allowlist, with no Ads or ticketing tools in this agent. Business users edit copy, then Commit, QA, production. Campaign Transition, the yearly date and locale bump, is the workflow the portal wraps. A headless CMS did not fit the templates.</p>
+            <div class="card-proof">
+              <button class="card-cut" type="button" aria-expanded="false">
+                <span>See the commit</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="card-shots">
+                <div class="card-shots-inner">
+                  <button class="shot-open shot-top" type="button">
+                    <img src="../assets/cards/website-manager-commits.png" alt="Commit list on main in boatize-website-management: scope, portal, and policy commits">
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="tags">
               <a class="tag tag-link" href="#tasks" data-filter-jump="technical" data-project-jump="aspose-cruises">Technical</a>
               <a class="tag tag-link" href="#tasks" data-filter-jump="specs" data-project-jump="aspose-cruises">Specs</a>

@@ -426,6 +426,99 @@ h3 {
   color: var(--muted);
 }
 
+.card-proof { margin: 0 0 12px; }
+.card-cut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.card-cut:hover { color: var(--text); }
+.card-cut .chevron { flex: none; }
+.card-proof.is-open .card-cut .chevron { transform: rotate(225deg); }
+.card-shots {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms ease;
+}
+.card-proof.is-open .card-shots { grid-template-rows: 1fr; }
+.card-shots-inner {
+  overflow: hidden;
+  visibility: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+.card-proof.is-open .card-shots-inner {
+  visibility: visible;
+  padding-top: 8px;
+}
+.shot-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  cursor: zoom-in;
+  overflow: hidden;
+  line-height: 0;
+}
+.shot-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot-top img {
+  height: 148px;
+  object-fit: cover;
+  object-position: top center;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 20px;
+  background: rgba(8, 12, 16, 0.86);
+}
+.lightbox[hidden] { display: none; }
+.lightbox img {
+  max-width: min(1120px, 100%);
+  max-height: calc(100vh - 80px);
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+body.lightbox-open { overflow: hidden; }
+
 /* Filters + accordion */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .chip {
@@ -1306,5 +1399,5 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .card, .task-body, .btn, .chevron { animation: none; transition: none; transform: none; opacity: 1; }
+  .reveal, .card, .task-body, .card-shots, .btn, .chevron { animation: none; transition: none; transform: none; opacity: 1; }
 }
